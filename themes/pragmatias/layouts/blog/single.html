@@ -2,9 +2,9 @@
 <div class="container-fluid">
 	<article class="blog-post {{ if .Params.toc }} blog-post-with-toc {{end}}">
 	    <header>
-	        <h2 class="blog-post-title">
+	        <h1 class="blog-post-title h2">
 	            {{ .Title }}
-	        </h2>
+	        </h1>
 	        <div class="blog-post-date">
 	            <span>{{ i18n "lastUpd" }} : {{.Lastmod.Day}} {{i18n .Lastmod.Month}} {{.Lastmod.Year}}
 	            </span>
@@ -27,7 +27,7 @@
 
 {{ if .Params.toc }}
 	  	<aside class="prag-toc">
-		<h1 class="prag-toc-head">{{ i18n "summary" }}</h1>
+		<h2 class="prag-toc-head">{{ i18n "summary" }}</h2>
 		<div class="prag-toc-body">
 		{{ .TableOfContents }}
 		</div>

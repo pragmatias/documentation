@@ -830,20 +830,20 @@ a:focus-visible {
 
 
 
-.blog-post-main h1 {
+.blog-post-main h2 {
 	margin-top: 40px;
 	margin-bottom : 10px;
 	font-size: 1.8em;
 	text-decoration-line: underline;
 	color : var(--color-fg-blog-titre);
 }
-.blog-post-main h2 {
+.blog-post-main h3 {
 	font-size: 1.4em;
 	font-weight: 600;
 	text-decoration-line: none;
 	color : var(--color-fg-blog-titre);
 }
-.blog-post-main h3 {
+.blog-post-main h4 {
 	font-size: 1.2em;
 	font-weight: 600;
 	text-decoration-line: none;
@@ -851,7 +851,7 @@ a:focus-visible {
 }
 
 
-.blog-post-main :not(h1) + h2 {
+.blog-post-main :not(h2) + h3 {
 	margin-top:30px;
 }
 

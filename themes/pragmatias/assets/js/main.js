@@ -37,7 +37,7 @@
   tocLinks.forEach(function (a) {
     links[decodeURIComponent(a.getAttribute("href").slice(1))] = a;
   });
-  var heads = Array.prototype.filter.call(main.querySelectorAll("h1[id], h2[id], h3[id]"), function (h) {
+  var heads = Array.prototype.filter.call(main.querySelectorAll("h2[id], h3[id], h4[id]"), function (h) {
     return links[h.id];
   });
   if (!heads.length) return;

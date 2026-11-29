@@ -1,0 +1,5 @@
+{{- /* Le titre de l'article est le seul h1 de la page : les titres du contenu Markdown sont décalés d'un niveau (# -> h2, ## -> h3...). Le sommaire (TableOfContents) reste basé sur les niveaux Markdown. */ -}}
+{{- $level := add .Level 1 }}
+{{- if gt $level 6 }}{{ $level = 6 }}{{ end -}}
+<h{{ $level }} id="{{ .Anchor }}"{{ range $k, $v := .Attributes }}{{ if ne $k "id" }} {{ $k }}="{{ $v }}"{{ end }}{{ end }}>{{ .Text }}</h{{ $level }}>
+{{- /**/ -}}
