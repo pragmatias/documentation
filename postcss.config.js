@@ -16,6 +16,9 @@ module.exports = {
         // Sélecteurs d'attributs posés par le JavaScript (absents de hugo_stats.json) :
         // data-theme (thèmes), data-bs-popper / data-popper-placement (position des menus déroulants)
         greedy: [/data-theme/, /data-bs-theme/, /data-bs-popper/, /data-popper-placement/, /aria-pressed/],
+        // Coloration syntaxique : les classes posées par Chroma (.ln, .line, .k, .s…) n'apparaissent pas
+        // dans hugo_stats.json ; on garde tout sélecteur contenant .chroma et ses descendants
+        deep: [/^chroma$/],
       },
     }),
   ],
