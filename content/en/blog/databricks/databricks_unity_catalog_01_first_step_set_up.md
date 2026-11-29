@@ -11,9 +11,9 @@ We are going to discover the [Unity Catalog](https://docs.databricks.com/data-go
 
 We will use a Databricks account on AWS to perform this demonstration.
 
-_Note: Work is based on the state of the Unity Catalog solution at the end of Q1 2023 on AWS and Azure._
-
 <!--more-->
+
+_Note: Work is based on the state of the Unity Catalog solution at the end of Q1 2023 on AWS and Azure._
 
 # Introduction
 

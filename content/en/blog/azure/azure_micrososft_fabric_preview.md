@@ -9,9 +9,9 @@ toc: true
 
 Following the announcement of the preview release of [Microsoft Fabric](https://learn.microsoft.com/en-us/fabric/get-started/microsoft-fabric-overview), I used the trial version to take a quick tour.
 
-_Note : Information is based on the state of the solution at the beginning of July 2023 in preview mode._
-
 <!--more-->
+
+_Note : Information is based on the state of the solution at the beginning of July 2023 in preview mode._
 
 # What is Microsoft Fabric
 

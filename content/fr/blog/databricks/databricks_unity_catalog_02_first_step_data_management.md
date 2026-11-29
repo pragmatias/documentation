@@ -11,11 +11,11 @@ Nous allons découvrir la gestion des données par la solution [Unity Catalog](h
 
 Nous allons utiliser un Account Databricks sur AWS pour réaliser cette démonstration.
 
+<!--more-->
+
 _Note : Nous allons garder des termes techniques en anglais pour faciliter la compréhension_
 
 _Note : Les travaux se basent sur l'état de la solution Unity Catalog à la fin du 1er trimestre 2023 sur AWS et Azure._
-
-<!--more-->
 
 # Unity Catalog et la hiérarchie des objets
 

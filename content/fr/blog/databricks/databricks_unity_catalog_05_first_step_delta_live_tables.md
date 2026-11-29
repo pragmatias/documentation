@@ -15,9 +15,9 @@ L'utilisation de la solution Unity Catalog avec le framework Delta Live Tables �
 
 Nous allons utiliser un Account Databricks sur AWS pour réaliser cette découverte.
 
-_Note : Nous allons garder des termes techniques en anglais pour faciliter la compréhension_
-
 <!--more-->
+
+_Note : Nous allons garder des termes techniques en anglais pour faciliter la compréhension_
 
 # Qu'est-ce que Delta Live Tables
 

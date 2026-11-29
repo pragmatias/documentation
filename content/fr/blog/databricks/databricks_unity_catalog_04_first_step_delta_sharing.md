@@ -11,11 +11,11 @@ Nous allons découvrir la fonctionnalité [Delta Sharing](https://www.databricks
 
 Nous allons utiliser un Account Databricks sur AWS comme fournisseur (Provider) et un Account Databricks sur Azure comme destinataire (Recipient) du partage des objets avec la fonctionnalité Delta Sharing pour cette découverte.
 
+<!--more-->
+
 _Note : Nous allons garder des termes techniques en anglais pour faciliter la compréhension_
 
 _Note : Les travaux se basent sur l'état de la solution Unity Catalog à la fin du 1er trimestre 2023 sur AWS et Azure._
-
-<!--more-->
 
 # Qu'est-ce qu'est le Data Sharing
 
