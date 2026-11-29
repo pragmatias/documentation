@@ -1,0 +1,22 @@
+// PostCSS n'est utilisé qu'en production (voir themes/pragmatias/layouts/partials/head.html).
+// PurgeCSS garde uniquement les sélecteurs présents dans hugo_stats.json (généré par Hugo).
+const purgecss = require("@fullhuman/postcss-purgecss").default ?? require("@fullhuman/postcss-purgecss");
+
+module.exports = {
+  plugins: [
+    purgecss({
+      content: ["./hugo_stats.json"],
+      defaultExtractor: (content) => {
+        const els = JSON.parse(content).htmlElements;
+        return [...(els.tags || []), ...(els.classes || []), ...(els.ids || [])];
+      },
+      safelist: {
+        // Classes ajoutées dynamiquement par le JavaScript (Bootstrap collapse/dropdown, thème, sommaire, blocs de code…)
+        standard: [/^prag-/, "show", "collapsing", "collapsed", "active", "disabled"],
+        // Sélecteurs d'attributs posés par le JavaScript (absents de hugo_stats.json) :
+        // data-theme (thèmes), data-bs-popper / data-popper-placement (position des menus déroulants)
+        greedy: [/data-theme/, /data-bs-theme/, /data-bs-popper/, /data-popper-placement/, /aria-pressed/],
+      },
+    }),
+  ],
+};
