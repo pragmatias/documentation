@@ -1,12 +1,34 @@
 baseURL = "https://www.pragmatias.fr"
-languageCode = "fr"
-DefaultContentLanguage = "fr"
+locale = "fr"
+defaultContentLanguage = "fr"
 title = "Pragmatias Blog"
-description = "Blog"
 theme = "pragmatias"
-Paginate = 5
 copyright = "WTFPL license"
 enableRobotsTXT = true
+
+# Relevé des classes/balises utilisées (hugo_stats.json) pour PurgeCSS
+[build]
+  [build.buildStats]
+    enable = true
+  [[build.cachebusters]]
+    source = "assets/notwatching/hugo_stats\\.json"
+    target = "css"
+  [[build.cachebusters]]
+    source = "(postcss|tailwind)\\.config\\.js"
+    target = "css"
+
+# hugo_stats.json est exposé dans assets/ pour que PostCSS le lise
+[module]
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"
+  [[module.mounts]]
+    disableWatch = true
+    source = "hugo_stats.json"
+    target = "assets/notwatching/hugo_stats.json"
+
+[pagination]
+  pagerSize = 10
 
 [permalinks]
 	blog = "/:year/:month/:day/:title/"
@@ -30,13 +52,14 @@ enableRobotsTXT = true
 [params]
   author = "pragmatias"
   contact = "contact@pragmatias.fr"
+  # Image de partage par défaut (Open Graph / Twitter), 1200x630
+  images = ["images/og-default.png"]
 
 [sitemap]
   changefreq = "monthly"
   filename = "sitemap.xml"
   priority = 0.5
 
-[[menus]]
 	[[menu.global]]
 		name = "Blog"
 		weight = 5
@@ -58,18 +81,20 @@ enableRobotsTXT = true
 [languages]
   [languages.en]
 		weight = 10
-		languageName = "English"
+		label = "English"
 		contentDir = "content/en"
-		languageCode = "en"
+		locale = "en"
 		[languages.en.params]
+		description = "Technical blog about data engineering (Databricks, Spark, Azure), development tools and self-hosting."
 		imagePNG = "united-kingdom-flag-round-xs-24.png"
 
 	[languages.fr]
     	weight = 20
-    	languageName = "Français"
+    	label = "Français"
     	contentDir = "content/fr"
-    	languageCode = "fr"
+    	locale = "fr"
     	[languages.fr.params]
+    	description = "Blog technique sur le data engineering (Databricks, Spark, Azure), les outils de développement et l'auto-hébergement."
     	imagePNG = "france-flag-round-xs-24.png"
 
 [markup]
@@ -106,7 +131,7 @@ enableRobotsTXT = true
     lineNoStart = 1
     lineNos = true
     lineNumbersInTable = false
-    noClasses = true
+    noClasses = false
     noHl = false
     style = 'dracula'
     tabWidth = 4

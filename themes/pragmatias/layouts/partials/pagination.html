@@ -1,8 +1,8 @@
 {{ $pag := $.Paginator }}
 {{ if gt $pag.TotalPages 1 }}
-{{ $.Scratch.Set "dot_rendered" false }}
+{{ $dotRendered := false }}
 <nav aria-label="page navigation">
-    <ul class="prag-pagination">
+    <ul class="pagination prag-pagination">
         <!-- Don't show on 1st and 2nd page -->
         {{ if and (ne $pag.PageNumber 1) (ne $pag.PageNumber 2) }}
         <li class="page-item">
@@ -22,12 +22,12 @@
                 <a href="{{ .URL | absLangURL }}" class="page-link ">{{ .PageNumber }}</a>
             </li>
             {{ else if and (ge .PageNumber (sub $pag.PageNumber 2)) (le .PageNumber (add $pag.PageNumber 2)) }}
-            {{ $.Scratch.Set "dot_rendered" false }} <!-- Render prev 2 page and next 2 pages -->
+            {{ $dotRendered = false }} <!-- Render prev 2 page and next 2 pages -->
             <li class="page-item">
                 <a href="{{ .URL | absLangURL }}" class="page-link">{{ .PageNumber }}</a>
             </li>
-            {{ else if eq ($.Scratch.Get "dot_rendered") false }} <!-- render skip pages -->
-            {{ $.Scratch.Set "dot_rendered" true }}
+            {{ else if not $dotRendered }} <!-- render skip pages -->
+            {{ $dotRendered = true }}
             <li class="page-item disabled">
                 <a class="page-link">...</a>
             </li>
@@ -47,4 +47,4 @@
         {{ end }}
     </ul>
 </nav>
-{{ end }}
+{{ end }}

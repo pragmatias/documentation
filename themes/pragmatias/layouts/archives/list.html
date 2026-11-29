@@ -16,7 +16,7 @@
                 </a>
                 <div class="arch-post-tags">
                    {{ range .Params.tags }}
-                     <a href="{{ "tags" | absLangURL }}/{{ . | urlize }}"> {{ . }}</a>
+                     <a href="{{ "tags/" | absLangURL }}{{ . | urlize }}/"> {{ . }}</a>
                    {{ end}}
                 </div>
             </li>
@@ -26,4 +26,4 @@
     {{ end }}
 </div>
 
-{{ end }}
+{{ end }}

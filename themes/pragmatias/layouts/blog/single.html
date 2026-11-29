@@ -6,7 +6,7 @@
 	            {{ .Title }}
 	        </h2>
 	        <div class="blog-post-date">
-	            <span>{{ i18n "lastUpd" }} : {{.PublishDate.Day}} {{i18n .PublishDate.Month}} {{.PublishDate.Year}}
+	            <span>{{ i18n "lastUpd" }} : {{.Lastmod.Day}} {{i18n .Lastmod.Month}} {{.Lastmod.Year}}
 	            </span>
 	        </div>
 
@@ -34,32 +34,14 @@
 		</aside>
 {{ end }}
 
+		<!-- barre de progression de lecture -->
+		<div id="prag-progress" aria-hidden="true"></div>
+
 		<!-- go on top of the page (mobile navigation) -->
-		<a id="showTopBtn" href="#" class="prag-sticky-bot">
+		<a id="showTopBtn" href="#" class="prag-sticky-hide" aria-label="{{ i18n "back_to_top" }}" title="{{ i18n "back_to_top" }}">
 			{{ partial "svg/up-arrow.svg" (dict "size" "24px") }}
 		</a>
 
-		<!-- gestion de l'apparition de la puce pour aller en haut du document -->
-		<script>
-		$(document).ready(function(){
-
-			$('#showTopBtn').removeClass("prag-sticky-bot");
-			$('#showTopBtn').addClass("prag-sticky-hide");
-
-		    $(function () {
-		        $(window).scroll(function () {
-		            if ($(this).scrollTop() > 900 ) {
-		            	$('#showTopBtn').addClass("prag-sticky-bot");
-		            	$('#showTopBtn').removeClass("prag-sticky-hide");
-		            } else {
-		            	$('#showTopBtn').addClass("prag-sticky-hide");
-		            	$('#showTopBtn').removeClass("prag-sticky-bot");
-		            }
-		           });
-		    });
-		});
-
-		</script>
 
 	    <div class="blog-post-main">
 	    	{{ .Content }}
@@ -69,4 +51,4 @@
 
 	</article>
 </div>
-{{ end }}
+{{ end }}

@@ -57,3 +57,41 @@ other = "October"
 other = "November"
 [December]
 other = "December"
+[back_to_top]
+other = "Back to top"
+
+[theme]
+other = "Theme"
+
+[theme_auto]
+other = "Automatic (system)"
+
+[theme_creme]
+other = "Cream (default)"
+
+[theme_sombre]
+other = "Dark"
+
+[theme_crepuscule]
+other = "Dusk"
+
+[code_copy]
+other = "Copy"
+
+[code_copied]
+other = "Copied!"
+
+[code_copy_error]
+other = "Copy failed"
+
+[code_wrap]
+other = "Wrap lines"
+
+[code_expand]
+other = "Show all ({n} lines)"
+
+[code_collapse]
+other = "Collapse"
+
+[theme_crepuscule-clair]
+other = "Light dusk"

@@ -3,7 +3,7 @@ one = "Une seule belle minute de plaisir"
 other = "{{.Count}} minutes de plaisir"
 
 [more_read]
-other = "Continer la lecture"
+other = "Continuer la lecture"
 
 [build]
 other = "Généré avec"
@@ -56,3 +56,42 @@ other = "Octobre"
 other = "Novembre"
 [December]
 other = "Décembre"
+
+[back_to_top]
+other = "Retour en haut"
+
+[theme]
+other = "Thème"
+
+[theme_auto]
+other = "Automatique (système)"
+
+[theme_creme]
+other = "Crème (par défaut)"
+
+[theme_sombre]
+other = "Sombre"
+
+[theme_crepuscule]
+other = "Crépuscule"
+
+[code_copy]
+other = "Copier"
+
+[code_copied]
+other = "Copié !"
+
+[code_copy_error]
+other = "Échec de la copie"
+
+[code_wrap]
+other = "Retour à la ligne"
+
+[code_expand]
+other = "Tout afficher ({n} lignes)"
+
+[code_collapse]
+other = "Réduire"
+
+[theme_crepuscule-clair]
+other = "Crépuscule clair"

@@ -1,6 +1,4 @@
 User-agent: *
+Allow: /
 
-{{range .Pages}}
-Allow: {{.RelPermalink}}
-{{end}}
-
+Sitemap: {{ "sitemap.xml" | absURL }}

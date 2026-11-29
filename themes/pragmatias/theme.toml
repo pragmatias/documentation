@@ -8,7 +8,7 @@ description = ""
 homepage = "https://www.pragmatias.fr/"
 tags = []
 features = []
-min_version = "0.99.1"
+min_version = "0.158.0"
 
 [author]
   name = "pragmatias"

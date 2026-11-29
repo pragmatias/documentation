@@ -6,7 +6,7 @@
                 </a>
             </div>
 
-            <button class="navbar-toggler justify-content-end prag-navbar" type="button" data-toggle="collapse" data-target="#navbarSupportedContent1,#navbarSupportedContent2" aria-controls="navbarSupportedContent1" aria-expanded="false" aria-label="Toggle navigation">
+            <button class="navbar-toggler justify-content-end prag-navbar" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent1,#navbarSupportedContent2" aria-controls="navbarSupportedContent1" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
@@ -29,31 +29,55 @@
                      {{ if .IsTranslated }}
                         {{ range .Translations }}
                         <li class="nav-item">
-                            <a href="{{ .Permalink }}" class="prag_header_svg mr-1 ml-1" >         
-                                <img src="/images/{{ .Language.Params.ImagePNG }}" alt="{{ .Language.LanguageName }}"> 
+                            <a href="{{ .Permalink }}" class="prag_header_svg me-1 ms-1" >         
+                                <img src="/images/{{ .Language.Params.ImagePNG }}" alt="{{ .Language.Label }}" title="{{ .Language.Label }}"> 
                             </a>
                         </li>
                          {{ end}}
                       {{ end }}
 
                     <li class="nav-item">
-                      <a href="{{ "/feed.xml" | absLangURL }}" title="{{ .Site.Title }}" class="prag_header_svg mr-1 ml-1">
+                      <a href="{{ with .Site.Home.OutputFormats.Get "RSS" }}{{ .RelPermalink }}{{ end }}" title="{{ .Site.Title }}" class="prag_header_svg me-1 ms-1">
                         {{ partial "svg/social-rss-circle-internet.svg" (dict "size" "24px") }}
                       </a>
                     </li>
 
                     <li class="nav-item">
-                        <a href="mailto:contact@pragmatias.fr" title="Mail" class="prag_header_svg mr-1 ml-1">
+                        <a href="mailto:{{ .Site.Params.contact }}" title="Mail" class="prag_header_svg me-1 ms-1">
                         {{ partial "svg/email.svg" (dict "size" "24px") }}
                         </a>
                     </li>
                     <li>
-                        <a href="https://github.com/pragmatias/" title="github" class="prag_header_svg mr-1 ml-1">
+                        <a href="https://github.com/pragmatias/" title="github" class="prag_header_svg me-1 ms-1">
                           {{ partial "svg/github-logo.svg" (dict "size" "24px") }}
                         </a>
+                    </li>
+
+                    <!-- Sélecteur de thème (géré par assets/js/main.js) -->
+                    {{- $themes := slice
+                        (dict "id" "auto" "bg" "#fdfaee" "fg" "#14202e")
+                        (dict "id" "creme" "bg" "#fdfaee" "fg" "#d09424")
+                        (dict "id" "sombre" "bg" "#14202e" "fg" "#eab654")
+                        (dict "id" "crepuscule" "bg" "#23213a" "fg" "#f4a261")
+                        (dict "id" "crepuscule-clair" "bg" "#f8f4f8" "fg" "#a8431a")
+                    }}
+                    <li class="nav-item dropdown prag-theme">
+                        <button class="prag-theme-btn prag_header_svg me-1 ms-1" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="{{ i18n "theme" }}" title="{{ i18n "theme" }}">
+                          {{ partial "svg/palette.svg" (dict "size" "24px") }}
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end prag-theme-menu">
+                          {{- range $themes }}
+                          <li>
+                            <button class="dropdown-item" type="button" data-theme-value="{{ .id }}" aria-pressed="false">
+                              <span class="prag-theme-swatch" style="background: linear-gradient(135deg, {{ .bg | safeCSS }} 50%, {{ .fg | safeCSS }} 50%);"></span>
+                              {{ i18n (printf "theme_%s" .id) }}
+                            </button>
+                          </li>
+                          {{- end }}
+                        </ul>
                     </li>
 
                 </ul>
             </div>
         </div>
-    </div>
+    </div>
