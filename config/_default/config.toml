@@ -78,7 +78,7 @@ enableRobotsTXT = true
   priority = 0.5
 
 # Menu principal (header.html). L'entrée active est calculée depuis l'URL, pas depuis pageRef.
-# « Tags » et « À propos » ne sont pas dans ce menu : ils sont uniquement dans le pied de page (partials/footer.html).
+# « Tags » n'est pas dans ce menu : il est uniquement dans le pied de page (partials/footer.html).
 	[[menu.global]]
 		name = "Blog"
 		weight = 1
@@ -102,6 +102,15 @@ enableRobotsTXT = true
 		weight = 20
 		identifier = "archives"
 		url = "/archives/"
+
+	# Libellé traduit : params.i18n désigne une clé de themes/pragmatias/i18n/
+	[[menu.global]]
+		name = "About"
+		weight = 25
+		identifier = "about"
+		url = "/about/"
+		[menu.global.params]
+			i18n = "about_link"
 
 [languages]
   [languages.en]

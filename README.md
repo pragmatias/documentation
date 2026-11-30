@@ -69,7 +69,7 @@ content/{fr,en}/
   carnet/<sous-dossier>/           Notes personnelles (le Carnet)
   categories/<domaine>/_index.md   Une page par domaine (titre affiché sur les cartes et le menu)
   series/<série>/_index.md         Une page par série
-  about.md                         Page « À propos » (lien dans le pied de page)
+  about.md                         Page « À propos » (liens dans le menu principal et le pied de page)
   recherche.md                     Page de recherche
 archetypes/blog.md                 Modèle de nouvel article
 themes/pragmatias/
@@ -84,6 +84,15 @@ postcss.config.js                  PurgeCSS en production
 ## Écrire un contenu
 
 Tout contenu existe en deux versions : `content/fr/...` et `content/en/...`, avec le même chemin et le même nom de fichier. Les liens de changement de langue en dépendent.
+
+### Exclusion d'un contenu de l'indexaction
+
+Pour exclure un contenu de l'indexation, il faut ajoutez ces lignes dans son front matter :
+```yaml
+noindex: true
+sitemap:
+  disable: true
+```
 
 ### Ajouter un article
 
@@ -187,3 +196,5 @@ Libres : aucune page à créer, il suffit de les écrire dans `Tags : [...]`. Ga
 ## Points d'attention
 
 - PurgeCSS retire le CSS absent de `hugo_stats.json` : les classes ajoutées par JavaScript sont protégées dans `postcss.config.js` (préfixe `prag-` notamment).
+- Tester le feedxml avec `https://validator.w3.org/feed/`
+- Tester le HTML avec `https://validator.w3.org/nu/`

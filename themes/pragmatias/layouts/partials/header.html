@@ -22,7 +22,7 @@
                     {{ range .Site.Menus.global }}
                     {{ $on := or ($currentPage.IsMenuCurrent "global" .) (eq $cur (.URL | absLangURL)) (and (ne .URL "/") (hasPrefix $cur (.URL | absLangURL))) }}
                     <li class="nav-item{{ if $on }} prag-header-active {{end}}">
-                        <a class="nav-link" href="{{ .URL | absLangURL }}"{{ if $on }} aria-current="page"{{ end }}>{{ .Name }}</a>
+                        <a class="nav-link" href="{{ .URL | absLangURL }}"{{ if $on }} aria-current="page"{{ end }}>{{ with .Params.i18n }}{{ i18n . }}{{ else }}{{ .Name }}{{ end }}</a>
                     </li>
                     {{ end }}
                 </ul>

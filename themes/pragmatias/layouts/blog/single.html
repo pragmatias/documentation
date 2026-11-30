@@ -2,8 +2,8 @@
 {{ $sec := cond (eq .Section "carnet") "section_carnet" "section_blog" }}
 <div class="container-fluid">
 	<article class="blog-post {{ if .Params.toc }} blog-post-with-toc {{end}}" data-pagefind-body>
-		<meta data-pagefind-filter="section[content]" content="{{ i18n $sec }}">
-		{{ range .GetTerms "categories" }}<meta data-pagefind-filter="domain[content]" content="{{ .LinkTitle }}">{{ end }}
+		<span hidden data-pagefind-filter="section[data-value]" data-value="{{ i18n $sec }}"></span>
+		{{ range .GetTerms "categories" }}<span hidden data-pagefind-filter="domain[data-value]" data-value="{{ .LinkTitle }}"></span>{{ end }}
 	    <header>
 	        <div class="prag-card-badges">
 	            <a class="prag-pill" href="{{ cond (eq .Section "carnet") "/carnet/" "/blog/" | absLangURL }}">{{ i18n $sec }}</a>
