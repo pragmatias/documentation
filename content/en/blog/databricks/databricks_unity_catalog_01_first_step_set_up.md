@@ -1,6 +1,8 @@
 ---
-Categories : ["Databricks","Unity Catalog"]
+categories : ["Databricks"]
 Tags : ["Databricks","Unity Catalog"]
+series : ["Unity Catalog"]
+series_order : 1
 title : "Databricks : Unity Catalog - First Step - Part 1 - Set up"
 date : 2023-05-04
 draft : false

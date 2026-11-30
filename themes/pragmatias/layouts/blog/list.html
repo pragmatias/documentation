@@ -1,7 +1,11 @@
+{{- /* Pages /blog/ (Articles) et /carnet/ (notes) : même gabarit, la section est lue dans .Section. Le h1 reste dans le DOM (accessibilité, SEO) mais est masqué : les cartes et la liste servent de titre. */ -}}
 {{ define "main" }}
 <div class="container">
-
-    {{ partial "blog-list.html" . }}
-
+    <h1 class="visually-hidden">{{ .Title }}</h1>
+    {{ if eq .Section "carnet" }}
+        {{ partial "section-overview.html" (dict "page" . "sections" (slice "carnet") "series" false "title" (i18n "all_notes")) }}
+    {{ else }}
+        {{ partial "section-overview.html" (dict "page" . "sections" (slice "blog") "series" true "title" (i18n "all_articles")) }}
+    {{ end }}
 </div>
 {{ end }}

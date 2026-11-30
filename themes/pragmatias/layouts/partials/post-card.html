@@ -1,0 +1,29 @@
+{{- /* Carte compacte d'un article : domaine, série, titre, métadonnées, résumé */ -}}
+<article class="list-blog-post">
+    <header>
+        <div class="prag-card-badges">
+            {{ range .GetTerms "categories" }}<a class="prag-pill" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+            {{ $page := . }}
+            {{ $s := .GetTerms "series" }}
+            {{ if $s }}{{ $t := index $s 0 }}
+            <a class="prag-pill prag-pill-series" href="{{ $t.RelPermalink }}">{{ i18n "series_label" }} - {{ $page.Params.series_order }}/{{ len $t.Pages }}</a>
+            {{ end }}
+        </div>
+        <h2 class="list-blog-post-title">
+            <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        </h2>
+        <div class="list-blog-post-date">
+            <span>{{ .PublishDate.Day }} {{ i18n .PublishDate.Month }} {{ .PublishDate.Year }}</span>
+            - <span>{{ .ReadingTime }} {{ i18n "minute" }}</span>
+        </div>
+        <div class="list-blog-post-tags">
+            {{ range .Params.tags }}<a href="{{ "tags/" | absLangURL }}{{ . | urlize }}/">{{ . }}</a> {{ end }}
+        </div>
+    </header>
+    <div class="list-blog-post-summary">
+        {{ with .Params.tldr }}{{ . | markdownify }}{{ else }}{{ .Summary | safeHTML }}{{ end }}
+    </div>
+    <div class="list-blog-post-readmore">
+        <a href="{{ .RelPermalink }}">{{ i18n "more_read" }} →</a>
+    </div>
+</article>

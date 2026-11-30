@@ -1,6 +1,8 @@
 ---
-Categories : ["Spark"]
+categories : ["Spark"]
 Tags : ["Spark"]
+series : ["Spark 4"]
+series_order : 4
 title : "Spark : v4.x - Fonctionnalités - Scripts SQL, Session et Conformité ANSI"
 date : 2026-04-07
 draft : false

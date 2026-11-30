@@ -1,5 +1,5 @@
 ---
-Categories : ["Azure","Microsoft Fabric"]
+categories : ["Azure"]
 Tags : ["Azure","Microsoft Fabric"]
 title : "Azure : Microsoft Fabric Preview"
 date : 2023-07-24

@@ -1,6 +1,8 @@
 ---
-Categories : ["Spark"]
+categories : ["Spark"]
 Tags : ["Spark"]
+series : ["Spark 4"]
+series_order : 1
 title : "Spark : v4.x - Introduction"
 date : 2026-03-23
 draft : false

@@ -1,0 +1,38 @@
+{{- /* Domaines (une rangée par section), séries, puis liste paginée antéchronologique.
+Paramètres : page, sections, series (bool), title, term (optionnel : page de domaine ou de série qui filtre), reset (URL de la page non filtrée) */ -}}
+{{ $page := .page }}
+{{ $term := .term }}
+{{ $active := slice }}{{ $resetOf := "" }}{{ $reset := .reset }}{{ $dom := $term }}
+{{ with $term }}
+  {{ $active = slice .RelPermalink }}{{ $resetOf = .RelPermalink }}
+  {{ if eq .Data.Plural "series" }}
+    {{ with index ((index .Pages 0).GetTerms "categories") 0 }}{{ $dom = . }}{{ $active = $active | append .RelPermalink }}{{ $reset = .RelPermalink }}{{ end }}
+  {{ end }}
+{{ end }}
+{{ range .sections }}
+  {{ $sec := . }}
+  {{ $cats := dict }}
+  {{ range where site.RegularPages "Section" $sec }}{{ range .GetTerms "categories" }}{{ $cats = merge $cats (dict .RelPermalink .) }}{{ end }}{{ end }}
+  {{ $domains := slice }}{{ range $cats }}{{ $domains = $domains | append . }}{{ end }}
+  {{ $label := cond (eq $sec "carnet") (i18n "section_carnet") (i18n "section_blog") }}
+  {{ partial "card-row.html" (dict "id" (printf "domains-%s" $sec) "title" (printf "%s - %s" (i18n "domains") $label) "pages" (sort $domains "LinkTitle") "active" $active "resetOf" $resetOf "reset" $reset) }}
+{{ end }}
+{{ if .series }}
+  {{ $series := slice }}
+  {{ if $dom }}
+    {{ $sers := dict }}
+    {{ range $dom.Pages }}{{ range .GetTerms "series" }}{{ $sers = merge $sers (dict .RelPermalink .) }}{{ end }}{{ end }}
+    {{ range $sers }}{{ $series = $series | append . }}{{ end }}
+    {{ $series = sort $series "LinkTitle" }}
+  {{ else }}
+    {{ range site.Taxonomies.series.Alphabetical }}{{ $series = $series | append .Page }}{{ end }}
+  {{ end }}
+  {{ if $series }}{{ partial "card-row.html" (dict "id" "series" "title" (printf "%s - %s" (i18n "featured_series") (i18n "section_blog")) "pages" $series "active" $active "resetOf" $resetOf "reset" $reset) }}{{ end }}
+{{ end }}
+<section>
+    <h2 class="prag-section-title">{{ with $term }}{{ .LinkTitle }}{{ else }}{{ $.title }}{{ end }}</h2>
+    {{ $list := where site.RegularPages "Section" "in" .sections }}
+    {{ with $term }}{{ $list = where .Pages "Section" "in" $.sections }}{{ end }}
+    {{ range ($page.Paginate $list.ByPublishDate.Reverse).Pages }}{{ partial "post-card.html" . }}{{ end }}
+    {{- partial "pagination.html" $page -}}
+</section>

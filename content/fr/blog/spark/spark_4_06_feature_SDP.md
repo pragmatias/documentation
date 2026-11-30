@@ -1,6 +1,8 @@
 ---
-Categories : ["Spark"]
+categories : ["Spark"]
 Tags : ["Spark"]
+series : ["Spark 4"]
+series_order : 6
 title : "Spark : v4.x - Fonctionnalités - Spark Declarative Pipelines"
 date : 2026-05-18
 draft : false

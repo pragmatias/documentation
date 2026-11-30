@@ -1,0 +1,26 @@
+{{- /* Encadré de série dans un article : position, liste des parties, précédent / suivant */ -}}
+{{ $page := . }}
+{{ $s := .GetTerms "series" }}
+{{ if $s }}
+{{ $t := index $s 0 }}
+{{ $parts := sort $t.Pages "Params.series_order" }}
+{{ $idx := 0 }}
+{{ range $i, $p := $parts }}{{ if eq $p $page }}{{ $idx = $i }}{{ end }}{{ end }}
+<aside class="prag-series" data-pagefind-ignore>
+    <div class="prag-series-head">
+        {{ i18n "series_label" }} <a href="{{ $t.RelPermalink }}">{{ $t.Title }}</a>
+        <span class="prag-series-pos">{{ i18n "part_label" }} {{ add $idx 1 }} {{ i18n "part_of" }} {{ len $parts }}</span>
+    </div>
+    <ol class="prag-series-list">
+        {{ range $parts }}
+        <li{{ if eq . $page }} class="prag-series-current" aria-current="page"{{ end }}>
+            {{ if eq . $page }}{{ .Title }}{{ else }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
+        </li>
+        {{ end }}
+    </ol>
+    <div class="prag-series-nav">
+        {{ if gt $idx 0 }}{{ with index $parts (sub $idx 1) }}<a href="{{ .RelPermalink }}">← {{ i18n "prev" }}</a>{{ end }}{{ else }}<span></span>{{ end }}
+        {{ if lt (add $idx 1) (len $parts) }}{{ with index $parts (add $idx 1) }}<a href="{{ .RelPermalink }}">{{ i18n "next" }} →</a>{{ end }}{{ end }}
+    </div>
+</aside>
+{{ end }}

@@ -1,0 +1,19 @@
+{{- /* Rangée de cartes sur une seule ligne, défilable horizontalement. Paramètres : id, title, pages (liste de pages de termes) */ -}}
+<section class="prag-row-section">
+    <div class="prag-row-head">
+        <h2 class="prag-section-title">{{ .title }}</h2>
+        <div class="prag-row-arrows" aria-hidden="true">
+            <button type="button" data-row-scroll="-1" data-row-target="row-{{ .id }}" tabindex="-1">‹</button>
+            <button type="button" data-row-scroll="1" data-row-target="row-{{ .id }}" tabindex="-1">›</button>
+        </div>
+    </div>
+    <div class="prag-row" id="row-{{ .id }}">
+        {{ range .pages }}
+        {{ $on := in $.active .RelPermalink }}
+        <a class="prag-card prag-card-link{{ if $on }} prag-card-active{{ end }}" href="{{ if and $on $.reset (eq .RelPermalink $.resetOf) }}{{ $.reset }}{{ else }}{{ .RelPermalink }}{{ end }}"{{ if $on }} aria-current="true"{{ end }}>
+            <h3 class="h5">{{ .LinkTitle }} <span class="badge prag-tag-badge">{{ len .Pages }}</span></h3>
+            {{ with .Description }}<p>{{ . }}</p>{{ end }}
+        </a>
+        {{ end }}
+    </div>
+</section>

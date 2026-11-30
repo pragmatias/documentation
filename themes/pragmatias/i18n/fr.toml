@@ -8,9 +8,6 @@ other = "Continuer la lecture"
 [build]
 other = "Généré avec"
 
-[goto]
-other = "Aller vers le"
-
 [lastUpd]
 other = "Dernière modification"
 
@@ -95,3 +92,71 @@ other = "Réduire"
 
 [theme_crepuscule-clair]
 other = "Crépuscule clair"
+
+[published]
+other = "Publié"
+
+[series_label]
+other = "Série"
+
+[part_label]
+other = "Partie"
+
+[part_of]
+other = "sur"
+
+[prev]
+other = "Précédent"
+
+[next]
+other = "Suivant"
+
+[domains]
+other = "Domaines"
+
+[featured_series]
+other = "Séries"
+
+[all_articles]
+other = "Tous les articles"
+
+
+
+[related]
+other = "À lire aussi"
+
+[outdated]
+other = "Cet article a plus de deux ans : les versions et les interfaces ont peut-être changé."
+
+[tldr]
+other = "En bref :"
+
+[search]
+other = "Rechercher"
+
+[section_blog]
+other = "Articles"
+
+[section_carnet]
+other = "Carnet"
+
+[archives]
+other = "Archives"
+
+[about_link]
+other = "À propos"
+
+[all_posts]
+other = "Tous les articles et notes"
+
+[all_notes]
+other = "Toutes les notes"
+
+[archive_all]
+other = "Tout afficher"
+
+[kind_article]
+other = "Article"
+
+[kind_note]
+other = "Note"

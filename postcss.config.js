@@ -14,8 +14,9 @@ module.exports = {
         // Classes ajoutées dynamiquement par le JavaScript (Bootstrap collapse/dropdown, thème, sommaire, blocs de code…)
         standard: [/^prag-/, "show", "collapsing", "collapsed", "active", "disabled"],
         // Sélecteurs d'attributs posés par le JavaScript (absents de hugo_stats.json) :
-        // data-theme (thèmes), data-bs-popper / data-popper-placement (position des menus déroulants)
-        greedy: [/data-theme/, /data-bs-theme/, /data-bs-popper/, /data-popper-placement/, /aria-pressed/],
+        // data-theme (thèmes), data-bs-popper / data-popper-placement (position des menus déroulants),
+        // [hidden] (flèches des rangées de cartes et filtre des archives, voir main.js)
+        greedy: [/data-theme/, /data-bs-theme/, /data-bs-popper/, /data-popper-placement/, /aria-pressed/, /hidden/],
         // Coloration syntaxique : les classes posées par Chroma (.ln, .line, .k, .s…) n'apparaissent pas
         // dans hugo_stats.json ; on garde tout sélecteur contenant .chroma et ses descendants
         deep: [/^chroma$/],

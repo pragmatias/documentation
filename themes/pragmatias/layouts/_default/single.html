@@ -1,0 +1,9 @@
+{{ define "main" }}
+<div class="container">
+    <article class="blog-post">
+        <h1 class="blog-post-title h2">{{ .Title }}</h1>
+        <div class="blog-post-main">{{ .Content }}</div>
+        {{ if .Params.searchpage }}<div id="prag-search-page" data-search-page></div>{{ end }}
+    </article>
+</div>
+{{ end }}

@@ -1,6 +1,8 @@
 ---
-Categories : ["Spark"]
+categories : ["Spark"]
 Tags : ["Spark"]
+series : ["Spark 4"]
+series_order : 2
 title : "Spark : v4.x - Features - Spark Connect"
 date : 2026-03-30
 draft : false

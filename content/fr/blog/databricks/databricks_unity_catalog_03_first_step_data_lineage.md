@@ -1,6 +1,8 @@
 ---
-Categories : ["Databricks","Unity Catalog"]
+categories : ["Databricks"]
 Tags : ["Databricks","Unity Catalog"]
+series : ["Unity Catalog"]
+series_order : 3
 title : "Databricks : Unity Catalog - Découverte - Partie 3 - Data Lineage"
 date : 2023-05-12
 draft : false

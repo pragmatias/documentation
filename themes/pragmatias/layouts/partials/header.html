@@ -1,7 +1,7 @@
     <div class="navbar navbar-expand-md prag-bg-primary prag-header" role="navigation">
         <div class="container-fluid  justify-content-center">
             <div class="navbar-brand">
-                <a href="{{ "/blog/" | absLangURL }}">
+                <a href="{{ "/" | absLangURL }}">
                     <img src="/images/logo_pragmatias.svg" alt="pragmatias">
                 </a>
             </div>
@@ -12,10 +12,17 @@
 
             <div class="collapse navbar-collapse" id="navbarSupportedContent1">
                 <ul class="navbar-nav text-center">
+                    {{- /* Entrée active du menu : les entrées de config.toml n'ont pas de pageRef, IsMenuCurrent ne suffit donc pas.
+                           $cur = URL de référence de la page courante, comparée à l'URL de chaque entrée (égalité, ou préfixe sauf pour l'accueil).
+                           Les articles/notes (/AAAA/MM/JJ/titre/) et les pages de domaine/série sont rattachés à leur section (Articles ou Carnet). */ -}}
                     {{ $currentPage := . }}
+                    {{ $cur := .Permalink }}
+                    {{ if and (not .IsPage) (in (slice "categories" "series") .Data.Plural) .Pages }}{{ $cur = printf "/%s/" (index .Pages 0).Section | absLangURL }}{{ end }}
+                    {{ if and .IsPage (in (slice "blog" "carnet") .Section) }}{{ $cur = printf "/%s/" .Section | absLangURL }}{{ end }}
                     {{ range .Site.Menus.global }}
-                    <li class="nav-item{{ if or ($currentPage.IsMenuCurrent "global" .) ($currentPage.HasMenuCurrent "global" .) }} prag-header-active {{end}}">
-                        <a class="nav-link" href="{{ .URL | absLangURL }}">{{ .Name }}</a>
+                    {{ $on := or ($currentPage.IsMenuCurrent "global" .) (eq $cur (.URL | absLangURL)) (and (ne .URL "/") (hasPrefix $cur (.URL | absLangURL))) }}
+                    <li class="nav-item{{ if $on }} prag-header-active {{end}}">
+                        <a class="nav-link" href="{{ .URL | absLangURL }}"{{ if $on }} aria-current="page"{{ end }}>{{ .Name }}</a>
                     </li>
                     {{ end }}
                 </ul>
@@ -35,6 +42,12 @@
                         </li>
                          {{ end}}
                       {{ end }}
+
+                    <li class="nav-item">
+                      <button type="button" class="prag-search-btn prag_header_svg me-1 ms-1" data-bs-toggle="modal" data-bs-target="#prag-search-modal" aria-label="{{ i18n "search" }}" title="{{ i18n "search" }} (Ctrl+K)">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="1.5 1.5 21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                      </button>
+                    </li>
 
                     <li class="nav-item">
                       <a href="{{ with .Site.Home.OutputFormats.Get "RSS" }}{{ .RelPermalink }}{{ end }}" title="{{ .Site.Title }}" class="prag_header_svg me-1 ms-1">

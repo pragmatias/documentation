@@ -1,6 +1,8 @@
 ---
-Categories : ["Spark"]
+categories : ["Spark"]
 Tags : ["Spark"]
+series : ["Spark 4"]
+series_order : 5
 title : "Spark : v4.x - Fonctionnalités - Variant Data Type"
 date : 2026-05-01
 draft : false

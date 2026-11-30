@@ -1,0 +1,42 @@
+{{- /* Menu de gauche contextuel : Articles seuls, Carnet seul, ou les deux (accueil, autres pages). Domaine = lien filtre + titres des articles. */ -}}
+{{ $scope := "all" }}
+{{ if in (slice "blog" "carnet") .Section }}{{ $scope = .Section }}
+{{ else if and (eq .Kind "term") .Pages }}{{ $scope = (index .Pages 0).Section }}{{ end }}
+{{ $arch := eq .Section "archives" }}
+{{ $cur := slice .RelPermalink }}
+{{ if .IsPage }}{{ range .GetTerms "categories" }}{{ $cur = $cur | append .RelPermalink }}{{ end }}{{ range .GetTerms "series" }}{{ $cur = $cur | append .RelPermalink }}{{ end }}{{ end }}
+{{ $secs := slice "blog" "carnet" }}
+{{ if ne $scope "all" }}{{ $secs = slice $scope }}{{ end }}
+<nav class="prag-sidebar-nav" aria-label="{{ i18n "domains" }}" data-pagefind-ignore{{ if $arch }} data-archive-filter{{ end }}>
+{{ if $arch }}<a class="prag-side-reset" href="{{ "/archives/" | absLangURL }}">{{ i18n "archive_all" }}</a>{{ end }}
+{{ range $secs }}
+  {{ $sec := . }}
+  {{ $posts := where site.RegularPages "Section" $sec }}
+  {{ $cats := dict }}
+  {{ range $posts }}{{ range .GetTerms "categories" }}{{ $cats = merge $cats (dict .RelPermalink .) }}{{ end }}{{ end }}
+  {{ $domains := slice }}{{ range $cats }}{{ $domains = $domains | append . }}{{ end }}
+  {{ $isCur := false }}
+  <div class="prag-side-title"><a href="{{ cond (eq $sec "carnet") "/carnet/" "/blog/" | absLangURL }}">{{ cond (eq $sec "carnet") (i18n "section_carnet") (i18n "section_blog") }}</a></div>
+  {{ range sort $domains "LinkTitle" }}
+    {{ $dom := . }}
+    {{ $items := (where $dom.Pages "Section" $sec).ByLastmod.Reverse }}
+    {{ $open := in $cur $dom.RelPermalink }}
+    {{ range $items }}{{ if in $cur .RelPermalink }}{{ $open = true }}{{ end }}{{ end }}
+    <details class="prag-side-dom{{ if in $cur $dom.RelPermalink }} prag-side-current{{ end }}"{{ if $open }} open{{ end }}>
+      <summary><a href="{{ if $arch }}{{ "/archives/" | absLangURL }}#c-{{ $dom.Data.Term | urlize }}{{ else }}{{ $dom.RelPermalink }}{{ end }}">{{ $dom.LinkTitle }}</a> <span class="prag-side-count">{{ len $items }}</span></summary>
+      <ul>
+        {{ range $items }}<li{{ if in $cur .RelPermalink }} class="prag-side-current"{{ end }}><time class="prag-side-date" datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "2006-01-02" }}</time> <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}
+      </ul>
+    </details>
+  {{ end }}
+  {{ if eq $sec "blog" }}
+    {{ $sers := dict }}
+    {{ range $posts }}{{ range .GetTerms "series" }}{{ $sers = merge $sers (dict .RelPermalink .) }}{{ end }}{{ end }}
+    {{ $sl := slice }}{{ range $sers }}{{ $sl = $sl | append . }}{{ end }}
+    {{ if $sl }}
+    <div class="prag-side-subtitle">{{ i18n "featured_series" }}</div>
+    <ul>{{ range sort $sl "LinkTitle" }}<li{{ if in $cur .RelPermalink }} class="prag-side-current"{{ end }}><a href="{{ if $arch }}{{ "/archives/" | absLangURL }}#s-{{ .Data.Term | urlize }}{{ else }}{{ .RelPermalink }}{{ end }}">{{ .LinkTitle }}</a></li>{{ end }}</ul>
+    {{ end }}
+  {{ end }}
+{{ end }}
+</nav>

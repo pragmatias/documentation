@@ -1,6 +1,8 @@
 ---
-Categories : ["Databricks","Unity Catalog"]
+categories : ["Databricks"]
 Tags : ["Databricks","Unity Catalog"]
+series : ["Unity Catalog"]
+series_order : 2
 title : "Databricks : Unity Catalog - Découverte - Partie 2 - Gestion des données"
 date : 2023-05-10
 draft : false

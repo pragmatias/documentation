@@ -46,6 +46,10 @@ jobs:
       - name: Build
         run: hugo --minify --panicOnWarning
 
+      # Index de recherche (Pagefind) généré à partir du HTML produit
+      - name: Search index
+        run: npx pagefind --site public
+
       - name: AfterBuild
         run: echo "www.pragmatias.fr" > public/CNAME
 

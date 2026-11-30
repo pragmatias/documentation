@@ -1,32 +1,42 @@
 {{ define "main" }}
+{{ $sec := cond (eq .Section "carnet") "section_carnet" "section_blog" }}
 <div class="container-fluid">
-	<article class="blog-post {{ if .Params.toc }} blog-post-with-toc {{end}}">
+	<article class="blog-post {{ if .Params.toc }} blog-post-with-toc {{end}}" data-pagefind-body>
+		<meta data-pagefind-filter="section[content]" content="{{ i18n $sec }}">
+		{{ range .GetTerms "categories" }}<meta data-pagefind-filter="domain[content]" content="{{ .LinkTitle }}">{{ end }}
 	    <header>
-	        <h1 class="blog-post-title h2">
-	            {{ .Title }}
-	        </h1>
-	        <div class="blog-post-date">
-	            <span>{{ i18n "lastUpd" }} : {{.Lastmod.Day}} {{i18n .Lastmod.Month}} {{.Lastmod.Year}}
-	            </span>
+	        <div class="prag-card-badges">
+	            <a class="prag-pill" href="{{ cond (eq .Section "carnet") "/carnet/" "/blog/" | absLangURL }}">{{ i18n $sec }}</a>
+	            {{ range .GetTerms "categories" }}<a class="prag-pill" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
 	        </div>
-
+	        <h1 class="blog-post-title h2">{{ .Title }}</h1>
+	        <div class="blog-post-date">
+	            <span>{{ i18n "published" }} : {{ .PublishDate.Day }} {{ i18n .PublishDate.Month }} {{ .PublishDate.Year }}
+	            - {{ i18n "lastUpd" }} : {{ .Lastmod.Day }} {{ i18n .Lastmod.Month }} {{ .Lastmod.Year }}</span>
+	        </div>
 			<div class="blog-post-date">
-			{{ i18n "lecture_time" }} : {{.ReadingTime}} {{ i18n "minute" }} - {{.WordCount}} {{ i18n "word" }}
+			{{ i18n "lecture_time" }} : {{ .ReadingTime }} {{ i18n "minute" }} - {{ .WordCount }} {{ i18n "word" }}
 			</div>
-
 			<div class="blog-post-tags">
 			<strong>Tags:</strong>
 			    {{ range .Params.tags }}
 			        <a href="{{ "tags/" | absLangURL }}{{ . | urlize }}/"> {{ . }}</a>
 			    {{ end }}
 			</div>
-
-
-			
 	    </header>
 
+		{{ if gt (now.Sub .Lastmod).Hours 17520 }}
+		<p class="prag-outdated" data-pagefind-ignore>{{ i18n "outdated" }}</p>
+		{{ end }}
+
+		{{ with .Params.tldr }}
+		<div class="prag-tldr"><strong>{{ i18n "tldr" }}</strong> {{ . | markdownify }}</div>
+		{{ end }}
+
+		{{ partial "series-box.html" . }}
+
 {{ if .Params.toc }}
-	  	<aside class="prag-toc">
+	  	<aside class="prag-toc" data-pagefind-ignore>
 		<h2 class="prag-toc-head">{{ i18n "summary" }}</h2>
 		<div class="prag-toc-body">
 		{{ .TableOfContents }}
@@ -34,21 +44,23 @@
 		</aside>
 {{ end }}
 
-		<!-- barre de progression de lecture -->
 		<div id="prag-progress" aria-hidden="true"></div>
 
-		<!-- go on top of the page (mobile navigation) -->
 		<a id="showTopBtn" href="#" class="prag-sticky-hide" aria-label="{{ i18n "back_to_top" }}" title="{{ i18n "back_to_top" }}">
 			{{ partial "svg/up-arrow.svg" (dict "size" "24px") }}
 		</a>
-
 
 	    <div class="blog-post-main">
 	    	{{ .Content }}
 	  	</div>
 
-
-
+		{{ $rel := first 3 (site.RegularPages.Related .) }}
+		{{ with $rel }}
+		<aside class="prag-related" data-pagefind-ignore>
+			<h2 class="h5">{{ i18n "related" }}</h2>
+			<ul>{{ range . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>
+		</aside>
+		{{ end }}
 	</article>
 </div>
-{{ end }}
+{{ end }}

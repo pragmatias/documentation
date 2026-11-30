@@ -1,0 +1,9 @@
+{{- /* Fenêtre de recherche Pagefind (ouverte par la loupe ou Ctrl+K). L'index est généré après hugo : npx pagefind. */ -}}
+<div class="modal fade prag-search-modal" id="prag-search-modal" tabindex="-1" aria-label="{{ i18n "search" }}" aria-hidden="true"
+     data-pagefind-css="{{ "pagefind/pagefind-ui.css" | relURL }}" data-pagefind-js="{{ "pagefind/pagefind-ui.js" | relURL }}">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content prag-search-content">
+            <div class="modal-body"><div id="prag-search" data-search-host></div></div>
+        </div>
+    </div>
+</div>

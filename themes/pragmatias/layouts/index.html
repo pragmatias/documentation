@@ -1,7 +1,6 @@
+{{- /* Page d'accueil « Blog » : articles et notes mélangés. Tout est dans partials/section-overview.html (rangées de cartes, liste paginée). */ -}}
 {{ define "main" }}
-<div class="container">
-
-    {{ partial "blog-list.html" . }}
-
+<div class="container prag-home">
+    {{ partial "section-overview.html" (dict "page" . "sections" (slice "blog" "carnet") "series" false "title" (i18n "all_posts")) }}
 </div>
 {{ end }}

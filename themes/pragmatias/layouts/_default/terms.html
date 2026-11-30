@@ -1,16 +1,45 @@
+{{- /* Index d'une taxonomie. series : grille des séries ; tags : deux blocs (Articles puis Carnet) avec compteur par section ; autres : liste alphabétique. */ -}}
 {{ define "main" }}
 <div class="container prag-tags">
-	{{ $type := .Type }}
-	{{ range $key, $value := .Data.Terms.Alphabetical }}
-	  {{ $name := .Name }}
-	  {{ $count := .Count }}
-	  {{ with $.Site.GetPage (printf "/%s/%s" $type $name) }}
-	  <p>
-	    <a class="" href="{{ .Permalink }}">
-	      {{ $name | humanize }} <span class="ms-2 badge prag-tag-badge">{{ $count }}</span>
-	    </a>
-	  </p>
-	  {{ end }}
-	{{ end }}
+    <h1 class="h2 prag-page-title">{{ .Title }}</h1>
+
+    {{ if eq .Data.Plural "series" }}
+    <div class="prag-grid">
+        {{ range .Data.Terms.Alphabetical }}
+        {{ $p := .Page }}
+        <section class="prag-card">
+            <h2 class="h4"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>
+                <span class="ms-2 badge prag-tag-badge">{{ .Count }}</span></h2>
+            {{ with $p.Description }}<p>{{ . }}</p>{{ end }}
+            <ol class="prag-series-list">
+                {{ range sort $p.Pages "Params.series_order" }}
+                <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+                {{ end }}
+            </ol>
+        </section>
+        {{ end }}
+    </div>
+    {{ else if eq .Data.Plural "tags" }}
+    {{- /* Tags en deux lignes : Articles / Carnet */ -}}
+    <div>
+    {{ range slice "blog" "carnet" }}
+      {{ $sec := . }}
+      {{ $count := dict }}
+      {{ range where site.RegularPages "Section" $sec }}{{ range .Params.tags }}{{ $count = merge $count (dict . (add (index $count . | default 0) 1)) }}{{ end }}{{ end }}
+      <div class="mb-4">
+        <h2 class="prag-section-title">{{ cond (eq $sec "carnet") (i18n "section_carnet") (i18n "section_blog") }}</h2>
+        <p class="prag-tag-list">
+        {{ range $tag, $n := $count }}<a class="prag-pill" href="{{ "tags/" | absLangURL }}{{ $tag | urlize }}/">{{ $tag }} <span class="badge prag-tag-badge">{{ $n }}</span></a> {{ end }}
+        </p>
+      </div>
+    {{ end }}
+    </div>
+    {{ else }}
+    {{ range .Data.Terms.Alphabetical }}
+    <p>
+        <a href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <span class="ms-2 badge prag-tag-badge">{{ .Count }}</span></a>
+    </p>
+    {{ end }}
+    {{ end }}
 </div>
 {{ end }}

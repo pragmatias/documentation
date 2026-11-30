@@ -1,6 +1,8 @@
 ---
-Categories : ["Spark"]
+categories : ["Spark"]
 Tags : ["Spark"]
+series : ["Spark 4"]
+series_order : 3
 title : "Spark : v4.x - Features - SQL Collation Support"
 date : 2026-04-02
 draft : false

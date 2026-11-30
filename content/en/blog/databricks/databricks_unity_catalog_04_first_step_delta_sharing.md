@@ -1,6 +1,8 @@
 ---
-Categories : ["Databricks","Unity Catalog"]
+categories : ["Databricks"]
 Tags : ["Databricks","Unity Catalog"]
+series : ["Unity Catalog"]
+series_order : 4
 title : "Databricks : Unity Catalog - First Step - Part 4 - Delta Sharing"
 date : 2023-05-21
 draft : false

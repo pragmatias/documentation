@@ -1,3 +1,4 @@
+{{- /* Archives : tous les articles et notes, groupés par année. data-terms (c-domaine / s-série) permet au menu de gauche de filtrer la liste côté client (assets/js/main.js, section Archives). */ -}}
 {{ define "main" }}
 <div class="container">
     {{ $v1 := where .Site.RegularPages "Type" "blog" }}
@@ -6,7 +7,7 @@
         <div class="arch-post-year">{{ .Key }}</div>
         <ul class="arch-post-list">
             {{ range (where .Pages "Type" "blog") }}
-            <li class="arch-post-item">
+            <li class="arch-post-item" data-terms="{{ range (.GetTerms "categories") }}c-{{ .Data.Term | urlize }} {{ end }}{{ range (.GetTerms "series") }}s-{{ .Data.Term | urlize }} {{ end }}">
                 <a href="{{ .RelPermalink }}">
                     <span class="arch-post-title">{{ .Title }}</span>
                     <span class="arch-post-day">
@@ -18,6 +19,7 @@
                    {{ range .Params.tags }}
                      <a href="{{ "tags/" | absLangURL }}{{ . | urlize }}/"> {{ . }}</a>
                    {{ end}}
+                   <span class="arch-post-kind">{{ cond (eq .Section "carnet") (i18n "kind_note") (i18n "kind_article") }}</span>
                 </div>
             </li>
             {{ end }}

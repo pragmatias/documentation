@@ -1,10 +1,14 @@
+{{- /* Page d'un terme. categories et series (domaine / série) : même mise en page que la section, filtrée sur le terme (section déduite de la 1re page ; reset = lien de retour quand on reclique la carte active). Autres taxonomies (tags) : liste simple. */ -}}
 {{ define "main" }}
-<div class="container">
-<!--	<div class="prag-tags-titre">
-		<p> Tags : {{ .Title }} </p>
-	</div> -->
-
-	{{ partial "blog-list.html" . }}
-
+<div class="container{{ if in (slice "categories" "series") .Data.Plural }} prag-home{{ end }}">
+{{ if in (slice "categories" "series") .Data.Plural }}
+    {{ $sec := "blog" }}{{ if .Pages }}{{ $sec = (index .Pages 0).Section }}{{ end }}
+    <h1 class="visually-hidden">{{ .Title }}</h1>
+    {{ partial "section-overview.html" (dict "page" . "term" . "sections" (slice $sec) "series" (ne $sec "carnet") "title" .LinkTitle "reset" (cond (eq $sec "carnet") "/carnet/" "/blog/" | absLangURL)) }}
+{{ else }}
+    <h1 class="h2 prag-page-title">{{ .Title }}</h1>
+    {{ with .Description }}<p class="prag-page-intro">{{ . }}</p>{{ end }}
+    {{ partial "blog-list.html" . }}
+{{ end }}
 </div>
 {{ end }}

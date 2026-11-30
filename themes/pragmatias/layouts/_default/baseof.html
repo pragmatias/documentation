@@ -3,9 +3,14 @@
     {{- partial "head.html" . -}}
     <body>
         {{- partial "header.html" . -}}
+        {{- /* .prag-docs : menu de gauche (visible >= 992 px, voir CSS) + contenu */ -}}
+        <div class="prag-docs">
+        <aside class="prag-sidebar">{{- partial "sidebar.html" . -}}</aside>
         <div id="content">
         {{- block "main" . }}{{- end }}
         </div>
+        </div>
         {{- partial "footer.html" . -}}
+        {{- partial "search-modal.html" . -}}
     </body>
 </html>

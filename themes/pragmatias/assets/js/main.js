@@ -289,3 +289,103 @@
     resizeTimer = setTimeout(function () { blocks.forEach(refresh); }, 150);
   });
 })();
+
+// Recherche Pagefind : chargement différé de l'interface à la première ouverture (loupe ou Ctrl+K).
+(function () {
+  "use strict";
+
+  var modalEl = document.getElementById("prag-search-modal");
+  if (!modalEl) return;
+  var loaded = null;
+
+  function load() {
+    if (loaded) return loaded;
+    loaded = new Promise(function (resolve, reject) {
+      var css = document.createElement("link");
+      css.rel = "stylesheet";
+      css.href = modalEl.dataset.pagefindCss;
+      document.head.appendChild(css);
+      var js = document.createElement("script");
+      js.src = modalEl.dataset.pagefindJs;
+      js.onload = resolve;
+      js.onerror = reject;
+      document.head.appendChild(js);
+    }).then(function () {
+      document.querySelectorAll("[data-search-host], [data-search-page]").forEach(function (el) {
+        new window.PagefindUI({ element: el, showSubResults: true, showImages: false, resetStyles: false });
+      });
+    });
+    return loaded;
+  }
+
+  modalEl.addEventListener("shown.bs.modal", function () {
+    load().then(function () {
+      var input = modalEl.querySelector("input");
+      if (input) input.focus();
+    });
+  });
+
+  // Page /recherche/ : l'interface s'affiche directement, ?q=… est repris par Pagefind.
+  if (document.querySelector("[data-search-page]")) load();
+
+  document.addEventListener("keydown", function (e) {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      bootstrap.Modal.getOrCreateInstance(modalEl).show();
+    }
+  });
+})();
+
+// Rangées de cartes (domaines / séries) : flèches ‹ › en plus du défilement natif.
+(function () {
+  "use strict";
+  // Flèches affichées seulement si la rangée déborde de la largeur disponible.
+  function updateArrows() {
+    document.querySelectorAll(".prag-row").forEach(function (row) {
+      var arrows = row.closest(".prag-row-section").querySelector(".prag-row-arrows");
+      if (arrows) arrows.hidden = row.scrollWidth <= row.clientWidth + 1;
+    });
+  }
+  updateArrows();
+  window.addEventListener("resize", updateArrows);
+  window.addEventListener("load", updateArrows);
+  document.querySelectorAll("[data-row-scroll]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var row = document.getElementById(btn.dataset.rowTarget);
+      if (row) row.scrollBy({ left: Number(btn.dataset.rowScroll) * 280, behavior: "smooth" });
+    });
+  });
+})();
+
+// Archives : le menu de gauche filtre la liste (ancre #c-domaine ou #s-serie).
+(function () {
+  "use strict";
+  var items = document.querySelectorAll(".arch-post-item");
+  var nav = document.querySelector("[data-archive-filter]");
+  if (!items.length || !nav) return;
+  function apply() {
+    var key = decodeURIComponent(location.hash.replace("#", ""));
+    items.forEach(function (li) {
+      var terms = (li.dataset.terms || "").split(" ");
+      li.hidden = !!key && terms.indexOf(key) === -1;
+    });
+    document.querySelectorAll(".arch-posts-group").forEach(function (g) {
+      g.hidden = !g.querySelector(".arch-post-item:not([hidden])");
+    });
+    nav.querySelectorAll("a[href*='#']").forEach(function (a) {
+      var on = key && a.getAttribute("href").split("#")[1] === key;
+      a.parentElement.classList.toggle("prag-side-current", !!on);
+      if (on) { var d = a.closest("details"); if (d) d.open = true; }
+    });
+    var reset = nav.querySelector(".prag-side-reset");
+    if (reset) reset.style.display = key ? "block" : "none";
+  }
+  window.addEventListener("hashchange", apply);
+  apply();
+})();
+
+// Rangées : la carte sélectionnée est amenée dans la zone visible.
+document.querySelectorAll(".prag-card-active").forEach(function (c) {
+  var row = c.closest(".prag-row");
+  if (row) row.scrollLeft = Math.max(0, c.offsetLeft - row.offsetLeft - 16);
+});

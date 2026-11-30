@@ -1,6 +1,8 @@
 ---
-Categories : ["Databricks","Unity Catalog"]
+categories : ["Databricks"]
 Tags : ["Databricks","Unity Catalog"]
+series : ["Unity Catalog"]
+series_order : 5
 title : "Databricks : Unity Catalog - First Step - Part 5 - Delta Live Tables"
 date : 2023-06-12
 draft : false

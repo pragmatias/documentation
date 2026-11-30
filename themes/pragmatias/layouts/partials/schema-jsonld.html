@@ -1,9 +1,9 @@
 {{- /* Données structurées schema.org (JSON-LD) : WebSite sur l'accueil, BlogPosting sur les articles */ -}}
-{{- $author := dict "@type" "Person" "name" (.Params.author | default site.Params.author) "url" site.Home.Permalink -}}
+{{- $author := dict "@type" "Person" "name" (.Params.author | default site.Params.author) "url" site.Home.Permalink "sameAs" (slice site.Params.github) -}}
 {{- if .IsHome -}}
 {{- $data := dict
   "@context" "https://schema.org"
-  "@type" "WebSite"
+  "@type" "Blog"
   "name" site.Title
   "url" .Permalink
   "inLanguage" site.Language.Locale
@@ -26,6 +26,7 @@
   "author" $author
   "publisher" $author
 -}}
+{{- with index (.GetTerms "series") 0 }}{{ $data = merge $data (dict "isPartOf" (dict "@type" "CreativeWorkSeries" "name" .Title "url" .Permalink)) }}{{ end -}}
 {{- with .Params.tags }}{{ $data = merge $data (dict "keywords" (delimit . ", ")) }}{{ end -}}
 {{- with .Params.images | default site.Params.images }}{{ $data = merge $data (dict "image" (apply . "absURL" ".")) }}{{ end -}}
 <script type="application/ld+json">{{ $data | jsonify (dict "noHTMLEscape" true) | safeJS }}</script>

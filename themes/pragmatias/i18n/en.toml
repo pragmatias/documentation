@@ -8,9 +8,6 @@ other = "Read more"
 [build]
 other = "Build With"
 
-[goto]
-other = "Go to"
-
 [lastUpd]
 other = "Last update"
 
@@ -95,3 +92,71 @@ other = "Collapse"
 
 [theme_crepuscule-clair]
 other = "Light dusk"
+
+[published]
+other = "Published"
+
+[series_label]
+other = "Series"
+
+[part_label]
+other = "Part"
+
+[part_of]
+other = "of"
+
+[prev]
+other = "Previous"
+
+[next]
+other = "Next"
+
+[domains]
+other = "Topics"
+
+[featured_series]
+other = "Series"
+
+[all_articles]
+other = "All articles"
+
+
+
+[related]
+other = "Related reading"
+
+[outdated]
+other = "This article is more than two years old: versions and interfaces may have changed."
+
+[tldr]
+other = "In short:"
+
+[search]
+other = "Search"
+
+[section_blog]
+other = "Articles"
+
+[section_carnet]
+other = "Notebook"
+
+[archives]
+other = "Archives"
+
+[about_link]
+other = "About"
+
+[all_posts]
+other = "All articles and notes"
+
+[all_notes]
+other = "All notes"
+
+[archive_all]
+other = "Show all"
+
+[kind_article]
+other = "Article"
+
+[kind_note]
+other = "Note"
