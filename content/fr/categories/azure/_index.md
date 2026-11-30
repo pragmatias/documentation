@@ -1,4 +1,4 @@
 ---
 title: "Azure"
-description: "Services de données Azure et Microsoft Fabric."
+description: "Services Azure et Microsoft Fabric."
 ---

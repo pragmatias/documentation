@@ -74,6 +74,7 @@ To get the list of available collation : `SELECT * FROM collations();`
 3. **Very Limited Collation Family Support**  : Spark 4 has limited support, you need to check if your collation is managed by your spark version. With Spark 4.0.1, only UTF8 is supported with selected locale-specific collations.
 4. **Limited Collation functionality Support** : Not all collations are supported for partitioned columns and no collation inference from Data Sources (You must manually specify collation in Spark object definition). 
 
+> [!Note] 
 > **When not to use Collation** : 
 > * For performance-critical joins.
 > * For partition keys.

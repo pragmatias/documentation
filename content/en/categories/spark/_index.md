@@ -1,4 +1,4 @@
 ---
 title: "Spark"
-description: "Distributed processing engine: new features, APIs and good practices."
+description: "Multi-language distributed processing engine."
 ---

@@ -1,4 +1,4 @@
 ---
 title: "Spark"
-description: "Moteur de traitement distribué : nouveautés, API et bonnes pratiques."
+description: "Moteur multi-langage de traitement distribué."
 ---

@@ -906,6 +906,7 @@ Spark 4.0 introduces multi-statement scripts that execute as a single unit. Scri
 
 The script parser breaks input into individual statements and builds an execution plan. Each statement executes sequentially. Variables declared in early statements are available to later statements. Control flow statements (IF/ELSE, WHILE) alter execution order based on runtime conditions.
 
+> [!Note] 
 > - Scripts execute on the Spark driver. 
 > - Control flow is evaluated on the driver, not distributed to executors.
 > - Each statement goes through normal Catalyst optimization and execution. 

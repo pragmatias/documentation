@@ -45,7 +45,8 @@ The Spark Connect is composed of three new components:
 
 Spark Connect maintains session isolation (Client no longer holds SparkContext). Each client connection gets a unique session ID. Session variables, temporary views, and cached data are scoped to the session. This enables multi-tenant deployments where clients cannot interfere with each other.
 
-> Warning: In production, expose Spark Connect behind an API Gateway. The gRPC port (15002) must not be publicly accessible without authentication.
+> [!Warning] Warning: 
+> In production, expose Spark Connect behind an API Gateway. The gRPC port (15002) must not be publicly accessible without authentication.
 
 
 # Advantages
@@ -66,11 +67,12 @@ Spark Connect maintains session isolation (Client no longer holds SparkContext).
 5. **Additional Deployment** : The Spark Connect server must be maintained as a separate service. On Kubernetes, this adds a component to monitor.
 6. **More Complex Debugging** : Stack traces travel across the network, which makes debugging execution errors more difficult than in classic local mode. In classic mode, an error in a PySpark transformation included the complete Python stack trace with line numbers. Via Spark Connect, the error is generated server-side and sent back via gRPC, the stack trace is less directly exploitable.
 
-> **Warning** : 
+> [!Warning] **Warning** : 
 > - Via Spark Connect, a `collect()` on a DataFrame of 10 million rows can saturate the gRPC buffer.
 > - When you modify configurations via `spark.conf.set`, some options are not propagated to the execution engine in the same way as in a classic `in-process` Spark session.
 
 
+> [!Note] 
 > **When not to use Spark Connect** : 
 > * Low-latency local jobs
 > * Complex UDF debugging
@@ -99,7 +101,8 @@ To execute a PySpark script using Spark Connect :
 1. Create a Python script named `spark-connect-app.py` 
 2. Execute the created Python script : `python spark-connect-app.py`
 
-> Note: To get information about the Python script execution with Spark Connect, you need to go to the `Connect` tab of [the jobs application interface](http://localhost:4040/connect/).
+> [!Note] Note: 
+> To get information about the Python script execution with Spark Connect, you need to go to the `Connect` tab of [the jobs application interface](http://localhost:4040/connect/).
 
 Content of the **spark-connect-app.py** Python script : 
 ```python

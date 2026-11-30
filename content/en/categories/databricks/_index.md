@@ -1,4 +1,4 @@
 ---
 title: "Databricks"
-description: "Lakehouse, data governance and pipelines on the Databricks platform."
+description: "Lakehouse, data governance and services on the Databricks platform."
 ---

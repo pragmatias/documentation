@@ -4,7 +4,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
 
     <!-- Thème : appliqué avant l'affichage pour éviter un flash (choix mémorisé, sinon préférence du système) -->
-    <script>(function(){try{var t=localStorage.getItem("prag-theme");if(!t||t==="auto"||!/^(creme|sombre|crepuscule|crepuscule-clair)$/.test(t)){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"sombre":"creme";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+    <script>(function(){try{var t=localStorage.getItem("prag-theme");if(!t||t==="auto"||!/^(claire|sombre|crepuscule|aurore)$/.test(t)){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"sombre":"claire";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 
     <!-- Indexation : tout est indexable, sauf la page 404 et les pages avec "noindex: true" dans le front matter -->
     {{- if or (eq .Kind "404") .Params.noindex }}

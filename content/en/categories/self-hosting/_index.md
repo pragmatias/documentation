@@ -1,4 +1,4 @@
 ---
 title: "Self-hosting"
-description: "NAS, Nextcloud, VPN, DNS."
+description: "NAS, Nextcloud, VPN, DNS, ..."
 ---

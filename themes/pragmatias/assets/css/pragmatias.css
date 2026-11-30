@@ -30,10 +30,14 @@
 	--color-fg-arch-lien-hover:#1f3f5e;
 	--color-fg-arch-border:#d09424;
 	--color-bg-tags-btn:#d09424;
+	--color-fg-callout-warn:#92400e;
+	--color-fg-callout-danger:#b91c1c;
+	--color-fg-callout-tip:#15803d;
+	--color-fg-callout-important:#6d28d9;
 }
 
 /* Thèmes alternatifs (sélecteur dans l'en-tête, attribut data-theme sur <html>).
- * Le thème crème (:root ci-dessus) reste le thème par défaut. */
+ * Le thème Claire (:root ci-dessus) est le thème clair par défaut. */
 
 /* Sombre : fond bleu nuit, accents dorés */
 :root[data-theme="sombre"] {
@@ -68,6 +72,10 @@
 	--color-fg-arch-lien-hover:#f6d58f;
 	--color-fg-arch-border:#d09424;
 	--color-bg-tags-btn:#d09424;
+	--color-fg-callout-warn:#fbbf24;
+	--color-fg-callout-danger:#f87171;
+	--color-fg-callout-tip:#4ade80;
+	--color-fg-callout-important:#a78bfa;
 }
 
 /* Crépuscule : violet nuit, orange du soleil couchant */
@@ -103,10 +111,14 @@
 	--color-fg-arch-lien-hover:#f9cba0;
 	--color-fg-arch-border:#e07a5f;
 	--color-bg-tags-btn:#f4a261;
+	--color-fg-callout-warn:#fbbf24;
+	--color-fg-callout-danger:#f87171;
+	--color-fg-callout-tip:#4ade80;
+	--color-fg-callout-important:#a78bfa;
 }
 
-/* Crépuscule clair : lavande pâle, orange et corail du soleil couchant */
-:root[data-theme="crepuscule-clair"] {
+/* Aurore : lavande pâle, orange et corail du lever du soleil */
+:root[data-theme="aurore"] {
 	--color-bg-primary:#f8f4f8;
 	--color-fg-head-titre:#3a3360;
 	--color-fg-head-svg:#3a3360;
@@ -137,6 +149,10 @@
 	--color-fg-arch-lien-hover:#7a3010;
 	--color-fg-arch-border:#e07a5f;
 	--color-bg-tags-btn:#a6441a;
+	--color-fg-callout-warn:#92400e;
+	--color-fg-callout-danger:#b91c1c;
+	--color-fg-callout-tip:#15803d;
+	--color-fg-callout-important:#6d28d9;
 }
 
 /* Thèmes sombres : icône du menu mobile et bordures de pagination lisibles */
@@ -579,7 +595,7 @@ a:focus-visible {
 }
 
 /* Coloration syntaxique par thème (Chroma en classes : markup.highlight.noClasses = false) */
-/* Crème : parchemin, mots-clés bleus, chaînes vertes, fonctions violettes, nombres orangés */
+/* Claire : parchemin, mots-clés bleus, chaînes vertes, fonctions violettes, nombres orangés */
 :root {
 	--code-bg: #f7f2e0;
 	--code-fg: #2b2f36;
@@ -645,8 +661,8 @@ a:focus-visible {
 	--code-ok: #b5e08c;
 	--code-scroll: #3d3866;
 }
-/* Crépuscule clair : lavande pâle, mots-clés rouille, chaînes sarcelle, nombres prune */
-:root[data-theme="crepuscule-clair"] {
+/* Aurore : lavande pâle, mots-clés rouille, chaînes sarcelle, nombres prune */
+:root[data-theme="aurore"] {
 	--code-bg: #f1eaf2;
 	--code-fg: #2b2640;
 	--code-bar: #e6dcea;
@@ -850,14 +866,48 @@ a:focus-visible {
 
 
 .blog-post-main blockquote {
+	/* Citation sans type : pas de fond, barre fine et atténuée (les encadrés typés sont dans .prag-callout) */
 	font-size: 0.95em;
 	color: var(--color-fg-blog-texte);
-	background-color: var(--color-bg-blog-note);
-	border-left: 4px solid var(--color-fg-blog-border);
-	border-radius: 0 6px 6px 0;
-	padding: 0.75em 1em;
+	border-left: 3px solid var(--color-fg-blog-code-border);
+	padding: 0.25em 1em;
 	margin: 1.2em 0;
 }
+
+/* Encadrés typés (partials: _default/_markup/render-blockquote.html) : note, tip, important, warning, caution.
+ * --callout-c = couleur du type ; fond et bordure en sont dérivés, le texte garde la couleur du thème. */
+.blog-post-main blockquote.prag-callout {
+	--callout-c: var(--color-fg-blog-lien);
+	width: fit-content;
+	min-width: min(100%, 14rem);
+	max-width: 100%;
+	background-color: color-mix(in srgb, var(--callout-c) 12%, transparent);
+	border: 1px solid color-mix(in srgb, var(--callout-c) 25%, transparent);
+	border-left: 4px solid var(--callout-c);
+	border-radius: 0 6px 6px 0;
+	padding: 0.6em 1em;
+}
+.blog-post-main blockquote.prag-callout-tip { --callout-c: var(--color-fg-callout-tip); }
+.blog-post-main blockquote.prag-callout-important { --callout-c: var(--color-fg-callout-important); }
+.blog-post-main blockquote.prag-callout-warning { --callout-c: var(--color-fg-callout-warn); }
+.blog-post-main blockquote.prag-callout-caution { --callout-c: var(--color-fg-callout-danger); }
+.prag-callout-title {
+	color: var(--callout-c);
+	font-size: .72em;
+	font-weight: 700;
+	letter-spacing: .06em;
+	text-transform: uppercase;
+	margin-bottom: .25em;
+}
+.prag-callout-title::before { margin-right: .5em; }
+.prag-callout-note .prag-callout-title::before { content: "i"; }
+.prag-callout-tip .prag-callout-title::before { content: "\2726"; }
+.prag-callout-important .prag-callout-title::before { content: "!"; }
+.prag-callout-warning .prag-callout-title::before { content: "\25B2"; }
+.prag-callout-caution .prag-callout-title::before { content: "\2715"; }
+.blog-post-main blockquote.prag-callout ul,
+.blog-post-main blockquote.prag-callout ol { margin: .3em 0 0; }
+.blog-post-main blockquote.prag-callout > :last-child { margin-bottom: 0; }
 
 .blog-post-main blockquote p:last-child {
 	margin-bottom: 0;
@@ -1231,15 +1281,23 @@ a:focus-visible {
 .prag-pill-series { border-style: dashed; }
 /* Encadré de série dans un article */
 .prag-series { border-left: 4px solid var(--color-fg-blog-border); background: var(--color-bg-blog-note);
+  color: var(--color-fg-blog-texte);
   padding: 12px 18px; margin: 20px 0; border-radius: 0 8px 8px 0; }
 .prag-series-head { font-weight: 600; }
+/* L'encadré est hors de .blog-post-main : les liens reprennent explicitement le style des liens du texte */
+.prag-series-head a { font-weight: 700; color: var(--color-fg-blog-lien); text-decoration: underline;
+  text-decoration-color: var(--color-fg-blog-lien-souligne); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.prag-series-head a:hover, .prag-series-list a:hover, .prag-series-nav a:hover { color: var(--color-fg-blog-lien-hover); }
+.prag-series-head a:hover { text-decoration-color: currentColor; }
 .prag-series-pos { float: right; font-weight: 400; font-size: .85rem; }
 .prag-series-list { margin: 8px 0; padding-left: 22px; }
 .prag-series-list a { color: var(--color-fg-blog-lien); }
 .prag-series-current { font-weight: 700; }
 .prag-series-nav { display: flex; justify-content: space-between; }
 .prag-series-nav a { color: var(--color-fg-blog-lien); }
-.prag-tldr { background: var(--color-bg-blog-note); border-radius: 8px; padding: 10px 16px; margin: 15px 0; }
+.prag-tldr a { color: var(--color-fg-blog-lien); }
+.prag-tldr a:hover { color: var(--color-fg-blog-lien-hover); }
+.prag-tldr { color: var(--color-fg-blog-texte); background: var(--color-bg-blog-note); border-radius: 8px; padding: 10px 16px; margin: 15px 0; }
 .prag-outdated { border: 1px solid var(--color-fg-blog-border); border-radius: 8px; padding: 8px 14px; margin: 15px 0; font-size: .9rem; }
 .prag-related { margin-top: 40px; border-top: 1px solid var(--color-fg-blog-border); padding-top: 12px; }
 .prag-related a { color: var(--color-fg-blog-lien); }

@@ -171,6 +171,7 @@ The content of this file is :
 
 [![github settings](/blog/web/20220530_create_repository_step5.png.png)](/blog/web/20220530_create_repository_step5.png.png)
 
+> [!Tip] 
 > to force the **https**, selection the **Enforce HTTPS** option.
 
 2\. Configure your domain to redirect users to the content of the **Pages** of the repository **pragmatias.github.io**
@@ -194,6 +195,7 @@ The content of this file is :
 www 10800 IN CNAME pragmatias.github.io
 ```
 
+> [!Warning] 
 > Be careful not to have any other lines starting with *@ 1800 IN A* or by *www*
 
 It may take several hours for the modification of records to be propagated before they are taken into account.

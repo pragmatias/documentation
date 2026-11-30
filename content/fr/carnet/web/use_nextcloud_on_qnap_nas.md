@@ -35,8 +35,8 @@ _Note : Pour rendre l'application Nextcloud accessible depuis internet, il faut 
 La contrainte spécifique liée au NAS QNAP de la série [TS-x31P3 Series](https://www.qnap.com/static/landing/2020/fr-ts-x31p3-ts-x31k/index.html) est la suivante :
 - Ce NAS possède un processeur ARM v7 mais dont l'application QNAP Container Station a été modifiée pour implémenter un page size de 32k au lieu de celui [par défaut](https://wiki.osdev.org/ARM_Paging)
 
+> [!Note]
 > Une grande majorité d'image Docker ne fonctionne tout simplement pas dont [Nextcloud AIO](https://github.com/nextcloud/all-in-one) (qui est l'image Docker recommandée par Nextcloud).
-> 
 > Le message d'erreur qui s'affiche est : `/bin/sh: error while loading shared libraries: libc.so.6: ELF load command address/offset not page-aligned`
 
 ## Caractéristique du NAS QNAP

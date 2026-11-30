@@ -116,7 +116,7 @@
   }
 
   function apply(choice) {
-    var theme = choice === "auto" ? (dark.matches ? "sombre" : "creme") : choice;
+    var theme = choice === "auto" ? (dark.matches ? "sombre" : "claire") : choice;
     root.setAttribute("data-theme", theme);
     document.querySelectorAll("[data-theme-value]").forEach(function (b) {
       var on = b.getAttribute("data-theme-value") === choice;

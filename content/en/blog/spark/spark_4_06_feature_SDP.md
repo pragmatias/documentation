@@ -73,7 +73,7 @@ Documentation :
 - [PySpark decorator](https://spark.apache.org/docs/4.1.1/declarative-pipelines-programming-guide.html#programming-with-sdp-in-python) : [Python API](https://spark.apache.org/docs/latest/api/python/reference/pyspark.pipelines.html)
 - [SQL syntax](https://spark.apache.org/docs/4.1.1/declarative-pipelines-programming-guide.html#programming-with-sdp-in-sql)  
 
-> **Warning** : 
+> [!Warning] **Warning** : 
 > During testing, the framework struggled to define the dependency graph when the code was written entirely using Python decorators. Many errors were related to the framework searching for the existence of a table in the data catalog rather than within the pipeline scripts. The use of SQL code seems much better handled for the time being.
 
 

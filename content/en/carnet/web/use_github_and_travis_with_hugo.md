@@ -165,6 +165,7 @@ The content of this file is :
 
 [![parametre github](/blog/web/20190429_create_repository_step5.png)](/blog/web/20190429_create_repository_step5.png)
 
+> [!Tip] 
 > to force the **https**, selection the **Enforce HTTPS** option.
 
 2\. Modify the **script** section of the **.travis.yml** file
@@ -197,6 +198,7 @@ script:
 www 10800 IN CNAME pragmatias.github.io
 ```
 
+> [!Warning] 
 > Be careful not to have any other lines starting with *@ 1800 IN A* or by *www*
 
 It may take several hours for the modification of records to be propagated before they are taken into account.

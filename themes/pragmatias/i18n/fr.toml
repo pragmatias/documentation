@@ -63,14 +63,17 @@ other = "Thème"
 [theme_auto]
 other = "Automatique (système)"
 
-[theme_creme]
-other = "Crème (par défaut)"
+[theme_claire]
+other = "Claire"
 
 [theme_sombre]
 other = "Sombre"
 
 [theme_crepuscule]
 other = "Crépuscule"
+
+[theme_aurore]
+other = "Aurore"
 
 [code_copy]
 other = "Copier"
@@ -89,9 +92,6 @@ other = "Tout afficher ({n} lignes)"
 
 [code_collapse]
 other = "Réduire"
-
-[theme_crepuscule-clair]
-other = "Crépuscule clair"
 
 [published]
 other = "Publié"
@@ -160,3 +160,24 @@ other = "Article"
 
 [kind_note]
 other = "Note"
+
+[tags_link]
+other = "Tags"
+
+[license_content]
+other = "Contenus sous CC0"
+
+[callout_note]
+other = "Note"
+
+[callout_tip]
+other = "Astuce"
+
+[callout_important]
+other = "Important"
+
+[callout_warning]
+other = "Attention"
+
+[callout_caution]
+other = "Danger"

@@ -63,14 +63,17 @@ other = "Theme"
 [theme_auto]
 other = "Automatic (system)"
 
-[theme_creme]
-other = "Cream (default)"
+[theme_claire]
+other = "Light"
 
 [theme_sombre]
 other = "Dark"
 
 [theme_crepuscule]
 other = "Dusk"
+
+[theme_aurore]
+other = "Dawn"
 
 [code_copy]
 other = "Copy"
@@ -89,9 +92,6 @@ other = "Show all ({n} lines)"
 
 [code_collapse]
 other = "Collapse"
-
-[theme_crepuscule-clair]
-other = "Light dusk"
 
 [published]
 other = "Published"
@@ -160,3 +160,24 @@ other = "Article"
 
 [kind_note]
 other = "Note"
+
+[tags_link]
+other = "Tags"
+
+[license_content]
+other = "Content under CC0"
+
+[callout_note]
+other = "Note"
+
+[callout_tip]
+other = "Tip"
+
+[callout_important]
+other = "Important"
+
+[callout_warning]
+other = "Warning"
+
+[callout_caution]
+other = "Caution"

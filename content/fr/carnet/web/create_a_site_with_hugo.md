@@ -248,7 +248,8 @@ Ce fichier sera appelé par défaut par le fichier **baseof.html** lorsque l'url
 </div>
 {{ end }}
 ```
-> Remarque : le fait d'utiliser la syntaxe `{{ define "main" }} ... {{ end }}` aura pour effet de remplacer le block `{{- block "main" . }}{{- end }}` du fichier **baseof.html**
+> [!Note] Remarque :
+> Le fait d'utiliser la syntaxe `{{ define "main" }} ... {{ end }}` aura pour effet de remplacer le block `{{- block "main" . }}{{- end }}` du fichier **baseof.html**
 
 4\. Création du fichier `/themes/pragmatias/layouts/blog/single.html`
 

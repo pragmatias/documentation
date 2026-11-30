@@ -32,7 +32,8 @@ The tips cover :
  6. Search packages : `sudo zypper se package` or `sudo zypper se -is package`
  7. Lock packages : `sudo zypper al package`
 
-> Note: replace **package** by the package name
+> [!Note] Note: 
+> Replace **package** by the package name
 
 Some usefull links :
 
@@ -78,7 +79,8 @@ To restart pulseaudio, use : `pulseaudio -k`
 
 To restart network service use :` sudo rcnetwork restart network_interface`
 
-> Note: replace **network_interface** by your interface name (used `ifconfig`)
+> [!Note] Note: 
+> Replace **network_interface** by your interface name (used `ifconfig`)
 
 ## Configuration of the file fstab (with ntfs drive)
 
@@ -101,6 +103,7 @@ Some usefull command :
  - Mount a shared volume from the NFS server (automatically) : `sudo vi /etc/fstab` and add the line `<ip>:<repnfs> <replocal> nfs rw,noauto,_netdev 0 0`
  - Mount all the fstab (reload) : `mount -a`
 
+> [!Tip] 
 > - **ip** of the NFS server
 > - **repnfs** : path/folder on the NFS server
 > - **replocal** : path/folder on the NFS client
@@ -118,6 +121,7 @@ Some usefull command :
 - Modifying a device property : `xinput set-prop <number> <prop> <values>`
 - Example for adjusting the mouse speed : `xinput set-prop 8 157 0.500000, 0.000000, 0.000000, 0.000000, 0.500000, 0.000000, 0.000000, 0.000000, 1.000000`
 
+> [!Tip]
 > - **number** : Device number
 > - **prop** : Property number or name
 > - **values** : New values
@@ -152,6 +156,7 @@ Some usefull command :
 
 - With command line : Copy a file **org.kde.\*.desktop** in the folder **~/.config/autostart**
 
+> [!Tip] 
 > You could find them in the folder `/usr/share/applications`
 
 - With GUI : Go in System Settings > Startup and Shutdown > Autostart
@@ -160,7 +165,8 @@ Some usefull command :
 
 - Reset the current KDE session (kill all process & logout) : `pkill -kill -u username`
 
-> Note : replace **username** by the name of the chosen one
+> [!Note] Note : 
+> Replace **username** by the name of the chosen one
 
 
 # Some tips about software
@@ -207,6 +213,7 @@ List of interesting widgets :
  - Digital Clock
  - Lock/Logout
 
+> [!Tip] 
 > You need to download and add manually the widget "redshift"
 
 

@@ -30,12 +30,15 @@ Toutes les sources se trouvent dans ce dépôt [Github](https://github.com/pragm
 3. Récupérez ce [dépôt git](https://github.com/pragmatias/OpenSUSE) : `git clone https://github.com/pragmatias/OpenSUSE.git ~/tmp_install`
 4. Allez dans le répertoire **scripts** : `cd ~/tmp_install/scripts`
 
+> [!Note] 
 > **Proxy** : quelques informations si vous voulez installer OpenSUSE Tumbleweed derrière un proxy
 
+> [!Note] 
 > **Avec Yast** :
 > 1. Allez dans Yast > Network Services > Proxy
 > 2. Cliquez sur  **Enable Proxy** et renseignez les informations nécessaires dans **Proxy Setting** et **Proxy Authentification**
 
+> [!Note] 
 > **Avec Bashrc** :
 > 1. Ajoutez les informations http : `echo "export http_proxy=http://proxy_ip:proxy_port" >> ~/.bashrc`
 > 2. Ajouter les informations https : `echo "export https_proxy=http://proxy_ip:proxy_port" >> ~/.bashrc`
@@ -46,11 +49,13 @@ Toutes les sources se trouvent dans ce dépôt [Github](https://github.com/pragm
 
 1. Configurez la liste des dépôts : `sudo ./01_TW_config_repository.sh`
 
+> [!Note] 
 > *Note* : You devez retirer le dépôt nvidia si vous n'avez pas de carte graphique nvidia
 
 2. Supprimez les paquets non souhaités : `sudo ./02_TW_remove_package.sh`
 3. Installez les paquets souhaités : `sudo ./03_TW_install_package.sh`
 
+> [!Note] 
 > *Note* : si l'installation du paquet "vlc-codecs" n'est pas [OK], vous devez l'installer manuellement avec la commande `sudo zypper in --no-recommend vlc-codecs` and choisir l'option **with vendor change for the libraries**
 
 4. Installez les fonts **truetype** propriétaires : `sudo ./04_TW_install_fonts_truetype.sh`

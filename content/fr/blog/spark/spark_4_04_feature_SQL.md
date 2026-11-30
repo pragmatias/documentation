@@ -906,6 +906,7 @@ Spark 4.0 introduit les scripts multi-instructions qui s'exécutent comme une se
 
 L'analyseur de script décompose l'entrée en instructions individuelles et construit un plan d'exécution. Chaque instruction s'exécute séquentiellement. Les variables déclarées dans les premières instructions sont disponibles pour les instructions ultérieures. Les instructions de flux de contrôle (IF/ELSE, WHILE) modifient l'ordre d'exécution en fonction des conditions d'exécution.
 
+> [!Note] 
 > - Les scripts s'exécutent sur le driver Spark. 
 > - Le flux de contrôle est évalué sur le driver, et non distribué aux exécuteurs.
 > - Chaque instruction passe par l'optimisation et l'exécution Catalyst normales.

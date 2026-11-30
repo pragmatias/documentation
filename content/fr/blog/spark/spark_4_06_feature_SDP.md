@@ -72,7 +72,7 @@ Documentation :
 - [Décorateur PySpark](https://spark.apache.org/docs/4.1.1/declarative-pipelines-programming-guide.html#programming-with-sdp-in-python) : [API Python](https://spark.apache.org/docs/latest/api/python/reference/pyspark.pipelines.html)
 - [Syntaxe SQL](https://spark.apache.org/docs/4.1.1/declarative-pipelines-programming-guide.html#programming-with-sdp-in-sql)  
 
-> **Attention** : 
+> [!Warning] **Attention** : 
 > Lors des tests, le framework avait beaucoup de mal à définir le graphe de dépendance lorsque le code était entièrement fait avec les décorateurs Python. De très nombreuses erreurs était liées au fait que le framework cherchait l'existant d'une table dans le catalogue de données plutôt que dans les scripts du pipeline. L'utilisation du code SQL semble beaucoup mieux gérer pour le moment.
 
 # Avantages

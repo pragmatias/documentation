@@ -410,7 +410,8 @@ Pour exécuter un script PySpark directement sur le cluster local :
 2. Exécution de la commande Docker suivante pour exécuter le script Python créé : `docker exec -it spark-master spark-submit --master spark://spark-master:7077 --conf spark.driver.host=spark-master --name "TestApp" /home/root/src/spark-submit-app.py`
 3. Après l'exécution en succès du script, vous trouverez dans le répertoire `data/files` un nouveau fichier nommé `test.parquet` correspondant au fichier créé dans l'exemple
 
-> Note : le répertoire `application/src` de l'utilisateur est mappé par défaut, dans la configuration définie dans le fichier `compose.yml`, sur le répertoire `/home/root/src`
+> [!Note] Note : 
+> Le répertoire `application/src` de l'utilisateur est mappé par défaut, dans la configuration définie dans le fichier `compose.yml`, sur le répertoire `/home/root/src`
 
 
 Contenu du script Python **spark-submit-app.py** :
@@ -605,7 +606,8 @@ Pour exécuter un script PySpark en utilisant Spark Connect :
 2. Exécution du script Python créé : `python spark-connect-app.py`
 3. Après l'exécution en succès du script, vous trouverez dans le répertoire `data/files` un nouveau fichier nommé `test_connect.parquet` correspondant au fichier créé dans l'exemple 
 
-> Note : pour avoir des informations sur l'exécution du script Python avec Spark Connect, il faut aller dans l'onglet `Connect` de [l'interface applicative des jobs](http://localhost:4040/connect/)
+> [!Note] Note : 
+> Pour avoir des informations sur l'exécution du script Python avec Spark Connect, il faut aller dans l'onglet `Connect` de [l'interface applicative des jobs](http://localhost:4040/connect/)
 
 Contenu du script Python **spark-connect-app.py** :
 ```python

@@ -222,6 +222,7 @@ spark.stop()
 5. **Immature Ecosystem**  : Not all Spark functions support VARIANT. BI tools and connectors that read Parquet files directly do not all yet support the native VARIANT format.
 
 
+> [!Note] 
 > **When not to use Variant** : 
 > * Highly structured data
 > * Performance-critical operations
@@ -240,7 +241,8 @@ spark.stop()
 
 ## Example 1 : Working with Variant Types
 
-> Note: Create an SQL script containing the code and use Spark SQL to execute it : `docker exec -it spark-master spark-sql --master "local[*]" --conf "spark.hadoop.hive.cli.print.header=true"  -f <script.sql> > script.log`
+> [!Note] Note: 
+> Create an SQL script containing the code and use Spark SQL to execute it : `docker exec -it spark-master spark-sql --master "local[*]" --conf "spark.hadoop.hive.cli.print.header=true"  -f <script.sql> > script.log`
 ### SQL
 
 ```sql

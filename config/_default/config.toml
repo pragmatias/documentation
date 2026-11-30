@@ -3,7 +3,7 @@ locale = "fr"
 defaultContentLanguage = "fr"
 title = "Pragmatias Blog"
 theme = "pragmatias"
-copyright = "WTFPL license"
+copyright = "CC0 1.0"
 enableRobotsTXT = true
 
 # Relevé des classes/balises utilisées (hugo_stats.json) pour PurgeCSS
@@ -78,7 +78,7 @@ enableRobotsTXT = true
   priority = 0.5
 
 # Menu principal (header.html). L'entrée active est calculée depuis l'URL, pas depuis pageRef.
-# « À propos » n'est pas ici : il est déclaré dans le front matter de content/{fr,en}/about.md (menus.global).
+# « Tags » et « À propos » ne sont pas dans ce menu : ils sont uniquement dans le pied de page (partials/footer.html).
 	[[menu.global]]
 		name = "Blog"
 		weight = 1
@@ -96,12 +96,6 @@ enableRobotsTXT = true
 		weight = 15
 		identifier = "carnet"
 		url = "/carnet/"
-
-	[[menu.global]]
-		name = "Tags"
-		weight = 17
-		identifier = "tags"
-		url = "/tags/"
 
 	[[menu.global]]
 		name = "Archives"

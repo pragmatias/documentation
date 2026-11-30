@@ -77,6 +77,7 @@ Pour avoir la liste des collations disponibles : `SELECT * FROM collations();`
 3. **Support très limité des familles de classement** : Spark 4 a un support limité, vous devez vérifier si votre classement est géré par votre version de Spark. Avec Spark 4.0.1, seul UTF8 est supporté avec des collations spécifiques aux paramètres régionaux sélectionnés
 4. **Support limité des fonctionnalités de classement** : Toutes les collations ne sont pas supportées pour les colonnes partitionnées et il n'y a pas d'inférence de collation à partir des sources de données (Vous devez spécifier manuellement la collation dans la définition des objets Spark).
 
+> [!Note] 
 > **Quand ne pas utiliser le classement** :
 > * Pour les jointures critiques en termes de performance.
 > * Pour les clés de partition.

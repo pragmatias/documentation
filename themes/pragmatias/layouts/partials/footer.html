@@ -2,9 +2,9 @@
         <div class="container-fluid prag-bg-primary prag-foot">
       	{{ i18n "build" }} <a class="" href="https://gohugo.io/">Hugo</a>
       	 &nbsp; - &nbsp;
-      	 <a href="https://en.wikipedia.org/wiki/WTFPL">{{ .Site.Copyright }}</a> © 2018–{{ now.Year }}
+      	 <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.{{ site.Language.Lang }}">{{ i18n "license_content" }}</a> 2018–{{ now.Year }}
       	 &nbsp; - &nbsp;
-      	<a href="{{ "/archives/" | absLangURL }}">{{ i18n "archives" }}</a>
+      	<a href="{{ "/tags/" | absLangURL }}">{{ i18n "tags_link" }}</a>
       	 &nbsp; - &nbsp;
       	<a href="{{ "/about/" | absLangURL }}">{{ i18n "about_link" }}</a>
         </div>

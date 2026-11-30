@@ -101,7 +101,8 @@ Liste des fonctions pour manipuler les données de type VARIANT : [Documentation
 La limite du `shredding` : Cela ne transforme pas l'ensemble des éléments du Variant en colonnes. Spark utilise une limite (généralement sur le nombre de champs ou la profondeur) pour éviter de créer des milliers de colonnes dans le fichier Parquet.
 
 
-> **Attention** : Le `shredding` ne se produit que si Spark détecte que les données sont suffisamment répétitives pour valoir le coup d'être extraites en colonnes. Sur un petit échantillon, il est possible que Spark décide de ne pas faire de `shredding`.
+> [!Warning] **Attention** : 
+> Le `shredding` ne se produit que si Spark détecte que les données sont suffisamment répétitives pour valoir le coup d'être extraites en colonnes. Sur un petit échantillon, il est possible que Spark décide de ne pas faire de `shredding`.
 
 
 **Démonstration du format stockage** avec et sans `shredding` (avec l'utilisation de `duckdb` pour voir la structure du stockage) :
@@ -221,6 +222,7 @@ spark.stop()
 5. **Écosystème Immature** : Toutes les fonctions Spark ne prennent pas en charge le type VARIANT. Les outils BI et les connecteurs qui lisent directement les fichiers Parquet ne supportent pas encore tous le type VARIANT nativement.
 
 
+> [!Note] 
 > **Quand ne pas utiliser le type Variant** : 
 > * Données hautement structurées
 > * Opérations critiques en terme de performances
@@ -239,7 +241,8 @@ spark.stop()
 
 ## Exemple 1 : Manipulation du type Variant
 
-> Note : Création d'un script SQL avec le contenu du code et utilisation de Spark SQL pour l'exécuter : `docker exec -it spark-master spark-sql --master "local[*]" --conf "spark.hadoop.hive.cli.print.header=true"  -f <script.sql> > script.log`
+> [!Note] Note : 
+> Création d'un script SQL avec le contenu du code et utilisation de Spark SQL pour l'exécuter : `docker exec -it spark-master spark-sql --master "local[*]" --conf "spark.hadoop.hive.cli.print.header=true"  -f <script.sql> > script.log`
 ### SQL
 
 ```sql

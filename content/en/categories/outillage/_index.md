@@ -1,4 +1,4 @@
 ---
 title: "Tooling"
-description: "Linux, Git, zsh, local LLMs."
+description: "Linux, Git, zsh, LLM, ..."
 ---

@@ -1,4 +1,4 @@
 ---
 title: "Outillage"
-description: "Linux, Git, zsh, LLM en local."
+description: "Linux, Git, zsh, LLM, ..."
 ---

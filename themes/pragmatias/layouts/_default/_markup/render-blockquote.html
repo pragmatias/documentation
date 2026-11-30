@@ -1,0 +1,26 @@
+{{- /* Citations Markdown « > ... » : encadré typé (note, tip, important, warning, caution) ou simple filet.
+       1. Alerte native : « > [!NOTE] », « > [!TIP] », « > [!IMPORTANT] », « > [!WARNING] », « > [!CAUTION] ».
+       2. Anciens articles : un libellé de début (« > Note : », « > *Note* : », « > **Warning** : », « > Attention : ») est reconnu, retiré du texte et remplacé par le titre de l'encadré.
+       3. Sinon : <blockquote> simple (filet discret, voir « .blog-post-main blockquote » dans pragmatias.css). */ -}}
+{{- $type := "" -}}
+{{- $text := .Text | string -}}
+{{- if eq .Type "alert" -}}
+  {{- $type = .AlertType -}}
+{{- else -}}
+  {{- $label := `(Note|Remarque|Attention|Avertissement|Warning)` -}}
+  {{- $sp := `(?:\s|&nbsp;|\x{00a0})*` -}}
+  {{- /* « Note : », « *Note* : », « **Warning** : » ou « **Note :** » en tête du premier paragraphe */ -}}
+  {{- $re := printf `(?is)^(\s*<p>)%s(?:<strong>|<em>)?%s%s(?:%s:%s(?:</strong>|</em>)?|%s(?:</strong>|</em>)?%s:)%s` $sp $sp $label $sp $sp $sp $sp $sp -}}
+  {{- with findRESubmatch $re $text 1 -}}
+    {{- $type = cond (in (slice "note" "remarque") (lower (index (index . 0) 2))) "note" "warning" -}}
+    {{- $text = replaceRE $re `$1` $text | replaceRE `^\s*<p>\s*</p>\s*` "" -}}
+  {{- end -}}
+{{- end -}}
+{{- if $type -}}
+<blockquote class="prag-callout prag-callout-{{ $type }}">
+<div class="prag-callout-title" data-pagefind-ignore>{{ i18n (printf "callout_%s" $type) }}</div>
+{{ $text | safeHTML }}</blockquote>
+{{- else -}}
+<blockquote>
+{{ .Text }}</blockquote>
+{{- end }}

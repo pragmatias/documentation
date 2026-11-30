@@ -1,6 +1,6 @@
 # Pragmatias Blog
 
-Blog technique bilingue (FR / EN) publié sous le pseudonyme **pragmatias** : data engineering (Databricks, Spark, Azure), outils de développement et auto-hébergement. Le site est généré avec [Hugo](https://gohugo.io/) et un thème maison (`themes/pragmatias`). Licence : [WTFPL](LICENSE).
+Blog technique bilingue (FR / EN) publié sous le pseudonyme **pragmatias** : data architecture, data engineering, outils de développement et auto-hébergement. Le site est généré avec [Hugo](https://gohugo.io/) et un thème maison (`themes/pragmatias`). Licences : code sous [MIT](LICENSE), contenus de `content/` (articles, notes et leurs extraits de code) sous [CC0 1.0](content/LICENSE).
 
 Adresse : <https://www.pragmatias.fr>
 
@@ -63,12 +63,13 @@ npx pagefind --site public
 
 ```
 config/_default/config.toml        Configuration Hugo (langues, menu principal, permaliens, taxonomies)
+content/LICENSE                    Licence CC0 1.0 des contenus (hors des contentDir : non publiée)
 content/{fr,en}/
   blog/<domaine>/                  Articles
   carnet/<sous-dossier>/           Notes personnelles (le Carnet)
   categories/<domaine>/_index.md   Une page par domaine (titre affiché sur les cartes et le menu)
   series/<série>/_index.md         Une page par série
-  about.md                         Page « À propos » (entrée de menu déclarée dans son front matter)
+  about.md                         Page « À propos » (lien dans le pied de page)
   recherche.md                     Page de recherche
 archetypes/blog.md                 Modèle de nouvel article
 themes/pragmatias/
@@ -82,23 +83,102 @@ postcss.config.js                  PurgeCSS en production
 
 ## Écrire un contenu
 
-Créer un fichier dans `content/fr/blog/<domaine>/` (article) ou `content/fr/carnet/<sous-dossier>/` (note), avec le même nom dans `content/en/` pour la version anglaise. Le modèle `archetypes/blog.md` donne le front matter :
+Tout contenu existe en deux versions : `content/fr/...` et `content/en/...`, avec le même chemin et le même nom de fichier. Les liens de changement de langue en dépendent.
+
+### Ajouter un article
+
+1. Créer le fichier `content/<langue>/blog/<domaine>/nom_article.md`, par exemple avec `./hugo new --kind blog content/fr/blog/spark/nom_article.md` (le modèle `archetypes/blog.md` pré-remplit le front matter).
+2. Renseigner le front matter :
 
 ```yaml
-categories : ["Databricks"]   # le domaine ; une page content/<langue>/categories/<domaine>/_index.md doit exister
+title : "Titre de l'article"
+categories : ["Databricks"]   # le domaine : une seule valeur, voir « Ajouter un domaine »
 Tags : ["delta", "unity-catalog"]
-series : ["Unity Catalog"]    # optionnel, avec series_order : 1, 2, 3...
+series : ["Unity Catalog"]    # optionnel, voir « Ajouter une série »
+series_order : 1              # obligatoire si series est renseigné : 1, 2, 3...
 tldr : ""                     # optionnel : résumé affiché dans les listes
 date : 2026-01-01
 lastmod : 2026-01-01          # sert au tri du menu de gauche et à l'avertissement « article de plus de 2 ans »
+draft : false                 # true : visible seulement avec ./hugo server -D
 toc: true
 ```
 
-Les articles de blog et les notes du Carnet partagent le même gabarit (type `blog`, `cascade` dans `content/<langue>/carnet/_index.md`). Les adresses des articles restent de la forme `/AAAA/MM/JJ/titre/`.
+3. Écrire une première phrase d'introduction, puis `<!--more-->` : tout ce qui précède sert de résumé dans les listes.
+4. Créer la version anglaise au même chemin dans `content/en/`.
+
+L'adresse de l'article est calculée depuis la date : `/AAAA/MM/JJ/titre/`.
+
+### Ajouter une note du Carnet
+
+Même démarche et même front matter, dans `content/<langue>/carnet/<sous-dossier>/nom_note.md`. Les sous-dossiers (`technique`, `web`, ...) ne sont qu'un rangement : un nouveau sous-dossier ne demande aucun autre fichier. Le Carnet utilise les mêmes gabarits que le blog (type `blog`, `cascade` dans `content/<langue>/carnet/_index.md`).
+
+### Ajouter un domaine (catégorie)
+
+1. Choisir le nom, par exemple « Data Quality ». Le dossier se nomme comme le nom en minuscules, espaces remplacés par `-` : `data-quality`.
+2. Créer `content/fr/categories/data-quality/_index.md` et `content/en/categories/data-quality/_index.md` :
+
+```yaml
+---
+title: "Data Quality"
+description: "Phrase courte affichée sous le titre de la page du domaine."
+---
+```
+
+3. Utiliser ce nom dans les articles : `categories : ["Data Quality"]`. Sans `_index.md`, la page du domaine existe quand même, mais avec le terme brut comme titre et sans description.
+4. Ranger les articles dans `content/<langue>/blog/data-quality/` (facultatif, mais cohérent avec l'existant).
+
+Le domaine apparaît dans les cartes et le menu de gauche dès qu'il a au moins un article (ou une note) dans la section affichée.
+
+### Ajouter une série
+
+1. Choisir le nom, par exemple « Spark 4 ». Le dossier : `spark-4`.
+2. Créer `content/fr/series/spark-4/_index.md` et `content/en/series/spark-4/_index.md` :
+
+```yaml
+---
+title: "Spark 4 : les nouveautés"
+description: "Résumé de la série affiché sur la carte et sur la page de la série."
+---
+```
+
+3. Dans chaque article de la série : `series : ["Spark 4"]` et `series_order : N` (1, 2, 3...), avec le même nom en FR et en EN.
+4. L'encadré de navigation de la série (liste des parties, précédent / suivant) et la pastille « Série - N/total » sont générés automatiquement.
+
+Un article appartient à un seul domaine et à une seule série. Les cartes de séries s'affichent dans la section Articles, sous les domaines.
+
+### Remarques, astuces et avertissements
+
+Une citation Markdown (`>`) devient un encadré typé quand sa première ligne indique le type, avec la syntaxe « alertes » (identique à GitHub) :
+
+```markdown
+> [!NOTE]
+> Une remarque ou une information complémentaire.
+```
+
+| Type | Titre affiché (FR / EN) | Couleur | Usage |
+|---|---|---|---|
+| `[!NOTE]` | Note / Note | accent du thème | remarque, information |
+| `[!TIP]` | Astuce / Tip | accent du thème | bonne pratique, astuce |
+| `[!IMPORTANT]` | Important / Important | ambre | à ne pas manquer |
+| `[!WARNING]` | Attention / Warning | ambre | risque de comportement inattendu |
+| `[!CAUTION]` | Danger / Caution | rouge | perte de données, action irréversible |
+
+Le titre est traduit selon la langue de la page. Un encadré peut contenir plusieurs paragraphes, des listes ou du code. Compatibilité avec les anciens articles : une citation qui commence par `Note :`, `Remarque :` (encadré Note) ou `Attention :`, `Avertissement :`, `Warning :` (encadré Attention), avec ou sans gras ou italique, est reconnue automatiquement, et ce libellé est remplacé par le titre de l'encadré. Une citation sans type reste un simple filet discret. Le gabarit est `themes/pragmatias/layouts/_default/_markup/render-blockquote.html`, les styles sont dans `pragmatias.css` (`.prag-callout`).
+
+### Tags
+
+Libres : aucune page à créer, il suffit de les écrire dans `Tags : [...]`. Garder la même casse et la même graphie d'un article à l'autre (`delta` et `Delta` seraient deux tags). La liste est sur la page `/tags/` (lien dans le pied de page).
+
+### Avant de publier
+
+- `draft : false`, `date` et `lastmod` renseignés.
+- Les `_index.md` du domaine et de la série existent en FR et en EN.
+- `./hugo --panicOnWarning` s'exécute sans avertissement.
+- Contrôle visuel avec `./hugo server` (ajouter `-D` pour voir les brouillons) : carte du domaine, encadré de série, page du tag.
 
 ## Navigation du site
 
-- Menu du haut : Blog (articles et notes), Articles, Carnet, Tags, Archives, À propos. L'entrée active est calculée depuis l'URL (`partials/header.html`).
+- Menu du haut : Blog (articles et notes), Articles, Carnet, Archives. Pied de page : Tags, À propos. L'entrée active est calculée depuis l'URL (`partials/header.html`).
 - Menu de gauche (≥ 992 px) : contextuel (Articles, Carnet ou les deux), classé par domaine puis par date de dernière mise à jour décroissante.
 - Cartes de domaines et de séries au-dessus de la liste ; cliquer sur un domaine ou une série filtre la page, cliquer sur la carte active revient en arrière.
 - Archives : filtrées côté client via l'ancre de l'URL (`#c-<domaine>` ou `#s-<série>`).
@@ -106,8 +186,4 @@ Les articles de blog et les notes du Carnet partagent le même gabarit (type `bl
 
 ## Points d'attention
 
-- Fins de ligne CRLF dans `config.toml`, `i18n/*.toml`, `pragmatias.css` et `main.js` : les conserver à l'édition.
 - PurgeCSS retire le CSS absent de `hugo_stats.json` : les classes ajoutées par JavaScript sont protégées dans `postcss.config.js` (préfixe `prag-` notamment).
-- Séparateur d'affichage : « - » (jamais « · »).
-- Ne sont pas versionnés : `public/`, `node_modules/`, `hugo_stats.json`, `static/pagefind/`.
-- Le blog est sous pseudonyme : aucun nom, photo ni employeur dans le contenu ou la configuration. Contact : `contact@pragmatias.fr`, GitHub `pragmatias`.

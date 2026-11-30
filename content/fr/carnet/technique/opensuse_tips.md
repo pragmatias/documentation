@@ -32,7 +32,8 @@ Les astuces portent sur :
  6. Recherche d'un package : `sudo zypper se package` ou `sudo zypper se -is package`
  7. Verouillage d'un package : `sudo zypper al package`
 
-> Note: remplacez **package** par le nom du package
+> [!Note] Note : 
+> Remplacez **package** par le nom du package
 
 Quelques liens utiles :
 
@@ -79,7 +80,8 @@ Pour redémarrer pulseaudio, vous pouvez utiliser : `pulseaudio -k`
 
 Pour redémarrer le service réseau, vous pouvez utiliser :` sudo rcnetwork restart network_interface`
 
-> Note: remplacer **network_interface** par votre nom d'interface. (vous pouvez utiliser `ifconfig` pour la connaître)
+> [!Note] Note : 
+> Remplacer **network_interface** par votre nom d'interface. (vous pouvez utiliser `ifconfig` pour la connaître)
 
 ## Configuration du fichier /etc/fstab (avec un disque ntfs)
 
@@ -102,6 +104,7 @@ Quelques commandes utiles concernant les disques :
 - Monter le répertoire partagé à partir du server NFS (automatiquement) en modifiant le fichier fstab : `sudo vi /etc/fstab` et en ajoutant la ligne `<ip>:<repnfs> <replocal> nfs rw,noauto,_netdev 0 0`
 - Monter les répertoires connus dans le fichier fstab (rechargement) : `mount -a`
 
+> [!Tip] 
 > - **ip** : adresse du serveur NFS
 > - **repnfs** : chemin/repertoire sur le serveur NFS
 > - **replocal** : chemin/repertoire sur le client NFS
@@ -119,6 +122,7 @@ Quelques commandes utiles concernant les disques :
 - Modification d'une propriété d'un périphérique : `xinput set-prop <number> <prop> <values>`
 - Exemple pour ajuster la vitesse de la souris : `xinput set-prop 8 157 0.500000, 0.000000, 0.000000, 0.000000, 0.500000, 0.000000, 0.000000, 0.000000, 1.000000`
 
+> [!Tip]
 > - **number** : Numero du périphérique
 > - **prop** : Numero ou nom  de la propriété
 > - **values** : Nouvelles valeurs
@@ -152,6 +156,7 @@ Quelques commandes utiles concernant les disques :
 
 - En ligne de commande : Copiez le fichier **org.kde.\*.desktop** dans le répertoire `~/.config/autostart`
 
+> [!Tip] 
 > Vous pouvez les trouver dans le répertoire `/usr/share/applications`
 
 - Par interface graphique : Allez dans System Settings > Startup et Shutdown > Autostart
@@ -160,7 +165,8 @@ Quelques commandes utiles concernant les disques :
 
 - Commande pour redémarrer la session courante de KDE (Tue tous les process et déconnecte l'utilisateur) : `pkill -kill -u username`
 
-> Note : remplacer **username** par le nom de l'utilisateur choisi
+> [!Note] Note : 
+> Remplacer **username** par le nom de l'utilisateur choisi
 
 
 # Quelques astuces concernant les logiciels
@@ -207,6 +213,7 @@ Liste des widgets intéressants :
  - Digital Clock
  - Lock/Logout
 
+> [!Tip] 
 > Vous devez télécharger et ajouter manuellement le widget "redshift"
 
 

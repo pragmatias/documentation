@@ -248,7 +248,8 @@ This file will be called by default by the file **baseof.html** when the url **/
 </div>
 {{ end }}
 ```
-> Note : the syntax `{{ define "main" }} ... {{ end }}` will replace the block `{{- block "main" . }}{{- end }}` of the file **baseof.html**
+> [!Note] Note : 
+> The syntax `{{ define "main" }} ... {{ end }}` will replace the block `{{- block "main" . }}{{- end }}` of the file **baseof.html**
 
 4\. Create the file `/themes/pragmatias/layouts/blog/single.html`
 

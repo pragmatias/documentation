@@ -45,7 +45,8 @@ Spark Connect est composé de trois nouveaux composants :
 
 Spark Connect maintient l'isolation des sessions (Le client ne détient plus le SparkContext). Chaque connexion cliente obtient un ID de session unique. Les variables de session, vues temporaires et données en cache sont limitées à la session. Cela permet des déploiements multi-tenant où les clients ne peuvent pas interférer les uns avec les autres.
 
-> Attention : En production, exposez Spark Connect derrière un API Gateway. Le port gRPC (15002) ne doit pas être accessible publiquement sans authentification.
+> [!Warning] Attention : 
+> En production, exposez Spark Connect derrière un API Gateway. Le port gRPC (15002) ne doit pas être accessible publiquement sans authentification.
 
 
 # Avantages
@@ -66,11 +67,12 @@ Spark Connect maintient l'isolation des sessions (Le client ne détient plus le 
 5. **Déploiement Additionnel** : Le serveur Spark Connect doit être maintenu comme un service séparé. Sur Kubernetes, cela ajoute un composant à superviser.
 6. **Debugging Plus Complexe :** Les stack traces traversent le réseau, ce qui rend le debugging d'erreurs d'exécution plus difficile qu'en mode local classique. En mode classique, une erreur dans une transformation PySpark inclue la stack trace Python complète avec les numéros de ligne. Via Spark Connect, l'erreur est générée côté serveur et remontée via gRPC, la stack trace est par conséquent moins directement exploitable.
 
-> **Warning** : 
+> [!Warning] **Warning** : 
 > - Via Spark Connect, un `collect()` sur un DataFrame de 10 millions de lignes peut saturer le buffer gRPC. 
 > - Lorsque vous modifiez des configurations via `spark.conf.set`, certaines options ne sont pas propagées au moteur d'exécution de la même manière que dans une session Spark classique `in-process`.
 
 
+> [!Note] 
 > **Quand ne pas utiliser Spark Connect** : 
 > * Tâches locales à faible latence
 > * Débogage complexe d'UDF
@@ -99,7 +101,8 @@ Pour exécuter un script PySpark en utilisant Spark Connect :
 1. Création d'un script Python nommé `spark-connect-app.py` 
 2. Exécution du script Python créé : `python spark-connect-app.py`
 
-> Note : pour avoir des informations sur l'exécution du script Python avec Spark Connect, il faut aller dans l'onglet `Connect` de [l'interface applicative des jobs](http://localhost:4040/connect/)
+> [!Note] Note : 
+> pour avoir des informations sur l'exécution du script Python avec Spark Connect, il faut aller dans l'onglet `Connect` de [l'interface applicative des jobs](http://localhost:4040/connect/)
 
 Contenu du script Python **spark-connect-app.py** :
 ```python

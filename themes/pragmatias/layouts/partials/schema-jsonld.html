@@ -9,6 +9,7 @@
   "inLanguage" site.Language.Locale
   "description" (site.Params.description | default site.Title)
   "author" $author
+  "license" "https://creativecommons.org/publicdomain/zero/1.0/"
 -}}
 <script type="application/ld+json">{{ $data | jsonify (dict "noHTMLEscape" true) | safeJS }}</script>
 {{- else if and .IsPage (eq .Type "blog") -}}
@@ -25,6 +26,7 @@
   "wordCount" .WordCount
   "author" $author
   "publisher" $author
+  "license" "https://creativecommons.org/publicdomain/zero/1.0/"
 -}}
 {{- with index (.GetTerms "series") 0 }}{{ $data = merge $data (dict "isPartOf" (dict "@type" "CreativeWorkSeries" "name" .Title "url" .Permalink)) }}{{ end -}}
 {{- with .Params.tags }}{{ $data = merge $data (dict "keywords" (delimit . ", ")) }}{{ end -}}
