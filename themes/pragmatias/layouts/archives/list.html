@@ -17,7 +17,7 @@
                 </a>
                 <div class="arch-post-tags">
                    {{ range .Params.tags }}
-                     <a href="{{ "tags/" | absLangURL }}{{ . | urlize }}/"> {{ . }}</a>
+                     <a href="{{ "tags/" | absLangURL }}{{ . | urlize }}/">{{ . }}</a>
                    {{ end}}
                    <span class="arch-post-kind">{{ cond (eq .Section "carnet") (i18n "kind_note") (i18n "kind_article") }}</span>
                 </div>

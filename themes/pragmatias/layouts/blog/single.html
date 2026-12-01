@@ -18,9 +18,8 @@
 			{{ i18n "lecture_time" }} : {{ .ReadingTime }} {{ i18n "minute" }} - {{ .WordCount }} {{ i18n "word" }}
 			</div>
 			<div class="blog-post-tags">
-			<strong>Tags:</strong>
 			    {{ range .Params.tags }}
-			        <a href="{{ "tags/" | absLangURL }}{{ . | urlize }}/"> {{ . }}</a>
+			        <a href="{{ "tags/" | absLangURL }}{{ . | urlize }}/">{{ . }}</a>
 			    {{ end }}
 			</div>
 	    </header>
@@ -50,7 +49,7 @@
 			{{ partial "svg/up-arrow.svg" (dict "size" "24px") }}
 		</a>
 
-	    <div class="blog-post-main">
+	    <div class="blog-post-main" data-label-close="{{ i18n "image_close" }}">
 	    	{{ .Content }}
 	  	</div>
 

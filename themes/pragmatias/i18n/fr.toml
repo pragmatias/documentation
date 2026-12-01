@@ -181,3 +181,6 @@ other = "Attention"
 
 [callout_caution]
 other = "Danger"
+
+[image_close]
+other = "Fermer"

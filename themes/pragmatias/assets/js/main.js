@@ -389,3 +389,66 @@ document.querySelectorAll(".prag-card-active").forEach(function (c) {
   var row = c.closest(".prag-row");
   if (row) row.scrollLeft = Math.max(0, c.offsetLeft - row.offsetLeft - 16);
 });
+
+// Images : un clic ouvre un aperçu en taille réelle par-dessus la page.
+(function () {
+  "use strict";
+
+  var main = document.querySelector(".blog-post-main");
+  if (!main || !window.HTMLDialogElement) return;
+
+  var IMAGE = /\.(png|jpe?g|gif|svg|webp)$/i;
+  var dialog = null;
+  var full = null;
+
+  // Adresse à afficher ; null si l'image mène vers une page web (le lien garde son comportement)
+  function source(img) {
+    var link = img.closest("a");
+    if (!link) return img.currentSrc || img.src;
+    return IMAGE.test(link.pathname) ? link.href : null;
+  }
+
+  function create() {
+    dialog = document.createElement("dialog");
+    dialog.className = "prag-lightbox";
+
+    var close = document.createElement("button");
+    close.type = "button";
+    close.className = "prag-lightbox-close";
+    close.textContent = "×";
+    close.title = main.getAttribute("data-label-close");
+    close.setAttribute("aria-label", close.title);
+
+    var stage = document.createElement("div");
+    stage.className = "prag-lightbox-stage";
+    full = document.createElement("img");
+    full.className = "prag-lightbox-img";
+    stage.appendChild(full);
+
+    dialog.appendChild(close);
+    dialog.appendChild(stage);
+    document.body.appendChild(dialog);
+
+    dialog.addEventListener("click", function () { dialog.close(); });
+    dialog.addEventListener("close", function () {
+      document.documentElement.style.overflow = "";
+    });
+  }
+
+  main.querySelectorAll("img").forEach(function (img) {
+    if (source(img)) img.classList.add("prag-zoomable");
+  });
+
+  main.addEventListener("click", function (e) {
+    if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    var img = e.target.closest("img.prag-zoomable");
+    if (!img) return;
+    e.preventDefault();
+    if (!dialog) create();
+    full.src = source(img);
+    full.alt = img.alt;
+    document.documentElement.style.overflow = "hidden";
+    dialog.showModal();
+    dialog.scrollTo(0, 0);
+  });
+})();
