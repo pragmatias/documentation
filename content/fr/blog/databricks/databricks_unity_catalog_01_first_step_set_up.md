@@ -93,7 +93,6 @@ Nous allons nous concentrer uniquement sur les éléments nécessaires à la mis
 Schématisation de la hiérarchie des objets : 
 [![schema_01](/blog/web/20230504_databricks_unity_catalog_schema_01.png)](/blog/web/20230504_databricks_unity_catalog_schema_01.png) 
 
-
 La hiérarchie des objets est constituée des trois niveaux suivants :
 1. Metastore (métastore) :
     1. C'est l'objet le plus haut niveau pouvant contenir des métadonnées

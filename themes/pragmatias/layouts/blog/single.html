@@ -53,13 +53,6 @@
 	    	{{ .Content }}
 	  	</div>
 
-		{{ $rel := first 3 (site.RegularPages.Related .) }}
-		{{ with $rel }}
-		<aside class="prag-related" data-pagefind-ignore>
-			<h2 class="h5">{{ i18n "related" }}</h2>
-			<ul>{{ range . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>
-		</aside>
-		{{ end }}
 	</article>
 </div>
 {{ end }}

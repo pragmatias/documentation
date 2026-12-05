@@ -122,9 +122,6 @@ other = "Tous les articles"
 
 
 
-[related]
-other = "À lire aussi"
-
 [outdated]
 other = "Cet article a plus de deux ans : les versions et les interfaces ont peut-être changé."
 
