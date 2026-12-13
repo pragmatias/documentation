@@ -70,10 +70,13 @@ content/{fr,en}/
   categories/<domaine>/_index.md   Une page par domaine (titre affiché sur les cartes et le menu)
   series/<série>/_index.md         Une page par série
   about.md                         Page « À propos » (liens dans le menu principal et le pied de page)
+  projets.md                       Page « Projets » : titre et introduction (les projets sont dans data/projets.yaml)
   recherche.md                     Page de recherche
 archetypes/blog.md                 Modèle de nouvel article
+data/projets.yaml                  Liste fermée des dépôts affichés sur la page Projets
 themes/pragmatias/
-  layouts/                         Gabarits Hugo (partials/section-overview.html : page commune Blog / Articles / Carnet)
+  layouts/                         Gabarits Hugo (partials/section-overview.html : page commune Blog / Articles / Carnet ;
+                                   _default/projets.html : page Projets)
   assets/css/pragmatias.css        Styles et thèmes de couleur (variables CSS)
   assets/js/main.js                JavaScript du thème
   i18n/{fr,en}.toml                Libellés traduits
@@ -155,6 +158,28 @@ description: "Résumé de la série affiché sur la carte et sur la page de la s
 
 Un article appartient à un seul domaine et à une seule série. Les cartes de séries s'affichent dans la section Articles, sous les domaines.
 
+### Ajouter un projet
+
+La page Projets (`/projets/`, `/en/projets/`) présente une liste fermée de dépôts GitHub ou GitLab. Seuls les dépôts déclarés dans `data/projets.yaml` apparaissent. La page les range en deux sections, « En cours » puis « Archivés » (champ `archived`), chacune dans l'ordre du fichier. Chaque projet est une carte horizontale : nom et description à gauche, stack et lien vers le dépôt à droite (empilés sous 768 px). Les données sont saisies à la main : aucun appel aux API GitHub ou GitLab, le build reste hors ligne et reproductible.
+
+Pour ajouter un projet, ajouter un bloc à `data/projets.yaml` (aucun gabarit à modifier) :
+
+```yaml
+- name: mon-projet                          # obligatoire : titre de la carte
+  url: https://gitlab.com/pragmatias/mon-projet   # obligatoire
+  description:                              # obligatoire : une phrase par langue
+    fr: "Ce que fait le projet."
+    en: "What the project does."
+  stack: ["Python", "Spark"]                # optionnel : affiché « Python - Spark »
+  archived: true                            # optionnel : section « Archivés », carte atténuée
+  forge: gitlab                             # optionnel : github ou gitlab
+```
+
+- **Forge** : sans `forge`, elle est déduite de l'URL (un hôte qui contient `gitlab` donne GitLab, tout le reste donne GitHub). Renseigner `forge` pour une instance dont le nom ne contient pas `gitlab`.
+- **Sections** : une section sans projet n'est pas affichée.
+- **Contrôles au build** : un `name`, une `url` ou une description (`fr` ou `en`) manquant, ou une `forge` inconnue, fait échouer le build avec un message qui désigne le projet.
+- Le texte d'introduction se modifie dans `content/{fr,en}/projets.md`. La page produit aussi des données structurées (`CollectionPage` de `SoftwareSourceCode`, voir `partials/schema-jsonld.html`).
+
 ### Remarques, astuces et avertissements
 
 Une citation Markdown (`>`) devient un encadré typé quand sa première ligne indique le type, avec la syntaxe « alertes » (identique à GitHub) :
@@ -187,7 +212,7 @@ Libres : aucune page à créer, il suffit de les écrire dans `Tags : [...]`. Ga
 
 ## Navigation du site
 
-- Menu du haut : Blog (articles et notes), Articles, Carnet, Archives. Pied de page : Tags, À propos. L'entrée active est calculée depuis l'URL (`partials/header.html`).
+- Menu du haut : Blog (articles et notes), Articles, Carnet, Archives, Projets, À propos. Pied de page : Tags, À propos. L'entrée active est calculée depuis l'URL (`partials/header.html`).
 - Menu de gauche (≥ 992 px) : contextuel (Articles, Carnet ou les deux), classé par domaine puis par date de dernière mise à jour décroissante.
 - Cartes de domaines et de séries au-dessus de la liste ; cliquer sur un domaine ou une série filtre la page, cliquer sur la carte active revient en arrière.
 - Archives : filtrées côté client via l'ancre de l'URL (`#c-<domaine>` ou `#s-<série>`).
@@ -195,6 +220,7 @@ Libres : aucune page à créer, il suffit de les écrire dans `Tags : [...]`. Ga
 
 ## Points d'attention
 
+- Données (`data/`) : utiliser `hugo.Data`, pas `site.Data` (obsolète depuis Hugo 0.156, l'avertissement fait échouer le build strict).
 - PurgeCSS retire le CSS absent de `hugo_stats.json` : les classes ajoutées par JavaScript sont protégées dans `postcss.config.js` (préfixe `prag-` notamment).
 - Tester le feedxml avec `https://validator.w3.org/feed/`
 - Tester le HTML avec `https://validator.w3.org/nu/`

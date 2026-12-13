@@ -1,0 +1,59 @@
+{{- /* Page Projets (layout: projets) : cartes horizontales construites depuis data/projets.yaml, regroupées par statut.
+       Deux sections : « En cours » puis « Archivés » (champ archived). Une section vide n'est pas affichée.
+       Dans chaque section, l'ordre est celui du fichier. Un champ obligatoire manquant (name, url, description.<langue>)
+       ou une forge inconnue fait échouer le build. Voir README, « Ajouter un projet ». */ -}}
+{{ define "main" }}
+{{- $lang := site.Language.Lang }}
+
+{{- /* 1. Validation et préparation : une seule passe sur les données, dont on tire deux listes */ -}}
+{{- $active := slice }}
+{{- $archived := slice }}
+{{- range $i, $p := hugo.Data.projets }}
+    {{- $id := $p.name | default (printf "n°%d" (add $i 1)) }}{{/* nom du projet, ou son rang s'il n'a pas de nom */}}
+    {{- if not $p.name }}{{ errorf "data/projets.yaml : le projet %s n'a pas de « name »" $id }}{{ end }}
+    {{- if not $p.url }}{{ errorf "data/projets.yaml : le projet « %s » n'a pas d'« url »" $id }}{{ end }}
+    {{- $desc := index ($p.description | default dict) $lang }}
+    {{- if not $desc }}{{ errorf "data/projets.yaml : le projet « %s » n'a pas de « description.%s »" $id $lang }}{{ end }}
+
+    {{- /* Forge : explicite, sinon déduite de l'hôte (gitlab.com ou instance GitLab auto-hébergée) */ -}}
+    {{- $forge := $p.forge | default (cond (strings.Contains (urls.Parse ($p.url | default "")).Host "gitlab") "gitlab" "github") | lower }}
+    {{- if not (in (slice "github" "gitlab") $forge) }}
+        {{- errorf "data/projets.yaml : le projet « %s » a une « forge » inconnue (%s) : github ou gitlab attendu" $id $forge }}
+        {{- $forge = "github" }}{{/* le build échoue déjà : on évite une seconde erreur sur l'icône */}}
+    {{- end }}
+
+    {{- $card := dict "name" $p.name "url" $p.url "desc" $desc "stack" $p.stack "forge" $forge "forgeLabel" (cond (eq $forge "gitlab") "GitLab" "GitHub") }}
+    {{- if $p.archived }}{{ $archived = $archived | append $card }}{{ else }}{{ $active = $active | append $card }}{{ end }}
+{{- end }}
+
+<div class="container">
+    <h1 class="h2 prag-page-title"> </h1>
+    {{ with .Content }}<div class="prag-page-intro">{{ . }}</div>{{ end }}
+
+    {{- /* 2. Affichage : une section par statut, une carte horizontale par projet */ -}}
+    {{- range $g := slice (dict "key" "projects_active" "items" $active "class" "") (dict "key" "projects_archived" "items" $archived "class" " prag-project-archived") }}
+    {{- with .items }}
+    <section>
+        <h2 class="prag-section-title">{{ i18n $g.key }}</h2>
+        {{- range . }}
+        <article class="prag-card prag-project{{ $g.class }}">
+            <div class="prag-project-main">
+                <h3 class="h4 prag-project-head">
+                    <span class="prag-project-icon" aria-hidden="true">{{ partial (printf "svg/%s-logo.svg" .forge) (dict "size" "20px" "fill" "currentColor") }}</span>
+                    <a href="{{ .url }}" rel="noopener">{{ .name }}</a>
+                </h3>
+                <p>{{ .desc }}</p>
+            </div>
+            <div class="prag-project-meta">
+                {{- with .stack }}
+                <p class="prag-project-stack">{{ delimit . " - " }}</p>
+                {{- end }}
+                <p><a href="{{ .url }}" rel="noopener">{{ i18n "project_source" (dict "Forge" .forgeLabel) }} →</a></p>
+            </div>
+        </article>
+        {{- end }}
+    </section>
+    {{- end }}
+    {{- end }}
+</div>
+{{ end }}

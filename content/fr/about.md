@@ -19,6 +19,7 @@ Derrière **Pragmatias**, une seule personne, qui travaille en tant que Data Arc
     - Cliquer sur un domaine filtre la page courante.
 - La page **Tags** (lien dans le pied de page) regroupe les mots-clés par articles et carnet.
 - La page **Archives** (menu du haut) liste le contenu des articles et du carnet année par année.
+- La page **Projets** (menu du haut) présente une sélection de dépôts de code (GitHub, GitLab, ...).
 - La **recherche** (icône en haut à droite, ou `Ctrl+K`) permet de faire la recherche d'un texte sur l'ensemble des articles et des notes.
 - Chaque contenu indique sa date de publication et de mise à jour.
     - Un avertissement signale ceux de plus de deux ans, dont les versions et les interfaces ont pu changer.

@@ -1,0 +1,47 @@
+# Projets affichés sur la page /projets/ (FR) et /en/projets/ (EN).
+# Gabarit : themes/pragmatias/layouts/_default/projets.html
+#
+# Liste fermée : seuls les dépôts listés ici apparaissent, en deux sections (En cours, Archivés),
+# chacune dans l'ordre du fichier.
+# Champs :
+#   name         obligatoire  nom affiché (titre de la carte)
+#   url          obligatoire  adresse du dépôt (GitHub ou GitLab)
+#   description  obligatoire  une phrase par langue : fr et en
+#   stack        optionnel    technologies, affichées « A - B - C »
+#   archived     optionnel    true : rangé dans la section « Archivés » (sinon « En cours »)
+#   forge        optionnel    github ou gitlab ; sinon déduit de l'URL (hôte contenant « gitlab » => gitlab)
+#
+# Un champ obligatoire manquant fait échouer le build (message explicite).
+
+- name: AI Sandbox
+  url: https://github.com/pragmatias/AISandbox
+  description:
+    fr: "Bac à sable Docker sous WSL2 pour lancer Claude Code, OpenCode et Portctl en mode autonome sans risque pour l'hôte : configuration en lecture seule, secrets masqués, sortie réseau limitée à une liste de domaines autorisés par un proxy et audit en fin de session."
+    en: "Docker sandbox on WSL2 to run Claude Code, OpenCode and Portctl in autonomous mode without risk to the host: read-only configuration, masked secrets, network egress restricted to allowed domains through a proxy, and an end-of-session audit."
+  stack: ["Docker", "Bash", "Squid", "WSL2"]
+  forge: github
+
+- name: Documentation
+  url: https://github.com/pragmatias/documentation
+  description:
+    fr: "Code source de ce blog : Hugo, thème maison, recherche Pagefind et déploiement GitHub Actions."
+    en: "Source code of this blog: Hugo, custom theme, Pagefind search and GitHub Actions deployment."
+  stack: ["Hugo", "JavaScript", "CSS"]
+  forge: github
+
+- name: Dotfiles Ansible
+  url: https://github.com/pragmatias/dotfile_ansible
+  description:
+    fr: "Playbooks Ansible pour installer et configurer un poste openSUSE (profils base, développement et portable) et versionner ses dotfiles : shell, tmux, Neovim avec ses serveurs de langage, et adaptation à WSL."
+    en: "Ansible playbooks to install and configure an openSUSE workstation (base, development and laptop profiles) and version its dotfiles: shell, tmux, Neovim with its language servers, and WSL support."
+  stack: ["Ansible", "Bash", "Lua", "Neovim", "OpenSUSE"]
+  forge: github
+
+- name: openSUSE Tumbleweed
+  url: https://github.com/pragmatias/OpenSUSE
+  description:
+    fr: "Scripts et fichiers de configuration pour installer et personnaliser openSUSE Tumbleweed avec KDE Plasma : dépôts, paquets, polices, réglages utilisateur, et astuces Zypper, btrfs et NFS."
+    en: "Scripts and configuration files to install and customise openSUSE Tumbleweed with KDE Plasma: repositories, packages, fonts, user settings, plus Zypper, btrfs and NFS tips."
+  stack: ["Bash", "Zypper", "KDE Plasma", "Vim"]
+  archived: true
+  forge: github

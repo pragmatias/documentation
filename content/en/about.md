@@ -20,6 +20,7 @@ Behind **Pragmatias** is a single person working as a Data Architect, who writes
     - Clicking on a domain filters the current page.
 - The **Tags** page (link in the footer) groups keywords by articles and notebook.
 - The **Archives** page (top menu) lists articles and notebook content year by year.
+- The **Projects** page (top menu) showcases a selection of code repositories (GitHub, GitLab, ...).
 - **Search** (top-right icon, or `Ctrl+K`) lets you search text across all articles and notes.
 - Each piece of content displays its publication and last updated dates.
     - A notice flags entries older than two years, as versions and interfaces may have changed.

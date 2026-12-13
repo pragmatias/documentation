@@ -181,3 +181,16 @@ other = "Caution"
 
 [image_close]
 other = "Close"
+
+# Projects page (layouts/_default/projets.html)
+[projects_link]
+other = "Projects"
+
+[projects_active]
+other = "Active"
+
+[projects_archived]
+other = "Archived"
+
+[project_source]
+other = "Source code on {{ .Forge }}"

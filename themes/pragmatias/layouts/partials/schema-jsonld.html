@@ -1,4 +1,4 @@
-{{- /* Données structurées schema.org (JSON-LD) : WebSite sur l'accueil, BlogPosting sur les articles */ -}}
+{{- /* Données structurées schema.org (JSON-LD) : WebSite sur l'accueil, BlogPosting sur les articles, CollectionPage de SoftwareSourceCode sur la page Projets */ -}}
 {{- $author := dict "@type" "Person" "name" (.Params.author | default site.Params.author) "url" site.Home.Permalink "sameAs" (slice site.Params.github) -}}
 {{- if .IsHome -}}
 {{- $data := dict
@@ -31,5 +31,24 @@
 {{- with index (.GetTerms "series") 0 }}{{ $data = merge $data (dict "isPartOf" (dict "@type" "CreativeWorkSeries" "name" .Title "url" .Permalink)) }}{{ end -}}
 {{- with .Params.tags }}{{ $data = merge $data (dict "keywords" (delimit . ", ")) }}{{ end -}}
 {{- with .Params.images | default site.Params.images }}{{ $data = merge $data (dict "image" (apply . "absURL" ".")) }}{{ end -}}
+<script type="application/ld+json">{{ $data | jsonify (dict "noHTMLEscape" true) | safeJS }}</script>
+{{- else if eq .Layout "projets" -}}
+{{- $repos := slice -}}
+{{- range hugo.Data.projets -}}
+{{- $repo := dict "@type" "SoftwareSourceCode" "name" .name "codeRepository" .url -}}
+{{- with index (.description | default dict) site.Language.Lang }}{{ $repo = merge $repo (dict "description" .) }}{{ end -}}
+{{- with .stack }}{{ $repo = merge $repo (dict "programmingLanguage" .) }}{{ end -}}
+{{- $repos = $repos | append $repo -}}
+{{- end -}}
+{{- $data := dict
+  "@context" "https://schema.org"
+  "@type" "CollectionPage"
+  "name" (.Title | plainify)
+  "description" (.Description | default site.Title)
+  "url" .Permalink
+  "inLanguage" site.Language.Locale
+  "author" $author
+  "hasPart" $repos
+-}}
 <script type="application/ld+json">{{ $data | jsonify (dict "noHTMLEscape" true) | safeJS }}</script>
 {{- end -}}

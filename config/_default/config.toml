@@ -91,6 +91,15 @@ enableRobotsTXT = true
 		url = "/archives/"
 
 	# Libellé traduit : params.i18n désigne une clé de themes/pragmatias/i18n/
+	# Page Projets : liste fermée de dépôts, définie dans data/projets.yaml
+	[[menu.global]]
+		name = "Projects"
+		weight = 22
+		identifier = "projets"
+		url = "/projets/"
+		[menu.global.params]
+			i18n = "projects_link"
+
 	[[menu.global]]
 		name = "About"
 		weight = 25

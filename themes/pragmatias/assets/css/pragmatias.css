@@ -1358,6 +1358,21 @@ a:focus-visible {
   border: 1px solid var(--color-fg-blog-border); color: var(--color-fg-blog-lien); }
 .prag-pill:hover { background: var(--color-bg-blog-sticky); color: #14202e; }
 .prag-pill-series { border-style: dashed; }
+/* Page Projets (layouts/_default/projets.html) : sections par statut, carte horizontale (texte à gauche, stack et lien à droite) */
+.prag-project { display: grid; grid-template-columns: 1fr 220px; gap: 6px 24px; }
+.prag-project-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.prag-project-icon { display: inline-flex; color: var(--color-fg-blog-titre); }
+.prag-project p { margin-bottom: 8px; }
+.prag-project p:last-child { margin-bottom: 0; }
+.prag-project-meta { border-left: 1px solid var(--color-fg-blog-code-border); padding-left: 18px; font-size: .85rem;
+  display: flex; flex-direction: column; justify-content: center; }
+.prag-project-stack { color: var(--color-fg-blog-texte); opacity: .8; }
+.prag-project-archived { opacity: .7; }
+.prag-project-archived:hover, .prag-project-archived:focus-within { opacity: 1; }
+@media (max-width: 767.98px) {
+  .prag-project { grid-template-columns: 1fr; }
+  .prag-project-meta { border-left: 0; border-top: 1px solid var(--color-fg-blog-code-border); padding: 8px 0 0; }
+}
 /* Encadré de série dans un article */
 .prag-series { border-left: 4px solid var(--color-fg-blog-border); background: var(--color-bg-blog-note);
   color: var(--color-fg-blog-texte);
