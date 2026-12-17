@@ -29,12 +29,12 @@
   stack: ["Hugo", "JavaScript", "CSS"]
   forge: github
 
-- name: Dotfiles Ansible
-  url: https://github.com/pragmatias/dotfile_ansible
+- name: Tumbleweed Setup
+  url: https://github.com/pragmatias/tumbleweed-setup
   description:
-    fr: "Playbooks Ansible pour installer et configurer un poste openSUSE (profils base, développement et portable) et versionner ses dotfiles : shell, tmux, Neovim avec ses serveurs de langage, et adaptation à WSL."
-    en: "Ansible playbooks to install and configure an openSUSE workstation (base, development and laptop profiles) and version its dotfiles: shell, tmux, Neovim with its language servers, and WSL support."
-  stack: ["Ansible", "Bash", "Lua", "Neovim", "OpenSUSE"]
+    fr: "Playbooks Ansible pour installer et configurer un poste openSUSE (WSL, thinkpad, desktop) et versionner ses dotfiles."
+    en: "Ansible playbooks to install and configure an openSUSE workstation (WSL, thinkpad, desktop) and version its dotfiles."
+  stack: ["Ansible", "Bash", "Lua", "Zsh", "Neovim", "OpenSUSE"]
   forge: github
 
 - name: openSUSE Tumbleweed
