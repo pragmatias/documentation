@@ -865,6 +865,22 @@ a:focus-visible {
 	}
 }
 
+/* Schéma Mermaid (layouts/_markup/render-codeblock-mermaid.html + assets/js/mermaid-init.js) */
+.blog-post-main .prag-mermaid {
+	margin: 1.2em 0;
+	overflow-x: auto;
+	text-align: center;
+}
+.blog-post-main .prag-mermaid svg {
+	height: auto; /* largeurs min et max posées par Mermaid et mermaid-init.js */
+}
+.blog-post-main .prag-mermaid p {
+	line-height: inherit; /* interligne utilisé par Mermaid pour dimensionner les boîtes */
+}
+.blog-post-main .prag-mermaid pre {
+	text-align: left;
+}
+
 
 
 .blog-post-main h2 {
