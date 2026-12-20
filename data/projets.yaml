@@ -21,6 +21,14 @@
   stack: ["Docker", "Bash", "Squid", "WSL2"]
   forge: github
 
+- name: CSLab 2026
+  url: https://github.com/pragmatias/cslab2026
+  description:
+    fr: "Laboratoire de l'article « Couche Sémantique 2026 » : démos rejouables d'une couche sémantique placée entre un entrepôt PostgreSQL, des outils BI et des agents IA (MCP), avec gouvernance et tests de validation."
+    en: "Lab for the article \"Couche Sémantique 2026\" (semantic layer): replayable demos of a semantic layer between a PostgreSQL warehouse, BI tools and AI agents (MCP), with governance and validation tests."
+  stack: ["Python", "Docker", "PostgreSQL", "dbt", "Cube", "MCP", "OpenMetadata","Metabase","Superset","Streamlit"]
+  forge: github
+
 - name: Documentation
   url: https://github.com/pragmatias/documentation
   description:
