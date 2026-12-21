@@ -18,14 +18,14 @@ _Note : Information is based on the state of the solution at the beginning of Ju
 ## Overview 
 
 Microsoft Fabric is a solution proposed by Microsoft to bring together a coherent set of services based primarily on Azure services, covering all data-related analytical needs.
-[![schema_01](/blog/web/20230724_Blog_MicrosoftFabric_01.png)](/blog/web/20230724_Blog_MicrosoftFabric_01.png)
+[![Microsoft Fabric home page with six experience tiles: Power BI, Data Factory, Synapse Data Engineering, Data Science, Data Warehouse and Real-Time Analytics](/blog/web/20230724_Blog_MicrosoftFabric_01.png "Microsoft Fabric home page")](/blog/web/20230724_Blog_MicrosoftFabric_01.png)
 
 The foundations of Microsoft Fabric are based primarily on the following three elements :
 - [OneLake](https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview)
 - A package of SaaS (Software as a Service)
 - [Capacity Fabric](https://learn.microsoft.com/en-us/fabric/enterprise/licenses#capacity-and-skus)
 
-[![schema_02](/blog/web/20230724_Blog_MicrosoftFabric_02.png)](/blog/web/20230724_Blog_MicrosoftFabric_02.png)
+[![Six workloads (warehousing, engineering, science, real-time, BI) rely on serverless compute (T-SQL, Spark, KQL) and on OneLake in Delta format](/blog/web/20230724_Blog_MicrosoftFabric_02.png "Microsoft Fabric architecture around OneLake")](/blog/web/20230724_Blog_MicrosoftFabric_02.png)
 
 OneLake is a unified Data Lake for an entire Tenant (organization) based on [Azure Data Lake Gen2](https://learn.microsoft.com/en-us/azure/storage/blobs/data-lake-storage-introduction), enabling centralized data governance and management.
 
@@ -65,7 +65,7 @@ A [workspace](https://learn.microsoft.com/en-us/fabric/get-started/workspaces) i
 Centralized rights management (by roles/users) makes it possible to manage access by workspace and to manage rights to elements of the various services in a simplified way.
 
 By default, Microsoft Fabric offers a visualization of the [lineage](https://learn.microsoft.com/en-us/fabric/governance/lineage) of objects at workspace level.
-[![schema_03](/blog/web/20230724_Blog_MicrosoftFabric_03.png)](/blog/web/20230724_Blog_MicrosoftFabric_03.png)
+[![Lineage view of a Fabric workspace: a lakehouse feeds notebooks, a pipeline, a KQL database, a machine learning model and datasets](/blog/web/20230724_Blog_MicrosoftFabric_03.png "Lineage of a workspace's objects")](/blog/web/20230724_Blog_MicrosoftFabric_03.png)
 
 
 
@@ -75,7 +75,7 @@ By default, Microsoft Fabric offers a visualization of the [lineage](https://lea
 A [Lakehouse](https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-overview) will store data in the form of files or tables, using OneLake's default storage space.
 
 Example of the Lakehouse interface :
-[![schema_04](/blog/web/20230724_Blog_MicrosoftFabric_04.png)](/blog/web/20230724_Blog_MicrosoftFabric_04.png)
+[![Lakehouse interface: the explorer lists tables and file folders, and a preview of the new_sales table is shown on the right](/blog/web/20230724_Blog_MicrosoftFabric_04.png "Lakehouse interface")](/blog/web/20230724_Blog_MicrosoftFabric_04.png)
 
 Two engines are used:
 - Apache Spark to transform and manipulate data
@@ -130,7 +130,7 @@ In terms of storage, data are stored in the following spaces by default :
 This service is based on [Synapse Warehouse Serverless](https://learn.microsoft.com/en-us/azure/synapse-analytics/sql/overview-architecture), which uses T-SQL syntax to provide all database operations (_insert, update, delete, select, grant, ..._) on the various objects managed.
 
 Example of the Warehouse interface :
-[![schema_05](/blog/web/20230724_Blog_MicrosoftFabric_05.png)](/blog/web/20230724_Blog_MicrosoftFabric_05.png)
+[![Warehouse interface: the explorer lists the dbo schemas and tables, and a 417-row preview of DimCustomer is shown](/blog/web/20230724_Blog_MicrosoftFabric_05.png "Warehouse interface")](/blog/web/20230724_Blog_MicrosoftFabric_05.png)
 
 Data storage uses the OneLake storage and the Delta format (_which should be the default format_).
 _Note: in the preview version, when you create a table without specifying the storage format, you end up with Hive's default format (which is not Delta format)._ 
@@ -166,7 +166,7 @@ More information can be found in the [official documentation](https://learn.micr
 This service relies on a KQL database based on [Data Explorer Database](https://learn.microsoft.com/en-us/azure/data-explorer/data-explorer-overview) and uses the [Kusto Query (KQL)](https://learn.microsoft.com/en-us/azure/data-explorer/kusto/query/) language, enabling only the reading of data to return a result.
 
 Example of the KQL Database interface : 
-[![schema_06](/blog/web/20230724_Blog_MicrosoftFabric_06.png)](/blog/web/20230724_Blog_MicrosoftFabric_06.png)
+[![KQL database interface: data tree, database details, 913 KB compressed size, largest tables and most active users](/blog/web/20230724_Blog_MicrosoftFabric_06.png "KQL database interface")](/blog/web/20230724_Blog_MicrosoftFabric_06.png)
 
 The service comprises the following elements: 
 - A Kusto database (KQL Database) for managing collections of objects such as tables, functions, materialized views and shortcuts.
@@ -247,15 +247,15 @@ At workspace level:
 
 
 Visualization of OneLake elements :
-[![schema_07](/blog/web/20230724_Blog_MicrosoftFabric_07.png)](/blog/web/20230724_Blog_MicrosoftFabric_07.png)
+[![OneLake data hub: list of the organization's items (KQL database, lakehouses, datasets, warehouse) with their type, refresh date and workspace](/blog/web/20230724_Blog_MicrosoftFabric_07.png "Items visible at the OneLake level")](/blog/web/20230724_Blog_MicrosoftFabric_07.png)
 _Note: This interface allows you to see the resources created (Lakehouse, Warehouse, KQL Database, SQL Endpoint, Dataset) but not directly the objects (files, tables, notebooks)_.
 
 Visualization of workspace elements :
-[![schema_08](/blog/web/20230724_Blog_MicrosoftFabric_08.png)](/blog/web/20230724_Blog_MicrosoftFabric_08.png)
+[![List view of a Fabric workspace: dataflow, notebooks, experiment, pipeline, KQL database, datasets, SQL endpoints and lakehouses, with their type and refresh date](/blog/web/20230724_Blog_MicrosoftFabric_08.png "Items visible at the workspace level")](/blog/web/20230724_Blog_MicrosoftFabric_08.png)
 _Note: This interface shows all workspace elements (resources and objects)_.
 
 To help you navigate, you can filter by name or type of item :
-[![schema_09](/blog/web/20230724_Blog_MicrosoftFabric_09.png)](/blog/web/20230724_Blog_MicrosoftFabric_09.png)
+[![Filter menu by item type: Dataflow Gen2, Notebook, Experiment, Data pipeline, KQL Database, Dataset, SQL endpoint, Lakehouse and Model](/blog/web/20230724_Blog_MicrosoftFabric_09.png "Filter by item type")](/blog/web/20230724_Blog_MicrosoftFabric_09.png)
 
 Notebook management is similar to Databricks without automatic versioning.
 Using the explorer (_on the left of the interface_), it's very easy to generate a minimal syntax for loading data (_Tables or Files_) with Apache Spark (_automatic creation of a cell with minimal code_).
@@ -293,7 +293,7 @@ In a medallion architecture logic, we end up with two possibilities:
 For data governance, it is possible to use [Microsoft Purview with Microsoft Fabric](https://learn.microsoft.com/en-us/fabric/governance/microsoft-purview-fabric) and set up data lineage capture.
 
 There's a Monitoring section to track the execution of processes/activities at the tenant level, but not the execution of resources/services directly.
-[![schema_10](/blog/web/20230724_Blog_MicrosoftFabric_10.png)](/blog/web/20230724_Blog_MicrosoftFabric_10.png)
+[![Monitoring hub: list of runs with their status, item type and duration, and a status filter menu (cancelled, completed, failed, in progress)](/blog/web/20230724_Blog_MicrosoftFabric_10.png "Microsoft Fabric Monitoring hub")](/blog/web/20230724_Blog_MicrosoftFabric_10.png)
 
 
 

@@ -1,3 +1,3 @@
 {{- /* Schéma Mermaid : dessiné par assets/js/mermaid-init.js, chargé par baseof.html si hasMermaid. Sans JavaScript, le source reste lisible. */ -}}
 {{- .Page.Store.Set "hasMermaid" true -}}
-<div class="prag-mermaid" data-pagefind-ignore><pre>{{ .Inner }}</pre></div>
+<div class="prag-mermaid" data-pagefind-ignore data-label-open="{{ i18n "diagram_open" }}" data-label-zoom-in="{{ i18n "diagram_zoom_in" }}" data-label-zoom-out="{{ i18n "diagram_zoom_out" }}" data-label-fit="{{ i18n "diagram_fit" }}" data-label-actual="{{ i18n "diagram_actual" }}" data-label-close="{{ i18n "image_close" }}" data-label-name="{{ i18n "diagram_name" }}" data-label-source="{{ i18n "diagram_source" }}" data-label-scroll="{{ i18n "diagram_scroll" }}"><pre>{{ .Inner }}</pre></div>

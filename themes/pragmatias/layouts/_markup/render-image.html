@@ -1,0 +1,5 @@
+{{- /* Image markdown : ![alt descriptif](src "légende courte").
+       L'alt est lu par les lecteurs d'écran ; le titre devient la légende visible (data-caption, voir assets/js/main.js),
+       sans attribut title pour éviter une infobulle en double. */ -}}
+<img src="{{ .Destination | safeURL }}" alt="{{ .PlainText }}"{{ with .Title }} data-caption="{{ . }}"{{ end }} loading="lazy" decoding="async">
+{{- /* */ -}}

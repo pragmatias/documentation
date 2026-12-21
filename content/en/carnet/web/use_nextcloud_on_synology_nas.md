@@ -49,7 +49,7 @@ To activate SSH access, the following steps must be followed :
 3. Click on **Terminal**
 4. Check the option **Enable SSH service**
 
-[![Activation SSH](/blog/web/20191020_nextcloud_activation_ssh.png)](/blog/web/20191020_nextcloud_activation_ssh.png) 
+[![Synology Control Panel, Terminal & SNMP: SSH service enabled on port 152, Telnet disabled](/blog/web/20191020_nextcloud_activation_ssh.png "Enabling the SSH service on the NAS")](/blog/web/20191020_nextcloud_activation_ssh.png) 
 
 
 # Connecting to the Synology NAS via SSH
@@ -62,7 +62,7 @@ Retrieve the [Putty](https://www.putty.org/) application and follow the steps be
 4. Click on the button **Open** to connect on the NAS
 5. Enter the NAS user name and password : `NasUsr`
 
-[![Connexion SSH](/blog/web/20191020_nextcloud_connexion_ssh.png)](/blog/web/20191020_nextcloud_connexion_ssh.png) 
+[![PuTTY Configuration window: SSH connection to 192.168.51.54 on port 22](/blog/web/20191020_nextcloud_connexion_ssh.png "SSH connection with PuTTY")](/blog/web/20191020_nextcloud_connexion_ssh.png) 
 
 # Installing the Nextcloud application
 
@@ -110,7 +110,7 @@ Configure the Web Station application by following these steps :
 	- HTTP back-end server : `Apache HTTP Server 2.4`
 	- PHP : `Default Profile ( PHP 7.2 )`
 
-[![Web Station Step 1](/blog/web/20191020_nextcloud_webstation_step1.png)](/blog/web/20191020_nextcloud_webstation_step1.png) 
+[![Web Station, General Settings: Apache HTTP Server 2.4 and the default PHP 7.2 profile](/blog/web/20191020_nextcloud_webstation_step1.png "Web Station - general settings")](/blog/web/20191020_nextcloud_webstation_step1.png) 
 
 5. Select the tab **PHP Settings** and click on the button **Create**
 6. Select the tab **General Settings** and fill in the following information :
@@ -122,7 +122,7 @@ Configure the Web Station application by following these steps :
 	- Select the desired extensions
 	- Click on the button **OK**
 
-[![Web Station Step 2](/blog/web/20191020_nextcloud_webstation_step2.png)](/blog/web/20191020_nextcloud_webstation_step2.png) 
+[![Web Station, PHP Settings: Advanced Settings window of the default PHP 7.2 profile, with the list of extensions to check](/blog/web/20191020_nextcloud_webstation_step2.png "Web Station - PHP extensions")](/blog/web/20191020_nextcloud_webstation_step2.png) 
 
 7. Select the tab **Virtual Host**, click on the button **Create** and fill in the following elements :
 	- click on the button `Name-based`
@@ -133,7 +133,7 @@ Configure the Web Station application by following these steps :
 	- PHP : `Default Profile (PHP 7.2)`
 	- Click on the button **OK**
 
-[![Web Station Step 3](/blog/web/20191020_nextcloud_webstation_step3.png)](/blog/web/20191020_nextcloud_webstation_step3.png) 
+[![Web Station, Virtual Host: nc_alpha.synology.me host over HTTPS on port 444, web/nextcloud document root and PHP 7.2](/blog/web/20191020_nextcloud_webstation_step3.png "Web Station - Nextcloud virtual host")](/blog/web/20191020_nextcloud_webstation_step3.png) 
 
 # MariaDB configuration
 
@@ -147,7 +147,7 @@ Configure the MariaDB database by following these steps :
 6. Fill in the port `3307`
 
 
-[![MariaDB](/blog/web/20191020_nextcloud_mariaDB10_reinitialisation.png)](/blog/web/20191020_nextcloud_mariaDB10_reinitialisation.png) 
+[![MariaDB 10 window: password change and reset buttons, volume 1 and port 3307](/blog/web/20191020_nextcloud_mariaDB10_reinitialisation.png "MariaDB 10 configuration")](/blog/web/20191020_nextcloud_mariaDB10_reinitialisation.png) 
 
 
 # Nextcloud application initialization
@@ -176,7 +176,7 @@ Configure the DDNS on the Synology NAS by following these steps :
 	- Heartbeat : `Activer`
 	- Click on the button **OK**
 
-[![DDNS](/blog/web/20191020_nextcloud_ddns_synology.png)](/blog/web/20191020_nextcloud_ddns_synology.png) 
+[![Control Panel, External Access: DDNS enabled with the Synology provider, ncalpha.synology.me hostname and Normal status](/blog/web/20191020_nextcloud_ddns_synology.png "Synology DDNS configuration")](/blog/web/20191020_nextcloud_ddns_synology.png) 
 
 
 Configure your **alpha.osf** domain to use the **synology.me** domain :

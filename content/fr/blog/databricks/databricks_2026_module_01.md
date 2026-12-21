@@ -4,7 +4,7 @@ Tags : ["Databricks"]
 series : ["Databricks 2026"]
 series_order : 2
 title : "Databricks 2026 : l'essentiel - Module n°01 - Le socle"
-date : 2027-01-03
+date : 2027-01-10
 draft : false
 toc: true
 ---

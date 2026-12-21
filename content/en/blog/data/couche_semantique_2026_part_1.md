@@ -4,7 +4,7 @@ Tags : ["Semantic Layer","Cube","dbt","PostgreSQL","Superset","Metabase"]
 series : ["Couche Semantique 2026"]
 series_order : 1
 title : "Semantic Layer 2026 (1/5): Why a semantic layer"
-date : 2027-01-01
+date : 2026-12-17
 draft : true
 toc: true
 ---
@@ -1455,16 +1455,16 @@ SELECT MEASURE(net_revenue) AS net_revenue FROM commerce_metrics;
 ```
 
 Connection in Superset:
-[![Superset connection to Cube](/blog/web/20270101_Blog_CoucheSemantique_A1_01.png)](/blog/web/20270101_Blog_CoucheSemantique_A1_01.png)
+[![Superset sign-in page, dark theme: Username (admin) and Password fields, Sign in button](/blog/web/20270101_Blog_CoucheSemantique_A1_01.png "Superset connection to Cube")](/blog/web/20270101_Blog_CoucheSemantique_A1_01.png)
 
 Result with Superset:
-[![Query result in Superset](/blog/web/20270101_Blog_CoucheSemantique_A1_02.png)](/blog/web/20270101_Blog_CoucheSemantique_A1_02.png)
+[![Superset SQL Lab on the cube-sql-api database: the query SELECT MEASURE(net_revenue) FROM commerce_metrics returns one row, 74608735.31](/blog/web/20270101_Blog_CoucheSemantique_A1_02.png "Query result in Superset")](/blog/web/20270101_Blog_CoucheSemantique_A1_02.png)
 
 Connection in Metabase:
-[![Metabase connection to Cube](/blog/web/20270101_Blog_CoucheSemantique_A1_03.png)](/blog/web/20270101_Blog_CoucheSemantique_A1_03.png)
+[![Metabase sign-in page: email address admin@cslab.org, masked password, Remember me box, Sign in button](/blog/web/20270101_Blog_CoucheSemantique_A1_03.png "Metabase connection to Cube")](/blog/web/20270101_Blog_CoucheSemantique_A1_03.png)
 
 Result with Metabase:
-[![Query result in Metabase](/blog/web/20270101_Blog_CoucheSemantique_A1_04.png)](/blog/web/20270101_Blog_CoucheSemantique_A1_04.png)
+[![Metabase question Sum of Net Revenue on cube-sql-api, Commerce Metrics: a single value, 74,608,735.31, in 182 ms](/blog/web/20270101_Blog_CoucheSemantique_A1_04.png "Query result in Metabase")](/blog/web/20270101_Blog_CoucheSemantique_A1_04.png)
 
 
 
@@ -1584,13 +1584,13 @@ Open Streamlit (http://localhost:8501), leave the country at "(tous)" (all) and 
 Below the figures, the page displays the connection identity and the query sent. For the REST API, it also shows the SQL that Cube generates.
 
 Result for `Chemin : 1 - SQL sur la gold`:
-[![Streamlit, path 1: SQL on the gold layer](/blog/web/20270101_Blog_CoucheSemantique_A1_05.png)](/blog/web/20270101_Blog_CoucheSemantique_A1_05.png)
+[![Streamlit app, path 1 SQL on the gold layer: net_revenue 74608735.31 and aov_net 528.90, read from cache; the SQL sent to PostgreSQL is shown](/blog/web/20270101_Blog_CoucheSemantique_A1_05.png "Streamlit, path 1: SQL on the gold layer")](/blog/web/20270101_Blog_CoucheSemantique_A1_05.png)
 
 Result for `Chemin : 2 - Cube SQL API`:
-[![Streamlit, path 2: Cube SQL API](/blog/web/20270101_Blog_CoucheSemantique_A1_06.png)](/blog/web/20270101_Blog_CoucheSemantique_A1_06.png)
+[![Streamlit app, path 2 Cube SQL API: same values, 74608735.31 and 528.90, computed in 423 ms; the MEASURE query sent to Cube is shown](/blog/web/20270101_Blog_CoucheSemantique_A1_06.png "Streamlit, path 2: Cube SQL API")](/blog/web/20270101_Blog_CoucheSemantique_A1_06.png)
 
 Result for `Chemin : 3 - Cube REST`:
-[![Streamlit, path 3: Cube REST](/blog/web/20270101_Blog_CoucheSemantique_A1_07.png)](/blog/web/20270101_Blog_CoucheSemantique_A1_07.png)
+[![Streamlit app, path 3 Cube REST: same values, computed in 256 ms; the JSON query sent to /v1/load, with its measures, is shown](/blog/web/20270101_Blog_CoucheSemantique_A1_07.png "Streamlit, path 3: Cube REST")](/blog/web/20270101_Blog_CoucheSemantique_A1_07.png)
 
 
 ## Stopping and cleaning up

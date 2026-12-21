@@ -8,7 +8,7 @@
 #   url          obligatoire  adresse du dépôt (GitHub ou GitLab)
 #   description  obligatoire  une phrase par langue : fr et en
 #   stack        optionnel    technologies, affichées « A - B - C »
-#   archived     optionnel    true : rangé dans la section « Archivés » (sinon « En cours »)
+#   archived     optionnel    true, ou l'année d'archivage (ex. 2022, affichée sur la carte) : rangé dans la section « Archivés » (sinon « En cours »)
 #   forge        optionnel    github ou gitlab ; sinon déduit de l'URL (hôte contenant « gitlab » => gitlab)
 #
 # Un champ obligatoire manquant fait échouer le build (message explicite).
@@ -51,5 +51,14 @@
     fr: "Scripts et fichiers de configuration pour installer et personnaliser openSUSE Tumbleweed avec KDE Plasma : dépôts, paquets, polices, réglages utilisateur, et astuces Zypper, btrfs et NFS."
     en: "Scripts and configuration files to install and customise openSUSE Tumbleweed with KDE Plasma: repositories, packages, fonts, user settings, plus Zypper, btrfs and NFS tips."
   stack: ["Bash", "Zypper", "KDE Plasma", "Vim"]
-  archived: true
+  archived: 2023
+  forge: github
+
+- name: Cluster Hadoop
+  url: https://github.com/pragmatias/ClusterHadoop
+  description:
+    fr: "Scripts et fichiers de configuration pour créer un petit cluster Hadoop avec des conteneurs Docker : construction de l'image, déploiement, configuration SSH, démarrage de HDFS, YARN, Spark et Zeppelin."
+    en: "Scripts and configuration files to build a small Hadoop cluster with Docker containers: image build, deployment, SSH setup, and startup of HDFS, YARN, Spark and Zeppelin."
+  stack: ["Hadoop", "Spark", "Zeppelin", "Docker", "Bash"]
+  archived: 2022
   forge: github

@@ -171,7 +171,7 @@ Pour ajouter un projet, ajouter un bloc à `data/projets.yaml` (aucun gabarit à
     fr: "Ce que fait le projet."
     en: "What the project does."
   stack: ["Python", "Spark"]                # optionnel : affiché « Python - Spark »
-  archived: true                            # optionnel : section « Archivés », carte atténuée
+  archived: 2022                            # optionnel : section « Archivés », carte atténuée ; true, ou l'année d'archivage (affichée « Archivé en 2022 »)
   forge: gitlab                             # optionnel : github ou gitlab
 ```
 

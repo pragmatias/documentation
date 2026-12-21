@@ -46,7 +46,7 @@ You can get a more complete overview by reading the [official documentation](htt
 
 
 Reminder concerning the hierarchy of objects :
-[![schema_01](/blog/web/20230510_databricks_unity_catalog_schema_01.png)](/blog/web/20230510_databricks_unity_catalog_schema_01.png) 
+[![The Metastore holds Storage Credentials, External Locations and Catalogs; a Catalog holds Schemas, then tables, views and functions](/blog/web/20230510_databricks_unity_catalog_schema_01.png "Unity Catalog object hierarchy")](/blog/web/20230510_databricks_unity_catalog_schema_01.png) 
 
 The objects are :
 - Storage Credential : This object is directly associated with the Metastore and is used to store access to a cloud provider (for example AWS S3) allowing the Unity Catalog solution to manage data rights
@@ -94,19 +94,19 @@ GRANT READ FILES ON EXTERNAL LOCATION `el_demo_data_uc` TO grp_demo;
 ## Diagram of the environment
 
 Diagram of the 1st level elements of the Metastore corresponding to the pre-requisite :
-[![schema_31](/blog/web/20230512_databricks_unity_catalog_datalineage_31.png)](/blog/web/20230512_databricks_unity_catalog_datalineage_31.png) 
+[![Metastore metastore-sandbox with two Storage Credentials, one External Location and catalogs ctg_ipp and ctg_ext; the credentials point to two S3 buckets](/blog/web/20230512_databricks_unity_catalog_datalineage_31.png "Top-level Metastore objects")](/blog/web/20230512_databricks_unity_catalog_datalineage_31.png) 
 
 
 Diagram of the catalogue `ctg_ipp` content :
-[![schema_32](/blog/web/20230512_databricks_unity_catalog_datalineage_32.png)](/blog/web/20230512_databricks_unity_catalog_datalineage_32.png) 
+[![Catalog ctg_ipp with its bronze, silver, gold, gold_v and reject schemas, their tables and views, stored in the Metastore bucket](/blog/web/20230512_databricks_unity_catalog_datalineage_32.png "Content of the ctg_ipp catalog")](/blog/web/20230512_databricks_unity_catalog_datalineage_32.png) 
 
 
 Diagram of the catalogue `ctg_ext` content :
-[![schema_33](/blog/web/20230512_databricks_unity_catalog_datalineage_33.png)](/blog/web/20230512_databricks_unity_catalog_datalineage_33.png) 
+[![Catalog ctg_ext, schema sch_ref and tables ref_clients, ref_stores and ref_products, read from CSV files in the s3-demo-data-uc bucket](/blog/web/20230512_databricks_unity_catalog_datalineage_33.png "Content of the ctg_ext catalog")](/blog/web/20230512_databricks_unity_catalog_datalineage_33.png) 
 
 
 Diagram of the data ingestion between the different objects : 
-[![schema_34](/blog/web/20230512_databricks_unity_catalog_datalineage_34.png)](/blog/web/20230512_databricks_unity_catalog_datalineage_34.png) 
+[![Flow: the CSV feeds fct_transactions_raw, then fct_transactions and fct_transactions_rej; with the ref tables, it feeds aggregates and views](/blog/web/20230512_databricks_unity_catalog_datalineage_34.png "Data flow between objects")](/blog/web/20230512_databricks_unity_catalog_datalineage_34.png) 
 
 
 ## Setting up a dataset on the AWS S3 resource
@@ -433,12 +433,12 @@ The `Explorer` menu (sidebar) provides access to the following elements :
 - `External Data` option : Contains the list of elements concerning the Storage Credential and the External Location.
 
 Screenshot of `Data` option :
-[![schema_01](/blog/web/20230512_databricks_unity_catalog_datalineage_01.png)](/blog/web/20230512_databricks_unity_catalog_datalineage_01.png) 
+[![Data panel of Data Explorer listing catalogs ctg_ext, ctg_ipp, hive_metastore, main, samples and system](/blog/web/20230512_databricks_unity_catalog_datalineage_01.png "Data Explorer - Data option")](/blog/web/20230512_databricks_unity_catalog_datalineage_01.png) 
 
 Screenshot of `External Data` option :
-[![schema_02](/blog/web/20230512_databricks_unity_catalog_datalineage_02.png)](/blog/web/20230512_databricks_unity_catalog_datalineage_02.png) 
-[![schema_03](/blog/web/20230512_databricks_unity_catalog_datalineage_03.png)](/blog/web/20230512_databricks_unity_catalog_datalineage_03.png) 
-[![schema_04](/blog/web/20230512_databricks_unity_catalog_datalineage_04.png)](/blog/web/20230512_databricks_unity_catalog_datalineage_04.png) 
+[![External Data panel of Data Explorer with Storage Credentials and External Locations entries](/blog/web/20230512_databricks_unity_catalog_datalineage_02.png "Data Explorer - External Data option")](/blog/web/20230512_databricks_unity_catalog_datalineage_02.png) 
+[![Storage Credentials list: sc-demo-data-uc, linked to an AWS IAM role, owned by admin](/blog/web/20230512_databricks_unity_catalog_datalineage_03.png "Data Explorer - Storage Credentials")](/blog/web/20230512_databricks_unity_catalog_datalineage_03.png) 
+[![External Locations list: el_demo_data_uc, credential sc-demo-data-uc, URL s3://s3-demo-data-uc](/blog/web/20230512_databricks_unity_catalog_datalineage_04.png "Data Explorer - External Locations")](/blog/web/20230512_databricks_unity_catalog_datalineage_04.png) 
 
 
 The `Main` interface provides access to the following elements :
@@ -447,7 +447,7 @@ The `Main` interface provides access to the following elements :
 
 
 Screenshot of `Main` interface :
-[![schema_05](/blog/web/20230512_databricks_unity_catalog_datalineage_05.png)](/blog/web/20230512_databricks_unity_catalog_datalineage_05.png) 
+[![List of the 6 catalogs with creation date and owner, and a Create catalog button](/blog/web/20230512_databricks_unity_catalog_datalineage_05.png "Data Explorer - catalog list")](/blog/web/20230512_databricks_unity_catalog_datalineage_05.png) 
 
 
 `Catalog` interface : 
@@ -456,11 +456,11 @@ Screenshot of `Main` interface :
 - `Permissions` tab : Rights management on the catalog
 
 Screenshot of `Schemas` tab of `Catalog` interface :
-[![schema_06](/blog/web/20230512_databricks_unity_catalog_datalineage_06.png)](/blog/web/20230512_databricks_unity_catalog_datalineage_06.png) 
+[![Catalog ctg_ipp, Schemas tab: 7 schemas including sch_bronze, sch_silver, sch_gold, sch_gold_v and sch_reject, with date and owner](/blog/web/20230512_databricks_unity_catalog_datalineage_06.png "Catalog ctg_ipp - Schemas tab")](/blog/web/20230512_databricks_unity_catalog_datalineage_06.png) 
 
 
 Screenshot of `Details` tab of `Catalog` interface :
-[![schema_07](/blog/web/20230512_databricks_unity_catalog_datalineage_07.png)](/blog/web/20230512_databricks_unity_catalog_datalineage_07.png) 
+[![Catalog ctg_ipp, Details tab: Metastore Id, creation and update dates and authors](/blog/web/20230512_databricks_unity_catalog_datalineage_07.png "Catalog ctg_ipp - Details tab")](/blog/web/20230512_databricks_unity_catalog_datalineage_07.png) 
 
 
 
@@ -471,10 +471,10 @@ The `Schema` interface of a catalog :
 
 
 Screenshot of `Tables` tab of `Schema` interface :
-[![schema_08](/blog/web/20230512_databricks_unity_catalog_datalineage_08.png)](/blog/web/20230512_databricks_unity_catalog_datalineage_08.png) 
+[![Schema ctg_ipp.sch_bronze, Tables tab: one table, fct_transactions_raw](/blog/web/20230512_databricks_unity_catalog_datalineage_08.png "Schema sch_bronze - Tables tab")](/blog/web/20230512_databricks_unity_catalog_datalineage_08.png) 
 
 Screenshot of `Details` tab of `Schema` interface :
-[![schema_09](/blog/web/20230512_databricks_unity_catalog_datalineage_09.png)](/blog/web/20230512_databricks_unity_catalog_datalineage_09.png) 
+[![Schema ctg_ipp.sch_bronze, Details tab: name, catalog, owner, Metastore Id, dates and catalog type](/blog/web/20230512_databricks_unity_catalog_datalineage_09.png "Schema sch_bronze - Details tab")](/blog/web/20230512_databricks_unity_catalog_datalineage_09.png) 
 
 
 `Table` interface of a schema : 
@@ -491,16 +491,16 @@ Screenshot of `Details` tab of `Schema` interface :
 
 
 Screenshot of `Columns` tab of `Table` interface :
-[![schema_10](/blog/web/20230512_databricks_unity_catalog_datalineage_10.png)](/blog/web/20230512_databricks_unity_catalog_datalineage_10.png) 
+[![Delta table fct_transactions_raw, Columns tab: six string columns, from id_trx to quantity](/blog/web/20230512_databricks_unity_catalog_datalineage_10.png "Table fct_transactions_raw - Columns tab")](/blog/web/20230512_databricks_unity_catalog_datalineage_10.png) 
 
 Screenshot of `Sample Data` tab of `Table` interface :
-[![schema_11](/blog/web/20230512_databricks_unity_catalog_datalineage_11.png)](/blog/web/20230512_databricks_unity_catalog_datalineage_11.png) 
+[![Table fct_transactions_raw, Sample Data tab: eight transactions with product, shop, client and quantity](/blog/web/20230512_databricks_unity_catalog_datalineage_11.png "Table fct_transactions_raw - Sample Data tab")](/blog/web/20230512_databricks_unity_catalog_datalineage_11.png) 
 
 Screenshot of `Detail` tab of `Table` interface :
-[![schema_12](/blog/web/20230512_databricks_unity_catalog_datalineage_12.png)](/blog/web/20230512_databricks_unity_catalog_datalineage_12.png) 
+[![Table fct_transactions_raw, Details tab: MANAGED table, Metastore S3 location, Delta properties and identifiers](/blog/web/20230512_databricks_unity_catalog_datalineage_12.png "Table fct_transactions_raw - Details tab")](/blog/web/20230512_databricks_unity_catalog_datalineage_12.png) 
 
 Screenshot of `History` tab of `Table` interface :
-[![schema_13](/blog/web/20230512_databricks_unity_catalog_datalineage_13.png)](/blog/web/20230512_databricks_unity_catalog_datalineage_13.png) 
+[![Table fct_transactions_raw, History tab: version 0 CREATE TABLE then version 1 COPY INTO of 8 rows](/blog/web/20230512_databricks_unity_catalog_datalineage_13.png "Table fct_transactions_raw - History tab")](/blog/web/20230512_databricks_unity_catalog_datalineage_13.png) 
 
 
 
@@ -566,23 +566,23 @@ The elements that can be captured by Unity Catalog for an object (Table or View)
 ## Visualization
 
 Visualization of the Data Lineage based on the `ctg_ipp.sch_bronze.fct_transactions_raw` table limited to the first level relation :
-[![schema_20](/blog/web/20230512_databricks_unity_catalog_datalineage_20.png)](/blog/web/20230512_databricks_unity_catalog_datalineage_20.png) 
+[![Lineage graph: the S3 CSV feeds fct_transactions_raw, which feeds fct_transactions and fct_transactions_rej; side panel of links](/blog/web/20230512_databricks_unity_catalog_datalineage_20.png "fct_transactions_raw lineage - first level")](/blog/web/20230512_databricks_unity_catalog_datalineage_20.png) 
 
 
 Visualization of the Data Lineage based on the `quantity` column of the `ctg_ipp.sch_bronze.fct_transactions_raw` table :
-[![schema_21](/blog/web/20230512_databricks_unity_catalog_datalineage_21.png)](/blog/web/20230512_databricks_unity_catalog_datalineage_21.png) 
+[![Column lineage: quantity in fct_transactions_raw feeds the quantity column of fct_transactions and fct_transactions_rej](/blog/web/20230512_databricks_unity_catalog_datalineage_21.png "Lineage of the quantity column")](/blog/web/20230512_databricks_unity_catalog_datalineage_21.png) 
 
 
 Visualization of the Data Lineage based from `ctg_ipp.sch_bronze.fct_transactions_raw` by taking all the related objects up to the views of the `ctg_ipp.sch_gold_v` schema :
-[![schema_22](/blog/web/20230512_databricks_unity_catalog_datalineage_22.png)](/blog/web/20230512_databricks_unity_catalog_datalineage_22.png) 
+[![Full lineage graph: from the S3 CSV to fct_transactions_raw, then silver, reject, gold agg_day and gold_v views](/blog/web/20230512_databricks_unity_catalog_datalineage_22.png "Full lineage down to the sch_gold_v views")](/blog/web/20230512_databricks_unity_catalog_datalineage_22.png) 
 
 
 Display of the list of source data used by the ingestion into the `ctg_ipp.sch_bronze.fct_transactions_raw` table :
-[![schema_23](/blog/web/20230512_databricks_unity_catalog_datalineage_23.png)](/blog/web/20230512_databricks_unity_catalog_datalineage_23.png) 
+[![Lineage tab, Upstream view, Paths: the file s3://s3-demo-data-uc/demo/fct_transactions.csv via External Location el_demo_data_uc](/blog/web/20230512_databricks_unity_catalog_datalineage_23.png "Sources of fct_transactions_raw")](/blog/web/20230512_databricks_unity_catalog_datalineage_23.png) 
 
 
 Display of the list of objects that have the `ctg_ipp.sch_bronze.fct_transactions_raw` table as one of their data sources :
-[![schema_24](/blog/web/20230512_databricks_unity_catalog_datalineage_24.png)](/blog/web/20230512_databricks_unity_catalog_datalineage_24.png) 
+[![Lineage tab, Downstream view, Tables: ctg_ipp.sch_silver.fct_transactions and ctg_ipp.sch_reject.fct_transactions_rej](/blog/web/20230512_databricks_unity_catalog_datalineage_24.png "Objects fed by fct_transactions_raw")](/blog/web/20230512_databricks_unity_catalog_datalineage_24.png) 
 
 
 

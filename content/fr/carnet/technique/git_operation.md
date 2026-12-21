@@ -40,7 +40,7 @@ Les différents états :
 - Staged : L'état actuel du fichier est pris en compte dans Git mais n'a pas été committé
 
 Schéma :
-[![schema](/blog/web/20190528_git_lifecycle.png)](/blog/web/20190528_git_lifecycle.png) 
+[![Cycle de vie d'un fichier Git : Untracked, Unmodified, Modified et Staged, reliés par les actions add, edit, stage, remove et commit](/blog/web/20190528_git_lifecycle.png "Cycle de vie d'un fichier dans Git")](/blog/web/20190528_git_lifecycle.png) 
 
 ## Configuration de Git
 

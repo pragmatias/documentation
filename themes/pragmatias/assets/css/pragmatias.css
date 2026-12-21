@@ -1,13 +1,29 @@
-/* Couleur */
+/* =====================================================================
+ * PRAGMATIAS - feuille de style du thème (chargée après Bootstrap, voir head.html)
+ * ---------------------------------------------------------------------
+ * Sommaire (chercher le titre de section avec Ctrl+F) :
+ *   1. Variables de couleur : thème claire, puis sombre, crépuscule, aurore
+ *   2. Sélecteur de thème et réglages Bootstrap 5
+ *   3. Polices
+ *   4. Gabarit général : en-tête, pied de page, tags, page d'article
+ *   5. Coloration syntaxique et blocs de code, Mermaid, encadrés, images, tableaux
+ *   6. Archives, accueil, sommaire (TOC), pagination, projets
+ *   7. Cartes, séries, recherche, rangées défilantes, menu de gauche, menu du haut
+ *   8. Mise en page de lecture des articles (mode « Focus »), numérotation des
+ *      titres, menu masquable, accessibilité
+ * Convention : couleurs uniquement via les variables --color-* et --code-*.
+ * ===================================================================== */
+
+/* ===== Variables de couleur (thème claire, par défaut) ===== */
 :root {
 	--color-bg-primary:#fdfaee;
 	--color-fg-head-titre:#03416d;
 	--color-fg-head-svg:#03416d;
 	--color-fg-foot-texte:#03416d;
-	--color-fg-foot-lien:#d09424;
-	--color-fg-foot-lien-hover:#996400;
+	--color-fg-foot-lien:#8a5a00;
+	--color-fg-foot-lien-hover:#5e3d00;
 	--color-fg-border:#03416d;
-	--color-fg-home-titre:#d09424;
+	--color-fg-home-titre:#8a5a00;
 	--color-fg-home-btn:#03416d;
 	--color-fg-blog-titre:#022946;
 	--color-fg-blog-texte:#022946;
@@ -25,11 +41,11 @@
 	--color-fg-toc-lien:#022946;
 	--color-fg-toc-lien-hover:#1f3f5e;
 	--color-fg-toc-border:#d09424;
-	--color-fg-arch-titre:#d09424;
+	--color-fg-arch-titre:#8a5a00;
 	--color-fg-arch-lien:#022946;
 	--color-fg-arch-lien-hover:#1f3f5e;
 	--color-fg-arch-border:#d09424;
-	--color-bg-tags-btn:#d09424;
+	--color-bg-tags-btn:#8a5a00;
 	--color-fg-callout-warn:#92400e;
 	--color-fg-callout-danger:#b91c1c;
 	--color-fg-callout-tip:#15803d;
@@ -630,7 +646,7 @@ a:focus-visible {
 	--code-bar: #ede4c8;
 	--code-barfg: #4a4535;
 	--code-border: rgba(208, 148, 36, 0.4);
-	--code-ln: #857a58;
+	--code-ln: #6f6548;
 	--code-comment: #756b55;
 	--code-keyword: #0a58a8;
 	--code-string: #2f7a1f;
@@ -652,7 +668,7 @@ a:focus-visible {
 	--code-bar: #0a121b;
 	--code-barfg: #aab7c6;
 	--code-border: #2a3a4e;
-	--code-ln: #5f7085;
+	--code-ln: #8396ab;
 	--code-comment: #8796aa;
 	--code-keyword: #eab654;
 	--code-string: #a5d68b;
@@ -674,7 +690,7 @@ a:focus-visible {
 	--code-bar: #141226;
 	--code-barfg: #b9b1cf;
 	--code-border: #36325a;
-	--code-ln: #6a6390;
+	--code-ln: #968fc0;
 	--code-comment: #958eb2;
 	--code-keyword: #f4a261;
 	--code-string: #e9c46a;
@@ -696,7 +712,7 @@ a:focus-visible {
 	--code-bar: #e6dcea;
 	--code-barfg: #4f4766;
 	--code-border: rgba(224, 122, 95, 0.4);
-	--code-ln: #7f7493;
+	--code-ln: #6d6382;
 	--code-comment: #686080;
 	--code-keyword: #a3401a;
 	--code-string: #276656;
@@ -1502,4 +1518,590 @@ a:focus-visible {
 #navbarSupportedContent1 .prag-header-active > .nav-link { font-weight: 700; opacity: 1; }
 @media (min-width: 768px) {
 	#navbarSupportedContent1 .nav-link { padding-left: 1.1rem; padding-right: 1.1rem; }
+}
+
+/* =====================================================================
+ * MISE EN PAGE DE LECTURE DES ARTICLES (mode « Focus »)
+ * ---------------------------------------------------------------------
+ * Typographie aérée, tableaux, code, schémas, images et encadrés, sommaire
+ * plus étroit et contenu centré (>= 992 px), titres numérotés, menu masquable.
+ * Cette section doit rester en fin de fichier : le sélecteur ":root:root"
+ * (spécificité renforcée) lui permet de passer devant les règles de base ci-dessus.
+ * Couleurs : uniquement les variables des thèmes définies en début de fichier,
+ * sauf --code-term-bg défini plus bas pour chacun des 4 thèmes.
+ * ===================================================================== */
+
+/* ---------------------------------------------------------------------
+ * 1. Texte : paragraphes, listes, titres
+ * ------------------------------------------------------------------- */
+:root:root .blog-post {
+	font-size: 1rem;
+}
+
+:root:root .blog-post-main > p,
+:root:root .blog-post-main blockquote > p {
+	line-height: 1.65;
+	margin-bottom: 1em;
+}
+:root:root .blog-post-main blockquote > p:last-child {
+	margin-bottom: 0;
+}
+
+:root:root .blog-post-main > ul,
+:root:root .blog-post-main > ol,
+:root:root .blog-post-main blockquote ul,
+:root:root .blog-post-main blockquote ol {
+	line-height: 1.6;
+	margin-bottom: 1em;
+}
+:root:root .blog-post-main li {
+	margin: 0.3em 0;
+}
+
+:root:root .blog-post-main > p strong,
+:root:root .blog-post-main li strong {
+	color: var(--color-fg-blog-titre);
+	font-weight: 700;
+}
+
+/* Titres : filet bas au lieu du soulignement, échelle nette, plus d'air au-dessus qu'en dessous */
+:root:root .blog-post-main :is(h2, h3, h4, h5) {
+	color: var(--color-fg-blog-titre);
+	line-height: 1.3;
+	scroll-margin-top: 100px;
+	text-decoration-line: none;
+}
+:root:root .blog-post-main h2 {
+	font-size: 1.75em;
+	font-weight: 700;
+	margin: 2.4em 0 0.8em;
+	padding-bottom: 0.3em;
+	border-bottom: 2px solid var(--color-fg-blog-border);
+}
+:root:root .blog-post-main h3 {
+	font-size: 1.35em;
+	font-weight: 650;
+	margin: 1.9em 0 0.6em;
+}
+:root:root .blog-post-main h4 {
+	font-size: 1.1em;
+	font-weight: 650;
+	letter-spacing: 0.01em;
+	margin: 1.5em 0 0.5em;
+}
+:root:root .blog-post-main h2 + h3 {
+	margin-top: 1em;
+}
+:root:root .blog-post-main h3 + h4 {
+	margin-top: 0.8em;
+}
+
+/* ---------------------------------------------------------------------
+ * 2. Tableaux, code, schémas Mermaid, images et encadrés
+ * ------------------------------------------------------------------- */
+
+/* Tableaux : les cellules passent à la ligne au lieu de défiler à l'horizontale */
+:root:root .blog-post-main .prag-table {
+	margin: 1.2em 0 1.6em;
+}
+:root:root .blog-post-main table {
+	display: table;
+	width: auto;
+	max-width: 100%;
+	overflow: visible;
+	margin: 0;
+	font-size: 0.9em;
+	line-height: 1.5;
+	border-collapse: separate;
+	border-spacing: 0;
+	border: 1px solid var(--color-fg-blog-code-border);
+	border-radius: 6px;
+}
+/* Tableaux de 3 colonnes ou plus : toute la largeur */
+:root:root .blog-post-main table:has(tr > :nth-child(3)) {
+	width: 100%;
+}
+:root:root .blog-post-main table > thead,
+:root:root .blog-post-main table > tbody > tr {
+	border-bottom: 0;
+}
+:root:root .blog-post-main table > thead > tr > th,
+:root:root .blog-post-main table > tbody > tr > td {
+	padding: 0.5em 0.8em;
+	vertical-align: top;
+	text-align: left;
+	border-right: 0;
+	border-bottom: 1px solid var(--color-fg-blog-code-border);
+}
+:root:root .blog-post-main table > tbody > tr:last-child > td {
+	border-bottom: 0;
+}
+:root:root .blog-post-main table > thead > tr > th {
+	position: sticky;
+	top: 89px; /* sous l'en-tête fixe, comme la barre des blocs de code */
+	z-index: 1;
+	background-color: var(--color-bg-blog-note);
+	color: var(--color-fg-blog-titre);
+	border-bottom: 2px solid var(--color-fg-blog-border);
+	white-space: nowrap;
+}
+:root:root .blog-post-main table > thead > tr > th:first-child { border-top-left-radius: 6px; }
+:root:root .blog-post-main table > thead > tr > th:last-child { border-top-right-radius: 6px; }
+:root:root .blog-post-main table > tbody > tr:nth-child(even) {
+	background-color: color-mix(in srgb, var(--color-bg-blog-code) 60%, transparent);
+}
+:root:root .blog-post-main table > tbody > tr:hover {
+	background-color: var(--code-hl);
+}
+:root:root .blog-post-main table > tbody > tr > td:first-child {
+	font-weight: 600;
+	color: var(--color-fg-blog-titre);
+}
+:root:root .blog-post-main table code {
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+@media (max-width: 767.98px) {
+	:root:root .blog-post-main .prag-table {
+		overflow-x: auto;
+	}
+	:root:root .blog-post-main table:has(tr > :nth-child(4)) {
+		min-width: 640px;
+	}
+	:root:root .blog-post-main table > thead > tr > th {
+		position: static;
+	}
+}
+
+/* Code : les commandes (console, bash…) se distinguent des fichiers (yaml, sql, python…) */
+:root {
+	--code-term-bg: #ecefef;
+}
+:root[data-theme="sombre"] {
+	--code-term-bg: #0a1119;
+}
+:root[data-theme="crepuscule"] {
+	--code-term-bg: #121024;
+}
+:root[data-theme="aurore"] {
+	--code-term-bg: #e8e4ee;
+}
+:root:root .blog-post-main .prag-code:is([data-lang="console"], [data-lang="bash"], [data-lang="sh"], [data-lang="shell"], [data-lang="zsh"], [data-lang="powershell"]) {
+	border-left: 4px solid var(--code-prompt);
+}
+:root:root .blog-post-main .prag-code:is([data-lang="console"], [data-lang="bash"], [data-lang="sh"], [data-lang="shell"], [data-lang="zsh"], [data-lang="powershell"]) .highlight pre {
+	background-color: var(--code-term-bg) !important; /* Chroma pose le fond en ligne sur certains thèmes */
+}
+:root:root .blog-post-main .prag-code:is([data-lang="console"], [data-lang="bash"], [data-lang="sh"], [data-lang="shell"], [data-lang="zsh"], [data-lang="powershell"]) .prag-code-bar {
+	border-top-left-radius: 0;
+}
+:root:root .prag-code-lang {
+	text-transform: uppercase;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+}
+
+/* Schémas Mermaid : cadre léger */
+:root:root .blog-post-main .prag-mermaid {
+	margin: 1.5em 0;
+	padding: 1em;
+	border: 1px solid var(--code-border);
+	border-radius: 8px;
+	background-color: var(--color-bg-blog-note);
+}
+
+/* Images : ombre au lieu du pointillé, légende tirée du titre markdown (data-caption) */
+:root:root .blog-post-main p > a > img {
+	border: 0;
+	border-radius: 6px;
+	box-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
+	max-width: min(100%, 960px);
+}
+:root:root .blog-post-main .prag-figure {
+	margin: 1.5em 0;
+	/* Le bloc épouse la largeur de l'image : la légende se centre sous l'image, pas sous la colonne */
+	width: fit-content;
+	max-width: 100%;
+}
+:root:root .blog-post-main .prag-figure > a,
+:root:root .blog-post-main .prag-figure > img {
+	display: block;
+}
+:root:root .prag-figcaption {
+	display: block;
+	/* width:0 + min-width:100% : la légende suit la largeur de l'image sans l'élargir, et passe à la ligne si elle est plus longue */
+	width: 0;
+	min-width: 100%;
+	margin-top: 0.6em;
+	text-align: center;
+	font-size: 0.85em;
+	font-style: italic;
+	opacity: 0.8;
+}
+
+/* Encadrés : toute la largeur de la colonne, alignement régulier */
+:root:root .blog-post-main blockquote.prag-callout {
+	width: 100%;
+	margin: 1.5em 0;
+}
+
+/* ---------------------------------------------------------------------
+ * 3. Disposition : sommaire plus étroit, contenu centré (>= 992 px) ; menu de gauche inchangé
+ * ------------------------------------------------------------------- */
+@media (min-width: 992px) {
+	:root:root .prag-docs .blog-post-with-toc {
+		margin-right: 19%;
+	}
+	:root:root .prag-docs .prag-toc {
+		width: 18%;
+	}
+	:root:root .prag-toc a {
+		font-size: 0.88em;
+	}
+	:root:root .blog-post > header,
+	:root:root .blog-post > .prag-tldr,
+	:root:root .blog-post > .prag-outdated,
+	:root:root .blog-post > .prag-series,
+	:root:root .blog-post-main {
+		max-width: 1100px;
+		margin-left: auto;
+		margin-right: auto;
+	}
+	:root:root .blog-post-main {
+		margin-top: 50px;
+		margin-bottom: 50px;
+	}
+}
+
+/* ---------------------------------------------------------------------
+ * 4. Compléments : phrases d'introduction, bouton « Agrandir » et visionneuse des schémas
+ * ------------------------------------------------------------------- */
+
+/* Phrase qui annonce une liste, un bloc de code ou un schéma : rapprochée de l'élément */
+:root:root .blog-post-main p:has(+ ul, + ol, + .prag-code, + .prag-mermaid) {
+	margin-bottom: 0.3em;
+}
+:root:root .blog-post-main p + :is(ul, ol, .prag-code, .prag-mermaid) {
+	margin-top: 0;
+}
+
+/* Schémas Mermaid : bouton « Agrandir » (assets/js/mermaid-init.js) */
+:root:root .blog-post-main .prag-mermaid {
+	position: relative;
+	overflow: visible; /* le défilement est porté par .prag-mermaid-scroll : le bouton reste dans le coin */
+}
+:root:root .blog-post-main .prag-mermaid-scroll {
+	overflow-x: auto;
+}
+:root:root .blog-post-main .prag-mermaid svg {
+	cursor: zoom-in;
+}
+:root:root .prag-diagram-open {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	position: absolute;
+	top: 8px;
+	right: 8px;
+	width: 34px;
+	height: 34px;
+	font-size: 1.2rem;
+	line-height: 1;
+	color: var(--color-fg-blog-lien);
+	background-color: var(--color-bg-primary);
+	border: 1px solid var(--color-fg-blog-border);
+	border-radius: 6px;
+	opacity: 1;
+	cursor: pointer;
+}
+:root:root .prag-diagram-open:hover,
+:root:root .prag-diagram-open:focus-visible {
+	opacity: 1;
+	outline: 2px solid var(--color-fg-blog-border);
+	outline-offset: 1px;
+}
+
+/* Visionneuse plein écran des schémas */
+.prag-diagram-viewer {
+	width: 100vw;
+	height: 100vh;
+	height: 100dvh;
+	max-width: none;
+	max-height: none;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background-color: var(--color-bg-primary);
+	color: var(--color-fg-blog-texte);
+	overflow: hidden;
+}
+.prag-diagram-viewer[open] {
+	display: flex;
+	flex-direction: column;
+}
+.prag-diagram-viewer::backdrop {
+	background: rgba(0, 0, 0, 0.6);
+}
+.prag-diagram-viewer-bar {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	padding: 8px;
+	background-color: var(--color-bg-blog-note);
+	border-bottom: 1px solid var(--color-fg-blog-border);
+	flex: 0 0 auto;
+}
+.prag-diagram-btn {
+	min-width: 38px;
+	height: 34px;
+	padding: 0 8px;
+	font-size: 1.05rem;
+	line-height: 1;
+	color: var(--color-fg-blog-lien);
+	background-color: var(--color-bg-primary);
+	border: 1px solid var(--color-fg-blog-border);
+	border-radius: 6px;
+	cursor: pointer;
+}
+.prag-diagram-btn:hover {
+	background-color: var(--code-hl);
+}
+.prag-diagram-btn:focus-visible {
+	outline: 2px solid var(--color-fg-blog-border);
+	outline-offset: 1px;
+}
+.prag-diagram-btn[data-diagram-action="close"] {
+	margin-left: 18px;
+	font-size: 1.4rem;
+}
+.prag-diagram-level {
+	min-width: 4.5em;
+	text-align: center;
+	font-variant-numeric: tabular-nums;
+	font-size: 0.9rem;
+}
+.prag-diagram-viewer-stage {
+	flex: 1 1 auto;
+	overflow: auto;
+	display: grid;
+	place-items: center; /* centré quand le schéma est plus petit que l'écran */
+	padding: 16px;
+	cursor: grab;
+	touch-action: none;
+	user-select: none;
+}
+.prag-diagram-viewer-stage.prag-dragging {
+	cursor: grabbing;
+}
+.prag-diagram-viewer-stage svg {
+	display: block;
+	max-width: none;
+	margin: auto; /* bords accessibles par défilement quand le schéma dépasse */
+}
+
+/* ---------------------------------------------------------------------
+ * Numérotation des titres (articles avec sommaire) : 1., 1.1, 1.1.1
+ * Contenu : # -> h2, ## -> h3, ### -> h4 (render-heading.html décale d'un niveau).
+ * Sommaire : niveaux 1 à 3 (markup.tableOfContents), mêmes numéros.
+ * Les titres de niveau 4 (####, h5) ne sont pas numérotés, comme dans le sommaire.
+ * ------------------------------------------------------------------- */
+:root:root .blog-post-with-toc .blog-post-main {
+	counter-reset: prag-n1 prag-n2 prag-n3;
+}
+:root:root .blog-post-with-toc .blog-post-main > h2 {
+	counter-increment: prag-n1;
+	counter-reset: prag-n2 prag-n3;
+}
+:root:root .blog-post-with-toc .blog-post-main > h3 {
+	counter-increment: prag-n2;
+	counter-reset: prag-n3;
+}
+:root:root .blog-post-with-toc .blog-post-main > h4 {
+	counter-increment: prag-n3;
+}
+:root:root .blog-post-with-toc .blog-post-main > :is(h2, h3, h4)::before {
+	color: var(--color-fg-blog-lien);
+	font-variant-numeric: tabular-nums;
+	margin-right: 0.45em;
+}
+:root:root .blog-post-with-toc .blog-post-main > h2::before { content: counter(prag-n1) "."; }
+:root:root .blog-post-with-toc .blog-post-main > h3::before { content: counter(prag-n1) "." counter(prag-n2); }
+:root:root .blog-post-with-toc .blog-post-main > h4::before { content: counter(prag-n1) "." counter(prag-n2) "." counter(prag-n3); }
+
+:root:root .prag-toc #TableOfContents ol {
+	list-style: none;
+	counter-reset: prag-toc;
+	padding-left: 0;
+}
+:root:root .prag-toc #TableOfContents ol ol {
+	padding-left: 1.1em;
+}
+:root:root .prag-toc #TableOfContents li {
+	counter-increment: prag-toc;
+}
+:root:root .prag-toc #TableOfContents li > a::before {
+	content: counters(prag-toc, ".");
+	color: var(--color-fg-toc-puce);
+	font-variant-numeric: tabular-nums;
+	margin-right: 0.4em;
+}
+:root:root .prag-toc #TableOfContents > ol > li > a::before {
+	content: counter(prag-toc) ".";
+}
+
+/* Menu de gauche plus large (240 px dans le thème actuel), sur toutes les pages */
+:root:root {
+	--prag-sidebar-w: 290px;
+}
+@media (min-width: 992px) {
+	:root:root .prag-sidebar {
+		flex-basis: var(--prag-sidebar-w);
+	}
+}
+
+/* ---------------------------------------------------------------------
+ * Menu de gauche masquable par le lecteur (le sommaire reste toujours visible)
+ * Classe prag-no-menu sur <html> (head.html + main.js), choix mémorisé ; effet limité aux articles (.prag-article, blog/single.html).
+ * Commande : petit bouton discret dans le coin du menu ; replié, le menu disparaît et seul le bouton reste, collé au bord.
+ * ------------------------------------------------------------------- */
+.prag-panel-btn { display: none; }
+.prag-panel-chevron { display: none; }
+
+@media (min-width: 992px) {
+	/* Effet du masquage : le menu disparaît (seul le bouton reste visible) */
+	:root:root.prag-no-menu .prag-docs:has(.prag-article) .prag-sidebar {
+		display: none;
+	}
+	:root:root.prag-no-menu .prag-docs:has(.prag-article) {
+		padding-left: 36px;
+	}
+	/* Commande : affichée là où le menu existe */
+	.prag-panel-menu { display: inline-flex; }
+}
+.prag-panel-btn {
+	position: fixed;
+	z-index: 1030;
+	align-items: center;
+	justify-content: center;
+	width: 24px;
+	height: 24px;
+	padding: 0;
+	cursor: pointer;
+	color: var(--color-fg-blog-lien);
+	background-color: transparent;
+	border: 0;
+	border-radius: 5px;
+	opacity: 0.45;
+	transition: opacity 0.15s, background-color 0.15s;
+}
+.prag-panel-btn:hover,
+.prag-panel-btn:focus-visible {
+	opacity: 1;
+	background-color: var(--color-bg-blog-note);
+}
+.prag-panel-btn:focus-visible {
+	outline: 2px solid var(--color-fg-blog-border);
+	outline-offset: 2px;
+}
+.prag-panel-btn svg {
+	width: 16px;
+	height: 16px;
+}
+.prag-panel-menu {
+	top: 100px;
+	left: calc(var(--prag-sidebar-w) - 32px); /* coin haut droit du menu */
+}
+:root:root.prag-no-menu .prag-panel-menu { left: 6px; }
+
+/* ---------------------------------------------------------------------
+ * Accessibilité (toutes variantes, y compris « actuel »)
+ * ------------------------------------------------------------------- */
+
+/* Lien « Aller au contenu » (baseof.html) : invisible tant qu'il n'a pas le focus clavier */
+.prag-skip {
+	position: absolute;
+	left: 8px;
+	top: -100px;
+	z-index: 2000;
+	padding: 8px 14px;
+	border-radius: 6px;
+	background-color: var(--color-fg-blog-lien);
+	color: var(--color-bg-primary);
+	font-weight: 600;
+	text-decoration: none;
+}
+.prag-skip:focus,
+.prag-skip:focus-visible {
+	position: fixed;
+	top: 8px;
+	width: auto;
+	height: auto;
+	clip: auto;
+	overflow: visible;
+	white-space: normal;
+	color: var(--color-bg-primary);
+	outline: 2px solid var(--color-fg-blog-border);
+	outline-offset: 2px;
+}
+/* Cible du lien : pas de contour au clic, sous l'en-tête fixe */
+#content:focus { outline: none; }
+#content { scroll-margin-top: 90px; }
+
+/* Focus clavier visible et homogène sur toutes les commandes */
+button:focus-visible,
+summary:focus-visible,
+.dropdown-item:focus-visible,
+.prag-toc a:focus-visible,
+.prag-sidebar a:focus-visible,
+.prag-panel-btn:focus-visible,
+.prag-diagram-btn:focus-visible,
+.prag-diagram-open:focus-visible,
+.prag-lightbox-close:focus-visible,
+img.prag-zoomable:focus-visible,
+a:focus-visible > img.prag-zoomable,
+.prag-scrollable:focus-visible {
+	outline: 2px solid var(--color-fg-blog-border);
+	outline-offset: 2px;
+	opacity: 1;
+}
+.dropdown-item:focus-visible { outline-offset: -2px; }
+
+/* Source d'un schéma Mermaid (mermaid-init.js) : repliée, discrète */
+.blog-post-main .prag-mermaid-source {
+	margin-top: 0.6em;
+	text-align: left;
+	font-size: 0.85em;
+}
+.blog-post-main .prag-mermaid-source summary {
+	display: inline-block;
+	cursor: pointer;
+	color: var(--color-fg-blog-lien);
+}
+.blog-post-main .prag-mermaid-source summary:hover { opacity: 1; }
+.blog-post-main .prag-mermaid-source pre {
+	margin: 0.5em 0 0;
+	padding: 0.8em 1em;
+	max-height: 20em;
+	overflow: auto;
+	border: 1px solid var(--code-border);
+	border-radius: 6px;
+	background-color: var(--color-bg-blog-code);
+	color: var(--color-fg-blog-texte);
+	white-space: pre;
+}
+
+/* Mouvement réduit : pas de défilement animé ni de transitions.
+ * Jamais à l'intérieur d'un SVG : appliquée aux schémas Mermaid pendant leur mesure,
+ * elle fausse leur mise en page (boîtes très espacées, schéma minuscule). */
+@media (prefers-reduced-motion: reduce) {
+	html { scroll-behavior: auto !important; }
+	:not(svg, svg *),
+	:not(svg, svg *)::before,
+	:not(svg, svg *)::after {
+		transition-duration: 0.01ms !important;
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		scroll-behavior: auto !important;
+	}
 }

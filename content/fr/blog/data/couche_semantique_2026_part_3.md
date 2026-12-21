@@ -4,7 +4,7 @@ Tags : ["Couche sémantique","Gouvernance","OpenMetadata","Ontologie","Cube"]
 series : ["Couche Semantique 2026"]
 series_order : 3
 title : "Couche sémantique 2026 (3/5) : Gouverner la définition"
-date : 2027-01-01
+date : 2026-12-21
 draft : true
 toc: true
 ---
@@ -1128,16 +1128,16 @@ tests/test_demo_3_3_metric_entity.py::test_metric_entity PASSED          [100%]
 Dans OpenMetadata (http://localhost:8585), les tables ingérées sont rangées sous le service `cslab_warehouse`.
 
 Connexion à OpenMetadata :
-[![Connexion à OpenMetadata](/blog/web/20270101_Blog_CoucheSemantique_A3_01.png)](/blog/web/20270101_Blog_CoucheSemantique_A3_01.png)
+[![Page de connexion Bienvenue sur OpenMetadata : champs E-mail (admin@cslab.org) et Mot de Passe, bouton Se Connecter](/blog/web/20270101_Blog_CoucheSemantique_A3_01.png "Connexion à OpenMetadata")](/blog/web/20270101_Blog_CoucheSemantique_A3_01.png)
 
 Qualité des données : 
-[![Qualité des données dans OpenMetadata](/blog/web/20270101_Blog_CoucheSemantique_A3_02.png)](/blog/web/20270101_Blog_CoucheSemantique_A3_02.png)
+[![OpenMetadata, Qualité des Données, onglet Résumé : 9 tables dont 5 couvertes, 5 actifs sains et 13 cas de test, tous en succès](/blog/web/20270101_Blog_CoucheSemantique_A3_02.png "Qualité des données dans OpenMetadata")](/blog/web/20270101_Blog_CoucheSemantique_A3_02.png)
 
 Lignage des données : 
-[![Lignage des données dans OpenMetadata](/blog/web/20270101_Blog_CoucheSemantique_A3_03.png)](/blog/web/20270101_Blog_CoucheSemantique_A3_03.png)
+[![Lignage OpenMetadata du schéma gold : fct_orders alimente daily_sales, fct_order_items et fct_payments ; dim_customers alimente v_customers_masked](/blog/web/20270101_Blog_CoucheSemantique_A3_03.png "Lignage des données dans OpenMetadata")](/blog/web/20270101_Blog_CoucheSemantique_A3_03.png)
 
 Explorer : 
-[![Exploration des données dans OpenMetadata](/blog/web/20270101_Blog_CoucheSemantique_A3_04.png)](/blog/web/20270101_Blog_CoucheSemantique_A3_04.png)
+[![Explorer OpenMetadata, schéma gold : 9 tables, dont fct_orders, fct_order_items et fct_payments ; panneau de détail de fct_orders et ses tests de qualité](/blog/web/20270101_Blog_CoucheSemantique_A3_04.png "Exploration des données dans OpenMetadata")](/blog/web/20270101_Blog_CoucheSemantique_A3_04.png)
 
 
 

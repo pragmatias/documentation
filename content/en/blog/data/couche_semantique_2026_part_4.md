@@ -4,7 +4,7 @@ Tags : ["Semantic Layer","AI Agents","MCP","Cube"]
 series : ["Couche Semantique 2026"]
 series_order : 4
 title : "Semantic Layer 2026 (4/5): Plugging in an AI agent"
-date : 2027-01-01
+date : 2026-12-22
 draft : true
 toc: true
 ---
@@ -557,7 +557,7 @@ claude --model "${MODEL:-claude-haiku-5-5}" --tools "" --strict-mcp-config --mcp
 ```
 
 Result with Claude Code:
-[![Claude Code session on Cube's MCP server](/blog/web/20270101_Blog_CoucheSemantique_A4_01.png)](/blog/web/20270101_Blog_CoucheSemantique_A4_01.png)
+[![Claude Code terminal: three questions sent to Cube's MCP server (net revenue, margin rate by category, day of the week) and the answers](/blog/web/20270101_Blog_CoucheSemantique_A4_01.png "Claude Code session on Cube's MCP server")](/blog/web/20270101_Blog_CoucheSemantique_A4_01.png)
 
 ## Demo 4.3: Ten governed questions answered with member references
 

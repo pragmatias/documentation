@@ -20,14 +20,14 @@ _Note n°2 : Les informations se basent sur l'état de la solution début Juille
 ## Synthèse 
 
 Microsoft Fabric est une solution proposée par Microsoft pour regrouper de manière cohérente un ensemble de services se basant principalement sur les services Azure et permettant de couvrir l'ensemble des besoins analytiques liés aux données.
-[![schema_01](/blog/web/20230724_Blog_MicrosoftFabric_01.png)](/blog/web/20230724_Blog_MicrosoftFabric_01.png)
+[![Page d'accueil de Microsoft Fabric avec six tuiles d'expériences : Power BI, Data Factory, Synapse Data Engineering, Data Science, Data Warehouse et Real-Time Analytics](/blog/web/20230724_Blog_MicrosoftFabric_01.png "Page d'accueil de Microsoft Fabric")](/blog/web/20230724_Blog_MicrosoftFabric_01.png)
 
 Les fondations de Microsoft Fabric reposent principalement sur les trois éléments suivants:
 - [OneLake](https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview)
 - Un ensemble de SaaS (Software as a Service)
 - Des [Capacity Fabric](https://learn.microsoft.com/en-us/fabric/enterprise/licenses#capacity-and-skus)
 
-[![schema_02](/blog/web/20230724_Blog_MicrosoftFabric_02.png)](/blog/web/20230724_Blog_MicrosoftFabric_02.png)
+[![Six usages (entrepôt, ingénierie, science, temps réel, BI) reposent sur un calcul serverless (T-SQL, Spark, KQL) et sur OneLake au format Delta](/blog/web/20230724_Blog_MicrosoftFabric_02.png "Architecture de Microsoft Fabric autour d'OneLake")](/blog/web/20230724_Blog_MicrosoftFabric_02.png)
 
 OneLake est un Data Lake unifié pour l'ensemble d'un Tenant (organisation) se basant sur [Azure Data Lake Gen2](https://learn.microsoft.com/en-us/azure/storage/blobs/data-lake-storage-introduction) permettant de centraliser la gouvernance et la gestion des données.
 
@@ -66,14 +66,14 @@ Un [workspace](https://learn.microsoft.com/en-us/fabric/get-started/workspaces) 
 La centralisation de la gestion des droits (par rôles/utilisateurs) permet de gérer les accès par workspaces et de gérer les droits sur les éléments des différents services de manière simplifiée.
 
 Par défaut, Microsoft Fabric propose une visualisation du [linéage](https://learn.microsoft.com/en-us/fabric/governance/lineage) des objets au niveau d'un workspace.
-[![schema_03](/blog/web/20230724_Blog_MicrosoftFabric_03.png)](/blog/web/20230724_Blog_MicrosoftFabric_03.png)
+[![Vue du linéage d'un workspace Fabric : un lakehouse alimente des notebooks, un pipeline, une base KQL, un modèle de machine learning et des datasets](/blog/web/20230724_Blog_MicrosoftFabric_03.png "Linéage des objets d'un workspace")](/blog/web/20230724_Blog_MicrosoftFabric_03.png)
 
 ## Concernant la partie Lakehouse
 
 Un [Lakehouse](https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-overview) va permettre de stocker des données sous forme de fichiers ou de tables en utilisant par défaut l'espace de stockage de OneLake.
 
 Exemple de l'interface du Lakehouse :
-[![schema_04](/blog/web/20230724_Blog_MicrosoftFabric_04.png)](/blog/web/20230724_Blog_MicrosoftFabric_04.png)
+[![Interface du Lakehouse : l'explorateur liste les tables et les dossiers de fichiers, et un aperçu de la table new_sales est affiché à droite](/blog/web/20230724_Blog_MicrosoftFabric_04.png "Interface du Lakehouse")](/blog/web/20230724_Blog_MicrosoftFabric_04.png)
 
 Deux moteurs sont utilisés :
 - Apache Spark pour transformer et manipuler les données
@@ -131,7 +131,7 @@ Au niveau du stockage, les données sont par défaut stockées dans les espaces 
 Ce service repose sur [Synapse Warehouse Serverless](https://learn.microsoft.com/en-us/azure/synapse-analytics/sql/overview-architecture) permettant d'utiliser la syntaxe T-SQL pour fournir l'ensemble des opérations d'une base de données (_insert, update, delete, select, grant, ..._) sur les différents objets gérés.
 
 Exemple de l'interface du Warehouse :
-[![schema_05](/blog/web/20230724_Blog_MicrosoftFabric_05.png)](/blog/web/20230724_Blog_MicrosoftFabric_05.png)
+[![Interface du Warehouse : l'explorateur liste les schémas et les tables dbo, et un aperçu de 417 lignes de DimCustomer est affiché](/blog/web/20230724_Blog_MicrosoftFabric_05.png "Interface du Warehouse")](/blog/web/20230724_Blog_MicrosoftFabric_05.png)
 
 Le stockage des données se trouve au niveau du OneLake et utilise le format Delta (_qui devrait être le format par défaut_).
 _Remarque : dans la version preview, lorsque l'on crée une table sans préciser le format de stockage alors on se retrouve avec le format par défaut de Hive (qui n'est pas le format Delta)._ 
@@ -167,7 +167,7 @@ Vous trouverez plus d'informations dans la [documentation officielle](https://le
 Ce service s'appuie sur une base de données KQL qui se base sur [Data Explorer Database](https://learn.microsoft.com/en-us/azure/data-explorer/data-explorer-overview) et utilise le langage [Kusto Query (KQL)](https://learn.microsoft.com/en-us/azure/data-explorer/kusto/query/) permettant uniquement de lire les données pour retourner un résultat.
 
 Exemple de l'interface de KQL Database : 
-[![schema_06](/blog/web/20230724_Blog_MicrosoftFabric_06.png)](/blog/web/20230724_Blog_MicrosoftFabric_06.png)
+[![Interface de la base KQL : arbre de données, détails de la base, taille compressée de 913 Ko, tables les plus volumineuses et utilisateurs les plus actifs](/blog/web/20230724_Blog_MicrosoftFabric_06.png "Interface de la base KQL")](/blog/web/20230724_Blog_MicrosoftFabric_06.png)
 
 Le service est constitué des éléments suivants : 
 - Une base de données Kusto (KQL Database) permettant de gérer des collections d'objets de type tables, fonctions, vues matérialisées et Shortcuts.
@@ -249,15 +249,15 @@ Au niveau du workspace :
 - Il y a un effet **bordélique** lorsque l'on commence à avoir un certain nombre d'éléments dans un workspace comme cela est visible sur les écrans ci-dessous
 
 Visualisation des éléments au niveau du OneLake :
-[![schema_07](/blog/web/20230724_Blog_MicrosoftFabric_07.png)](/blog/web/20230724_Blog_MicrosoftFabric_07.png)
+[![OneLake data hub : liste des éléments de l'organisation (base KQL, lakehouses, datasets, warehouse) avec leur type, leur date de rafraîchissement et leur workspace](/blog/web/20230724_Blog_MicrosoftFabric_07.png "Éléments visibles au niveau du OneLake")](/blog/web/20230724_Blog_MicrosoftFabric_07.png)
 _Note : Cette interface permet de voir les ressources créées (Lakehouse, Warehouse, KQL Database, SQL Endpoint, Dataset) mais pas directement les objets (fichier, tables, notebooks)_
 
 Visualisation des éléments au niveau d'un workspace :
-[![schema_08](/blog/web/20230724_Blog_MicrosoftFabric_08.png)](/blog/web/20230724_Blog_MicrosoftFabric_08.png)
+[![Vue en liste d'un workspace Fabric : dataflow, notebooks, expérience, pipeline, base KQL, datasets, endpoints SQL et lakehouses, avec leur type](/blog/web/20230724_Blog_MicrosoftFabric_08.png "Éléments visibles au niveau d'un workspace")](/blog/web/20230724_Blog_MicrosoftFabric_08.png)
 _Note : Cette interface permet de voir l'ensemble des éléments d'un workspace (ressources et objets)_
 
 Afin de pouvoir naviguer, il est possible de filtrer par nom ou par type d'éléments sur les différentes interfaces :
-[![schema_09](/blog/web/20230724_Blog_MicrosoftFabric_09.png)](/blog/web/20230724_Blog_MicrosoftFabric_09.png)
+[![Menu de filtre par type d'élément : Dataflow Gen2, Notebook, Experiment, Data pipeline, KQL Database, Dataset, SQL endpoint, Lakehouse et Model](/blog/web/20230724_Blog_MicrosoftFabric_09.png "Filtre par type d'élément")](/blog/web/20230724_Blog_MicrosoftFabric_09.png)
 
 
 La gestion des notebooks est proche de celle de Databricks sans le versioning automatique.
@@ -298,7 +298,7 @@ Dans une logique d'architecture en médaillon, on se retrouve avec deux possibil
 Pour la gouvernance des données, il est possible d'utiliser [Microsoft Purview avec Microsoft Fabric](https://learn.microsoft.com/en-us/fabric/governance/microsoft-purview-fabric) et de mettre en place une capture du linéage des données.
 
 Il y a une partie Monitoring permettant de suivre l'exécution des traitements/activités au niveau du tenant mais pas des ressources/services directement.
-[![schema_10](/blog/web/20230724_Blog_MicrosoftFabric_10.png)](/blog/web/20230724_Blog_MicrosoftFabric_10.png)
+[![Monitoring hub : liste des exécutions avec leur statut, leur type d'élément et leur durée, et menu de filtre par statut (annulé, terminé, échoué, en cours)](/blog/web/20230724_Blog_MicrosoftFabric_10.png "Monitoring hub de Microsoft Fabric")](/blog/web/20230724_Blog_MicrosoftFabric_10.png)
 
 
 

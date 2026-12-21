@@ -82,7 +82,7 @@ Création d'un utilisateur spécifique pour Docker afin de limiter les droits su
 _Note : Gardez de côté le PUID (ex : 501) et le PGID (ex: 100), car ils seront nécessaires pour les droits du conteneur Docker contenant l'application Nextcloud_
 
 
-[![20231107_Blog_use_nextcloud_on_qnap_01](/blog/web/20231107_Blog_use_nextcloud_on_qnap_01.png)](/blog/web/20231107_Blog_use_nextcloud_on_qnap_01.png) 
+[![Panneau de configuration QNAP, fenêtre Create a User : utilisateur dockerusr avec mot de passe, groupe everyone et droits de lecture et d'écriture sur le dossier Docker](/blog/web/20231107_Blog_use_nextcloud_on_qnap_01.png "Création de l'utilisateur dockerusr")](/blog/web/20231107_Blog_use_nextcloud_on_qnap_01.png) 
 
 ## Création d'un répertoire partagé pour Docker
 
@@ -97,7 +97,7 @@ Pour créer un répertoire partagé spécifique pour les fichiers de données et
 4. Dans la fenêtre **Configure access privileges for users**, sélectionnez l'option `RW` (lecture & écriture) pour votre utilisateur d'administration et pour l'utilisateur **dockeruser**) et cliquez sur le bouton `Next`
 5. Dans la fenêtre **Properties**, sélectionnez les options souhaitées et cliquez sur le bouton `Finish`
 
-[![20231107_Blog_use_nextcloud_on_qnap_02](/blog/web/20231107_Blog_use_nextcloud_on_qnap_02.png)](/blog/web/20231107_Blog_use_nextcloud_on_qnap_02.png) 
+[![Fenêtre Create A Shared Folder : dossier Docker avec le commentaire For Docker Data, volume DataVol2 et chemin automatique](/blog/web/20231107_Blog_use_nextcloud_on_qnap_02.png "Création du dossier partagé Docker")](/blog/web/20231107_Blog_use_nextcloud_on_qnap_02.png) 
 
 ## Activation d'un accès SSH sur le NAS QNAP
 
@@ -108,7 +108,7 @@ Pour pouvoir se connecter en SSH sur le NAS QNAP, il faut commencer par activer 
 
 _Note : Dans notre cas nous allons utiliser le port 23422 pour l'accès SSH_
 
-[![20231107_Blog_use_nextcloud_on_qnap_03](/blog/web/20231107_Blog_use_nextcloud_on_qnap_03.png)](/blog/web/20231107_Blog_use_nextcloud_on_qnap_03.png) 
+[![Panneau de configuration QNAP, Telnet / SSH : connexion SSH autorisée sur le port 23422, Telnet désactivé](/blog/web/20231107_Blog_use_nextcloud_on_qnap_03.png "Activation de l'accès SSH")](/blog/web/20231107_Blog_use_nextcloud_on_qnap_03.png) 
 
 ## Installation de l'application QNAP Container Station
 
@@ -118,7 +118,7 @@ Pour pouvoir utiliser Docker sur le NAS QNAP, il faut installer l'application QN
 
 _Note : un raccourci nommé **Container Station** doit  être présent sur la page d'accueil de votre NAS QNAP._
 
-[![20231107_Blog_use_nextcloud_on_qnap_04](/blog/web/20231107_Blog_use_nextcloud_on_qnap_04.png)](/blog/web/20231107_Blog_use_nextcloud_on_qnap_04.png) 
+[![App Center de QNAP : l'application Container Station, catégorie Utilities, est installée avec le bouton Open](/blog/web/20231107_Blog_use_nextcloud_on_qnap_04.png "Application Container Station")](/blog/web/20231107_Blog_use_nextcloud_on_qnap_04.png) 
 
 ## Se connecter en SSH sur le NAS QNAP 
 
@@ -685,11 +685,11 @@ Les étapes pour exécuter manuellement l'application Nextcloud sont les suivant
 
 Vous pouvez vérifier la bonne exécution du conteneur en allant voir les informations dans l'application QNAP Container Station ou en utilisant les commande Docker (stats, logs, ps, ...).
 
-[![20231107_Blog_use_nextcloud_on_qnap_05](/blog/web/20231107_Blog_use_nextcloud_on_qnap_05.png)](/blog/web/20231107_Blog_use_nextcloud_on_qnap_05png) 
+[![Container Station, Overview : un conteneur et une application en cours d'exécution, nextcloud-qnas en tête de l'utilisation CPU et mémoire](/blog/web/20231107_Blog_use_nextcloud_on_qnap_05.png "Vue d'ensemble de Container Station")](/blog/web/20231107_Blog_use_nextcloud_on_qnap_05.png) 
 
-[![20231107_Blog_use_nextcloud_on_qnap_06](/blog/web/20231107_Blog_use_nextcloud_on_qnap_06.png)](/blog/web/20231107_Blog_use_nextcloud_on_qnap_06.png) 
+[![Container Station, Applications : l'application nextcloud_app de type Docker est en cours d'exécution avec un conteneur](/blog/web/20231107_Blog_use_nextcloud_on_qnap_06.png "Application nextcloud_app en cours d'exécution")](/blog/web/20231107_Blog_use_nextcloud_on_qnap_06.png) 
 
-[![20231107_Blog_use_nextcloud_on_qnap_07](/blog/web/20231107_Blog_use_nextcloud_on_qnap_07.png)](/blog/web/20231107_Blog_use_nextcloud_on_qnap_07.png) 
+[![Container Station, Containers : le conteneur nextcloud-qnas est en cours d'exécution, avec son image, son adresse IP et un panneau de logs](/blog/web/20231107_Blog_use_nextcloud_on_qnap_07.png "Conteneur nextcloud-qnas en cours d'exécution")](/blog/web/20231107_Blog_use_nextcloud_on_qnap_07.png) 
 
 
 # Commandes Docker

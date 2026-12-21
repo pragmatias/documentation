@@ -352,7 +352,7 @@
   document.querySelectorAll("[data-row-scroll]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var row = document.getElementById(btn.dataset.rowTarget);
-      if (row) row.scrollBy({ left: Number(btn.dataset.rowScroll) * 280, behavior: "smooth" });
+      if (row) row.scrollBy({ left: Number(btn.dataset.rowScroll) * 280, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     });
   });
 })();
@@ -432,23 +432,146 @@ document.querySelectorAll(".prag-card-active").forEach(function (c) {
     dialog.addEventListener("click", function () { dialog.close(); });
     dialog.addEventListener("close", function () {
       document.documentElement.style.overflow = "";
+      if (opener && opener.isConnected) opener.focus(); // retour du focus sur l'image (ou son lien)
     });
   }
 
-  main.querySelectorAll("img").forEach(function (img) {
-    if (source(img)) img.classList.add("prag-zoomable");
-  });
+  // Nom accessible : « Agrandir l'image », suivi du texte alternatif s'il est parlant (pas un nom de fichier du type schema_02)
+  var zoomLabel = main.getAttribute("data-label-zoom") || "";
+  function zoomName(img) {
+    var alt = (img.getAttribute("alt") || "").trim();
+    var technical = !alt || (alt.indexOf(" ") < 0 && /[_\d]/.test(alt));
+    return technical ? zoomLabel : zoomLabel + " : " + alt;
+  }
 
-  main.addEventListener("click", function (e) {
-    if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-    var img = e.target.closest("img.prag-zoomable");
-    if (!img) return;
-    e.preventDefault();
+  var opener = null;
+  function open(img) {
     if (!dialog) create();
+    opener = img.closest("a") || img;
     full.src = source(img);
     full.alt = img.alt;
     document.documentElement.style.overflow = "hidden";
     dialog.showModal();
     dialog.scrollTo(0, 0);
+  }
+
+  main.querySelectorAll("img").forEach(function (img) {
+    if (!source(img)) return;
+    img.classList.add("prag-zoomable");
+    var link = img.closest("a");
+    if (link) {
+      link.setAttribute("aria-label", zoomName(img));
+    } else {
+      // Image sans lien : rendue atteignable et activable au clavier
+      img.setAttribute("tabindex", "0");
+      img.setAttribute("role", "button");
+      img.setAttribute("aria-label", zoomName(img));
+      img.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(img); }
+      });
+    }
+  });
+
+  // Clic sur l'image, ou Entrée sur son lien (le clic clavier cible alors le lien, pas l'image)
+  main.addEventListener("click", function (e) {
+    if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    var img = e.target.closest("img.prag-zoomable");
+    if (!img) {
+      var link = e.target.closest("a");
+      img = link && link.querySelector("img.prag-zoomable");
+    }
+    if (!img) return;
+    e.preventDefault();
+    open(img);
+  });
+})();
+
+// Lecture des articles : commande de masquage du menu (classe prag-no-menu posée dans head.html), enrobage des tableaux, légendes d'images ; CSS dans la section lecture de assets/css/pragmatias.css.
+(function () {
+  "use strict";
+
+  var root = document.documentElement;
+
+  // Commande pour masquer / réafficher le menu de gauche (choix mémorisé, classe posée dans head.html)
+  var ICON = {
+    menu: '<svg class="prag-panel-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="4" width="7" height="16" rx="2" fill="currentColor"/></svg>'
+  };
+  var CHEVRON = '<svg class="prag-panel-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4-4.6-4.6z" fill="currentColor"/></svg>';
+
+  function panelButton(kind) {
+    var key = "prag-hide-" + kind;
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "prag-panel-btn prag-panel-" + kind;
+    btn.innerHTML = ICON[kind] + CHEVRON;
+    function sync() {
+      var hidden = root.classList.contains("prag-no-" + kind);
+      var title = document.querySelector(".blog-post-main").getAttribute("data-label-" + kind + (hidden ? "-show" : "-hide")) || "";
+      btn.title = title;
+      btn.setAttribute("aria-label", title);
+      btn.setAttribute("aria-expanded", hidden ? "false" : "true");
+    }
+    btn.addEventListener("click", function () {
+      var hidden = root.classList.toggle("prag-no-" + kind);
+      try { localStorage.setItem(key, hidden ? "1" : "0"); } catch (err) { /* navigation privée */ }
+      sync();
+    });
+    sync();
+    document.body.appendChild(btn);
+  }
+
+  var main = document.querySelector(".blog-post-main");
+  if (!main) return;
+
+  if (document.querySelector(".prag-sidebar") && document.querySelector(".prag-article")) panelButton("menu");
+
+  // Tableaux : conteneur qui porte le défilement horizontal sur petit écran
+  main.querySelectorAll("table").forEach(function (t) {
+    if (t.parentElement.classList.contains("prag-table")) return;
+    var wrap = document.createElement("div");
+    wrap.className = "prag-table";
+    t.parentNode.insertBefore(wrap, t);
+    wrap.appendChild(t);
+  });
+
+  // Zones qui défilent (tableaux, blocs de code) : atteignables au clavier seulement si elles débordent
+  function scrollable() {
+    [[".prag-table, .prag-table > table", "table"], [".prag-code .highlight pre", "code"]].forEach(function (k) {
+      var name = main.getAttribute("data-label-" + k[1]) || "";
+      main.querySelectorAll(k[0]).forEach(function (box) {
+        var over = box.scrollWidth > box.clientWidth + 1 || box.scrollHeight > box.clientHeight + 1;
+        if (over) {
+          box.setAttribute("tabindex", "0");
+          box.classList.add("prag-scrollable");
+          box.setAttribute("role", "region");
+          box.setAttribute("aria-label", name);
+        } else if (box.getAttribute("role") === "region") {
+          box.removeAttribute("tabindex");
+          box.classList.remove("prag-scrollable");
+          box.removeAttribute("role");
+          box.removeAttribute("aria-label");
+        }
+      });
+    });
+  }
+  scrollable();
+  window.addEventListener("load", scrollable);
+  window.addEventListener("resize", scrollable);
+  // « Tout afficher » et « retour à la ligne » changent le débordement des blocs de code
+  main.addEventListener("click", function (e) {
+    if (e.target.closest(".prag-code-btn")) setTimeout(scrollable, 0);
+  });
+
+  // Images seules dans un paragraphe : légende tirée du titre markdown (data-caption, render-image.html), affichée sous l'image.
+  // L'alt (description pour lecteurs d'écran) n'est plus affiché : sans titre, pas de légende.
+  main.querySelectorAll("p > a > img, p > img").forEach(function (img) {
+    var text = (img.getAttribute("data-caption") || "").trim();
+    var p = img.closest("p");
+    if (!text || !p || p.querySelector(".prag-figcaption") || p.textContent.trim() !== "") return;
+    p.classList.add("prag-figure");
+    var cap = document.createElement("span");
+    cap.className = "prag-figcaption";
+    cap.textContent = text;
+    p.appendChild(cap);
   });
 })();

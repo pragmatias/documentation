@@ -4,7 +4,7 @@ Tags : ["Databricks"]
 series : ["Databricks 2026"]
 series_order : 2
 title : "Databricks 2026 : The essentials - Module 01 - The foundation"
-date : 2027-01-03
+date : 2027-01-10
 draft : false
 toc: true
 ---

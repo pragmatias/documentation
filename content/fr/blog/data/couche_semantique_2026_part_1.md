@@ -4,7 +4,7 @@ Tags : ["Couche sémantique","Cube","dbt","PostgreSQL","Superset","Metabase"]
 series : ["Couche Semantique 2026"]
 series_order : 1
 title : "Couche sémantique 2026 (1/5) : Pourquoi une couche sémantique"
-date : 2027-01-01
+date : 2026-12-17
 draft : true
 toc: true
 ---
@@ -1455,16 +1455,16 @@ SELECT MEASURE(net_revenue) AS net_revenue FROM commerce_metrics;
 ```
 
 Connexion à Superset :
-[![Connexion de Superset à Cube](/blog/web/20270101_Blog_CoucheSemantique_A1_01.png)](/blog/web/20270101_Blog_CoucheSemantique_A1_01.png)
+[![Page de connexion de Superset, thème sombre : champs Username (admin) et Password, bouton Sign in](/blog/web/20270101_Blog_CoucheSemantique_A1_01.png "Connexion de Superset à Cube")](/blog/web/20270101_Blog_CoucheSemantique_A1_01.png)
 
 Résultat avec Superset :
-[![Résultat de la requête dans Superset](/blog/web/20270101_Blog_CoucheSemantique_A1_02.png)](/blog/web/20270101_Blog_CoucheSemantique_A1_02.png)
+[![SQL Lab de Superset sur la base cube-sql-api : la requête SELECT MEASURE(net_revenue) FROM commerce_metrics renvoie une ligne, 74608735.31](/blog/web/20270101_Blog_CoucheSemantique_A1_02.png "Résultat de la requête dans Superset")](/blog/web/20270101_Blog_CoucheSemantique_A1_02.png)
 
 Connexion à Metabase :
-[![Connexion de Metabase à Cube](/blog/web/20270101_Blog_CoucheSemantique_A1_03.png)](/blog/web/20270101_Blog_CoucheSemantique_A1_03.png)
+[![Page de connexion de Metabase : adresse e-mail admin@cslab.org, mot de passe masqué, case Se souvenir de moi, bouton Se connecter](/blog/web/20270101_Blog_CoucheSemantique_A1_03.png "Connexion de Metabase à Cube")](/blog/web/20270101_Blog_CoucheSemantique_A1_03.png)
 
 Résultat avec Metabase :
-[![Résultat de la requête dans Metabase](/blog/web/20270101_Blog_CoucheSemantique_A1_04.png)](/blog/web/20270101_Blog_CoucheSemantique_A1_04.png)
+[![Question Metabase Somme de Net Revenue sur cube-sql-api, Commerce Metrics : une seule valeur affichée, 74,608,735.31, en 182 ms](/blog/web/20270101_Blog_CoucheSemantique_A1_04.png "Résultat de la requête dans Metabase")](/blog/web/20270101_Blog_CoucheSemantique_A1_04.png)
 
 
 
@@ -1584,13 +1584,13 @@ Ouvrez Streamlit (http://localhost:8501), laissez le pays à "(tous)" et passez 
 Sous les chiffres, la page affiche l'identité de connexion et la requête envoyée. Pour l'API REST, elle montre aussi le SQL que Cube génère.
 
 Résultat `Chemin : 1 - SQL sur la gold`:
-[![Streamlit, chemin 1 : SQL sur la gold](/blog/web/20270101_Blog_CoucheSemantique_A1_05.png)](/blog/web/20270101_Blog_CoucheSemantique_A1_05.png)
+[![Application Streamlit, chemin 1 SQL sur la gold : net_revenue 74608735.31 et aov_net 528.90, lus dans le cache ; le SQL envoyé à PostgreSQL est affiché](/blog/web/20270101_Blog_CoucheSemantique_A1_05.png "Streamlit, chemin 1 : SQL sur la gold")](/blog/web/20270101_Blog_CoucheSemantique_A1_05.png)
 
 Résultat `Chemin : 2 - Cube SQL API`:
-[![Streamlit, chemin 2 : Cube SQL API](/blog/web/20270101_Blog_CoucheSemantique_A1_06.png)](/blog/web/20270101_Blog_CoucheSemantique_A1_06.png)
+[![Application Streamlit, chemin 2 Cube SQL API : mêmes valeurs, 74608735.31 et 528.90, calculées en 423 ms ; la requête MEASURE envoyée à Cube est affichée](/blog/web/20270101_Blog_CoucheSemantique_A1_06.png "Streamlit, chemin 2 : Cube SQL API")](/blog/web/20270101_Blog_CoucheSemantique_A1_06.png)
 
 Résultat `Chemin : 3 - Cube REST`:
-[![Streamlit, chemin 3 : Cube REST](/blog/web/20270101_Blog_CoucheSemantique_A1_07.png)](/blog/web/20270101_Blog_CoucheSemantique_A1_07.png)
+[![Application Streamlit, chemin 3 Cube REST : mêmes valeurs, calculées en 256 ms ; la requête JSON envoyée à /v1/load, avec ses mesures, est affichée](/blog/web/20270101_Blog_CoucheSemantique_A1_07.png "Streamlit, chemin 3 : Cube REST")](/blog/web/20270101_Blog_CoucheSemantique_A1_07.png)
 
 
 ## Arrêter et nettoyer

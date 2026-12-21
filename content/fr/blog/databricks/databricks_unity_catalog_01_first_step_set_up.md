@@ -91,7 +91,7 @@ Avant d'aller plus loin, nous allons introduire la hiérarchie des objets au sei
 Nous allons nous concentrer uniquement sur les éléments nécessaires à la mise en place de la solution Unity Catalog.
 
 Schématisation de la hiérarchie des objets : 
-[![schema_01](/blog/web/20230504_databricks_unity_catalog_schema_01.png)](/blog/web/20230504_databricks_unity_catalog_schema_01.png) 
+[![Arbre Databricks : le Metastore contient les Storage Credentials et les Catalogs ; un Catalog contient des Schemas, qui contiennent tables, vues et fonctions](/blog/web/20230504_databricks_unity_catalog_schema_01.png "Hiérarchie des objets Unity Catalog")](/blog/web/20230504_databricks_unity_catalog_schema_01.png) 
 
 La hiérarchie des objets est constituée des trois niveaux suivants :
 1. Metastore (métastore) :
@@ -147,7 +147,7 @@ Nous allons utiliser principalement les deux outils suivants :
 
 Schéma de l'ensemble des éléments que nous allons mettre en place pour pouvoir utiliser la solution Unity Catalog avec un Workspace Databricks.
 
-[![schema_02](/blog/web/20230504_databricks_unity_catalog_schema_02.png)](/blog/web/20230504_databricks_unity_catalog_schema_02.png) 
+[![Côté AWS, rôle IAM, politique IAM et bucket S3 ; côté Databricks, le Storage Credential utilise le rôle IAM et le Metastore, rattaché au Workspace, stocke ses données dans le bucket S3](/blog/web/20230504_databricks_unity_catalog_schema_02.png "Ressources AWS et Databricks à mettre en place")](/blog/web/20230504_databricks_unity_catalog_schema_02.png) 
 
 
 ## Prérequis

@@ -4,7 +4,7 @@ Tags : ["Semantic Layer","Cube","dbt","Snowflake","Databricks","BigQuery"]
 series : ["Couche Semantique 2026"]
 series_order : 5
 title : "Semantic Layer 2026 (5/5): Evaluation and state of the art"
-date : 2027-01-01
+date : 2026-12-23
 draft : true
 toc: true
 ---

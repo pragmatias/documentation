@@ -4,7 +4,7 @@ Tags : ["Databricks"]
 series : ["Databricks 2026"]
 series_order : 5
 title : "Databricks 2026 : l'essentiel - Module n°04 - Gouvernance"
-date : 2027-01-10
+date : 2027-01-17
 draft : false
 toc: true
 ---
@@ -2038,7 +2038,7 @@ $ databricks api get /api/2.0/domains -p dbxlab | jq '.. | objects | select(.tag
 ```
 
 Le domaine dans la page Discover :
-[![schema_01](/blog/web/20270110_Blog_Databricks2026_M04_01.png)](/blog/web/20270110_Blog_Databricks2026_M04_01.png) 
+[![Page Discover, filtre Domains : le domaine dbxlab_m04_marketing, en brouillon (Draft), à côté du domaine General](/blog/web/20270110_Blog_Databricks2026_M04_01.png "Domaine dbxlab_m04_marketing dans Discover")](/blog/web/20270110_Blog_Databricks2026_M04_01.png) 
 
 Lecture du résultat :
 - **Le domaine se résume à un tag** : la création ne demande que la clé du tag (`tag_key`). Le domaine ne porte pas de liste d'objets : ce sont les objets tagués qui le remplissent.
@@ -2057,7 +2057,7 @@ SET TAG ON TABLE dbxlab.m04.prix_par_categorie_v2 dbxlab_m04_marketing = dbxlab_
 La requête n°4 ne renvoie rien en cas de succès.
 
 La table dans le domaine, dans la page Discover :
-[![schema_02](/blog/web/20270110_Blog_Databricks2026_M04_02.png)](/blog/web/20270110_Blog_Databricks2026_M04_02.png) 
+[![Page du domaine dbxlab_m04_marketing : la table prix_par_categorie_v2 du schéma dbxlab.m04 apparaît dans Tables et dans la liste des assets](/blog/web/20270110_Blog_Databricks2026_M04_02.png "Table prix_par_categorie_v2 dans le domaine")](/blog/web/20270110_Blog_Databricks2026_M04_02.png) 
 
 Lecture du résultat :
 - **Le tag suffit** : aucun appel à l'API des domaines n'est nécessaire. La table apparaît dans le domaine dès qu'elle porte le tag.
@@ -2131,7 +2131,7 @@ Résultat de la requête n°4 :
 | 2026-11-26T13:51:28.656Z | dbxlab       | m04         | ventes                | ...        | a6c1a22c-a421-4f41-83fc-a49b8f2f0a37 | 53e58d41-0f0a-4525-b950-c27cbf79781a | Training | {"status":"Unknown","commit_freshness":{"status":"Unknown","error_code":"RECENTLY_CREATED","last_value":null,"predicted_value":null}} | {"status":"Unknown","total_row_count":{"status":"Unknown","error_code":"RECENTLY_CREATED","last_value":null,"min_predicted_value":null,"max_predicted_value":null},"daily_row_count":{"status":"Unknown","error_code":"RECENTLY_CREATED","last_value":null,"min_predicted_value":null,"max_predicted_value":null}} | null              | null                | {"event_freshness":{"status":"Unknown","error_code":"RECENTLY_CREATED","last_event_value":null,"predicted_event_value":null,"last_event_latency_seconds":null,"predicted_event_latency_seconds":null,"event_column":null},"unhealthy_groups":[],"status_since":"2026-11-26T13:51:28.656Z","is_static":false,"completeness":{"historical_row_count":[{"timestamp":"2026-11-26T13:00:00.000Z","row_count":10000000,"predicted_value":null,"predicted_upper_bound":null,"predicted_lower_bound":null}]},"commit_freshness":{"commit_history":[{"version":"0","timestamp":"2026-11-26T08:27:03.738Z","operation":"CREATE OR REPLACE TABLE AS SELECT","operation_metrics":{"numFiles":"8","numRemovedFiles":"0","numRemovedBytes":"0","numDeletionVectorsRemoved":"0","numOutputRows":"10000000","numOutputBytes":"137006184"}}]},"custom_sql":[],"rca":null,"run_cost":{"pct_of_total_duration":0.013398476025581129},"scans_in_last_week_count":null,"became_healthy_time":null,"last_healthy_time":null} |
 
 Les tables du schéma dans l'interface Catalog Explorer :
-[![schema_03](/blog/web/20270110_Blog_Databricks2026_M04_03.png)](/blog/web/20270110_Blog_Databricks2026_M04_03.png) 
+[![Data Quality Monitoring, catalogue dbxlab, schéma m04 : qualité 100 % saine, 8 tables surveillées, toutes au statut Training](/blog/web/20270110_Blog_Databricks2026_M04_03.png "Qualité des données du schéma m04")](/blog/web/20270110_Blog_Databricks2026_M04_03.png) 
 
 Lecture du résultat :
 - **Une ligne par table, sans rien déclarer table par table** : le monitor posé sur le schéma couvre ses huit tables, y compris `prix_par_categorie_v2`, créée au Lab sur le lineage.
@@ -2305,7 +2305,7 @@ Résultat de la requête n°13 :
 | {"start":"2026-11-26T15:15:59.629Z","end":"2026-11-26T15:15:59.629Z"} | INPUT    | 0                            | 0               | exact       | null      | null        | region      | 40    | string    | 0         | null | null                | null | null | null              | null      | null    | 3          | 5          | 3.75       | null                            | [{"item":"Ouest","count":12},...,{"item":"Est","count":5}]        | null   | 5              | null        | 0            | null          | 12.5             |
 
 Le tableau de bord généré par le profil :
-[![schema_04](/blog/web/20270110_Blog_Databricks2026_M04_04.png)](/blog/web/20270110_Blog_Databricks2026_M04_04.png) 
+[![Tableau de bord magasins Monitoring : volume de données (40 lignes), courbe du nombre de lignes, pourcentage de NULL et de zéros](/blog/web/20270110_Blog_Databricks2026_M04_04.png "Tableau de bord de profil de la table magasins")](/blog/web/20270110_Blog_Databricks2026_M04_04.png) 
 
 Lecture du résultat :
 - **Des tables ordinaires du schéma** : `magasins_profile_metrics` et `magasins_drift_metrics` se lisent en SQL comme les autres tables, et se joignent à elles.

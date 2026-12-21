@@ -4,7 +4,7 @@ Tags : ["Databricks"]
 series : ["Databricks 2026"]
 series_order : 1
 title : "Databricks 2026 : The essentials - Module 00 - Lab and naming"
-date : 2027-01-02
+date : 2027-01-09
 draft : false
 toc: true
 ---
@@ -810,7 +810,7 @@ Output of query #4 (the day after running the Lab for Module 01):
 | dbxlab  | 2026-11-22 | m01    | ALL_PURPOSE            | PREMIUM_ALL_PURPOSE_COMPUTE                    | 0.319    | DBU   |
 
 Budget view at the end of the series:
-[![schema_01](/blog/web/20270102_Blog_Databricks2026_M00_01.png)](/blog/web/20270102_Blog_Databricks2026_M00_01.png) 
+[![dbxlab-budget: month spend of $62.49, or 125% of budget, and a cumulative curve crossing the $50 alert threshold](/blog/web/20270102_Blog_Databricks2026_M00_01.png "dbxlab-budget tracking")](/blog/web/20270102_Blog_Databricks2026_M00_01.png) 
 
 # Landmarks
 

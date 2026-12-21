@@ -43,7 +43,7 @@ Unity Catalog est la solution de Databricks permettant d'avoir une gouvernance u
 Vous pourrez avec une vue d'ensemble plus complète en parcourant la [documentation officielle](https://docs.databricks.com/data-governance/unity-catalog/index.html).
 
 Rappel concernant la hiérarchie  des objets :
-[![schema_00](/blog/web/20230521_blog_article_unity_catalog_dela_sharing_00.png)](/blog/web/20230521_blog_article_unity_catalog_dela_sharing_00.png)
+[![Le Metastore contient Storage Credential, External Location, Catalog, Share, Recipient et Provider ; le Catalog contient un Schema, puis une table](/blog/web/20230521_blog_article_unity_catalog_dela_sharing_00.png "Hiérarchie des objets Unity Catalog avec Delta Sharing")](/blog/web/20230521_blog_article_unity_catalog_dela_sharing_00.png)
 
 
 Les différents objets sont :
@@ -74,7 +74,7 @@ Cette fonctionnalité se base sur la solution Unity Catalog afin de centraliser 
 Le Delta Sharing Server est géré par la solution Unity Catalog et permet de donner à un destinataire l'accès direct aux données sur le stockage sans passer par un cluster ou un SQL Warehouse
 
 Schématisation du fonctionnement du Delta Sharing : 
-[![schema_20](/blog/web/20230521_blog_article_unity_catalog_dela_sharing_20.png)](/blog/web/20230521_blog_article_unity_catalog_dela_sharing_20.png)
+[![Le destinataire demande une table partagée au Delta Sharing Server d'Unity Catalog, qui vérifie les droits et renvoie des URL temporaires pour lire les objets S3](/blog/web/20230521_blog_article_unity_catalog_dela_sharing_20.png "Fonctionnement du Delta Sharing")](/blog/web/20230521_blog_article_unity_catalog_dela_sharing_20.png)
 Le fonctionnement est le suivant :
 1. Le destinataire  (Recipient) demande la lecture d'une table partagée
 2. Le fournisseur (Provider) (avec le Delta Sharing Serveur géré par Unity Catalog) va contrôler l'accès à la table partagée
@@ -233,7 +233,7 @@ GRANT CREATE_RECIPIENT ON METASTORE TO grp_demo;
 
 Concernant les éléments sur AWS
 Schématisation des objets au niveau du Metastore Unity Catalog sur AWS: 
-[![schema_21](/blog/web/20230521_blog_article_unity_catalog_dela_sharing_21.png)](/blog/web/20230521_blog_article_unity_catalog_dela_sharing_21.png)
+[![Metastore metastore-sandbox AWS avec catalogues ctg_mng et ctg_ext, Storage Credentials et External Location reliés aux buckets S3](/blog/web/20230521_blog_article_unity_catalog_dela_sharing_21.png "Objets du Metastore Unity Catalog sur AWS")](/blog/web/20230521_blog_article_unity_catalog_dela_sharing_21.png)
 Liste des éléments :
 - Metastore `metastore-sandbox` : Metastore principal au niveau de l'Account Databricks AWS
 - Storage Credential `sc-metastore-sandbox` : Information de connexion pour gérer les droits d'accès à la ressource AWS nommée `s3-dbx-metastore-uc`
@@ -242,7 +242,7 @@ Liste des éléments :
 - Catalogue  `ctg_ext`: Enveloppe pour gérer les données externes
 
 Schématisation de l'ensemble des objets que nous allons mettre en place et utilisés sur le Metastore Unity Catalog sur AWS :
-[![schema_22](/blog/web/20230521_blog_article_unity_catalog_dela_sharing_22.png)](/blog/web/20230521_blog_article_unity_catalog_dela_sharing_22.png)
+[![Côté AWS, le Share share_aws_dbx expose les alias fct_trx_mng et fct_trx_ext de deux tables ; deux recipients et leurs fichiers sur S3](/blog/web/20230521_blog_article_unity_catalog_dela_sharing_22.png "Ensemble des objets Unity Catalog et S3 sur AWS")](/blog/web/20230521_blog_article_unity_catalog_dela_sharing_22.png)
 Liste des éléments :
 - Catalogue `ctg_mng` et Schéma `sch_mng` : Enveloppe logique pour organiser et gérer les données managées
 - Catalogue `ctg_ext` et Schéma `sch_ext` : Enveloppe logique pour organiser et gérer les données externes
@@ -260,7 +260,7 @@ Liste des éléments :
 
 Concernant les éléments sur Azure :
 Schématisation de l'ensemble des éléments que nous allons mettre en place et utilisés sur le Metastore Unity Catalog sur Azure : 
-[![schema_23](/blog/web/20230521_blog_article_unity_catalog_dela_sharing_23.png)](/blog/web/20230521_blog_article_unity_catalog_dela_sharing_23.png)
+[![Côté Azure, le catalogue ctg_aws du Metastore metastore-az pointe vers le Share share_aws_dbx du Metastore AWS, avec ses alias de tables](/blog/web/20230521_blog_article_unity_catalog_dela_sharing_23.png "Objets Unity Catalog côté Azure et lien vers AWS")](/blog/web/20230521_blog_article_unity_catalog_dela_sharing_23.png)
 
 Liste des éléments :
 - Metastore `metastore-az`: Metastore principal au niveau de l'Account Databricks Azure
@@ -494,7 +494,7 @@ dbx-api -X POST ${DBX_API_URL}/api/2.0/workspace/import -H 'Content-Type: applic
 ```
 
 Contenu du notebook importé :
-[![schema_01](/blog/web/20230521_blog_article_unity_catalog_dela_sharing_01.png)](/blog/web/20230521_blog_article_unity_catalog_dela_sharing_01.png)
+[![Workspace avec le notebook read_demo_data_nbk_scala dans Shared ; il lit la table ctg_mnt.sch_mng.fct_transactions_mng avec spark.table puis display](/blog/web/20230521_blog_article_unity_catalog_dela_sharing_01.png "Notebook read_demo_data_nbk_scala à partager")](/blog/web/20230521_blog_article_unity_catalog_dela_sharing_01.png)
 
 
 
@@ -659,7 +659,7 @@ Pour l'étape n°4 de création du notebook, il n'est pas possible de le faire d
 5. Renseignez l'information `Share as` avec le nom que vous voulez afficher dans le partage pour le notebook `shared_nbk` 
 
 Résultat de la création et de l'ajout des éléments dans le Share :
-[![schema_02](/blog/web/20230521_blog_article_unity_catalog_dela_sharing_02.png)](/blog/web/20230521_blog_article_unity_catalog_dela_sharing_02.png)
+[![Share share_aws_dbx, onglet Assets : tables sch_share.fct_trx_mng (partition id_client = CURRENT_RECIPIENT()) et fct_trx_ext, et le notebook shared_nbk](/blog/web/20230521_blog_article_unity_catalog_dela_sharing_02.png "Contenu du Share share_aws_dbx")](/blog/web/20230521_blog_article_unity_catalog_dela_sharing_02.png)
 
 
 
@@ -848,7 +848,7 @@ GRANT SELECT ON SHARE share_aws_dbx TO RECIPIENT rcp_azure_dbx;
 Note : Il faut parfois attendre quelques secondes ou minutes pour voir apparaître le nouveau fournisseur (Provider) nommé `dbx_aws_sharing` au niveau du Metastore Unity Catalog Azure après la création du destinataire (Recipient) `rcp_azure_dbx`
 
 Le résultat devrait être le suivant : 
-[![schema_03](/blog/web/20230521_blog_article_unity_catalog_dela_sharing_03.png)](/blog/web/20230521_blog_article_unity_catalog_dela_sharing_03.png)
+[![Data Explorer côté Azure, Delta Sharing, Shared with me : un Provider, dbx_aws_sharing, de type d'authentification DATABRICKS](/blog/web/20230521_blog_article_unity_catalog_dela_sharing_03.png "Provider dbx_aws_sharing vu côté Azure")](/blog/web/20230521_blog_article_unity_catalog_dela_sharing_03.png)
 
 ## Accès par le Metastore Unity Catalog Azure
 
@@ -870,10 +870,10 @@ Remarque : Lors de la mise en place du partage Databricks-to-Databricks, il n'y 
 
 Exemple d'accès aux données à partir d'une requête sur un SQL Warehouse en passant par le Workspace Databricks Azure :
 1. Lorsque l'on accède à l'objet `sch_share.fct_trx_mng`, on ne voit que les informations dont la colonne `id_client` est égale à la valeur `1` car le destinataire n'a le droit d'accéder qu'à cette partition des données comme défini par le fournisseur (Provider) lors de la création du destinataire (Recipient)
-[![schema_04](/blog/web/20230521_blog_article_unity_catalog_dela_sharing_04.png)](/blog/web/20230521_blog_article_unity_catalog_dela_sharing_04.png)
+[![Requête select * from ctg_aws.sch_share.fct_trx_mng : 5 lignes, toutes pour id_client 1](/blog/web/20230521_blog_article_unity_catalog_dela_sharing_04.png "Lecture de fct_trx_mng - données filtrées")](/blog/web/20230521_blog_article_unity_catalog_dela_sharing_04.png)
 
 2. Lorsque que l'on accède à l'objet `sch_share.fct_trx_ext`, on peut voir l'ensemble des données.
-[![schema_05](/blog/web/20230521_blog_article_unity_catalog_dela_sharing_05.png)](/blog/web/20230521_blog_article_unity_catalog_dela_sharing_05.png)
+[![Requête select * from ctg_aws.sch_share.fct_trx_ext : 8 lignes, pour les clients 1 et 2](/blog/web/20230521_blog_article_unity_catalog_dela_sharing_05.png "Lecture de fct_trx_ext - données complètes")](/blog/web/20230521_blog_article_unity_catalog_dela_sharing_05.png)
 
 
 
@@ -888,10 +888,10 @@ Pour accéder au notebook `shared_nbk`, il faut utiliser l'outil Data Explorer :
 Remarque : Vous ne pourrez voir que les cellules du notebook au format HTML en lecture seule et vous pourrez cloner le notebook dans votre Workspace Databricks.
 
 Visualisation de la liste des notebooks partagés avec l'outil Data Explorer
-[![schema_06](/blog/web/20230521_blog_article_unity_catalog_dela_sharing_06.png)](/blog/web/20230521_blog_article_unity_catalog_dela_sharing_06.png)
+[![Catalogue ctg_aws de type DELTASHARING, onglet Other assets : un notebook, shared_nbk](/blog/web/20230521_blog_article_unity_catalog_dela_sharing_06.png "Notebooks partagés dans Data Explorer")](/blog/web/20230521_blog_article_unity_catalog_dela_sharing_06.png)
 
 Visualisation du notebook `shared_nbk` avec l'outil  Data Explorer
-[![schema_07](/blog/web/20230521_blog_article_unity_catalog_dela_sharing_07.png)](/blog/web/20230521_blog_article_unity_catalog_dela_sharing_07.png)
+[![Notebook shared_nbk en lecture seule, avec un bouton Clone et deux cellules : spark.table(...) et display(df)](/blog/web/20230521_blog_article_unity_catalog_dela_sharing_07.png "Notebook shared_nbk dans Data Explorer")](/blog/web/20230521_blog_article_unity_catalog_dela_sharing_07.png)
 
 
 ## Lecture des logs d'audits
@@ -1047,7 +1047,7 @@ dbx-api -X GET ${DBX_API_URL}/api/2.1/unity-catalog/public/data_sharing_activati
 ```
 
 Pour la récupération manuelle des informations de connexion `config.share`, il suffit d'accéder à l'URL d'activation communiquée :
-[![schema_08](/blog/web/20230521_blog_article_unity_catalog_dela_sharing_08.png)](/blog/web/20230521_blog_article_unity_catalog_dela_sharing_08.png)
+[![Page d'activation Delta Sharing : bouton Download Credential File, à télécharger une seule fois, et liens vers Databricks, pandas, Spark, Python, Power BI, Java](/blog/web/20230521_blog_article_unity_catalog_dela_sharing_08.png "Page d'activation du partage Delta Sharing")](/blog/web/20230521_blog_article_unity_catalog_dela_sharing_08.png)
 
 Informations : 
 - Vous ne pourrez accéder à l'URL d'activation et aux objets du partage (Share) que durant la durée de validité du Token Databricks

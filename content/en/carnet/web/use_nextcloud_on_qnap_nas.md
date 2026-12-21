@@ -85,7 +85,7 @@ Create a specific user for Docker to limit rights on all QNAP NAS components and
 
 _Note: Save the PUID (e.g. 501) and PGID (e.g. 100), as these will be required for the rights of the Docker container containing the Nextcloud application._
 
-[![20231107_Blog_use_nextcloud_on_qnap_01](/blog/web/20231107_Blog_use_nextcloud_on_qnap_01.png)](/blog/web/20231107_Blog_use_nextcloud_on_qnap_01.png)
+[![QNAP Control Panel, Create a User window: dockerusr user with password, everyone group and read/write rights on the Docker folder](/blog/web/20231107_Blog_use_nextcloud_on_qnap_01.png "Creating the dockerusr user")](/blog/web/20231107_Blog_use_nextcloud_on_qnap_01.png)
 
 ## Create a shared directory for Docker
 
@@ -100,7 +100,7 @@ To create a specific shared directory for the data and configuration files of th
 4. In the **Configure access privileges for users** window, select the `RW` (read & write) option for your administration user and for the **dockeruser** user, and click on the `Next` button
 5. In the **Properties** window, select the desired options and click on the `Finish` button
 
-[![20231107_Blog_use_nextcloud_on_qnap_02](/blog/web/20231107_Blog_use_nextcloud_on_qnap_02.png)](/blog/web/20231107_Blog_use_nextcloud_on_qnap_02.png)
+[![Create A Shared Folder window: Docker folder with the comment For Docker Data, DataVol2 volume and automatic path](/blog/web/20231107_Blog_use_nextcloud_on_qnap_02.png "Creating the Docker shared folder")](/blog/web/20231107_Blog_use_nextcloud_on_qnap_02.png)
 
 ## Enable SSH access on QNAP NAS
 
@@ -111,7 +111,7 @@ To be able to connect to the QNAP NAS via SSH, you must first activate the servi
 
 _Note: In our case, we'll use port 23422 for SSH access._
 
-[![20231107_Blog_use_nextcloud_on_qnap_03](/blog/web/20231107_Blog_use_nextcloud_on_qnap_03.png)](/blog/web/20231107_Blog_use_nextcloud_on_qnap_03.png)
+[![QNAP Control Panel, Telnet / SSH: SSH connection allowed on port 23422, Telnet disabled](/blog/web/20231107_Blog_use_nextcloud_on_qnap_03.png "Enabling SSH access")](/blog/web/20231107_Blog_use_nextcloud_on_qnap_03.png)
 
 ## Install QNAP Container Station application
 
@@ -121,7 +121,7 @@ To use Docker on the QNAP NAS, you need to install the QNAP Container Station ap
 
 _Note: A shortcut named **Container Station** should be present on the home page of your QNAP NAS._
 
-[![20231107_Blog_use_nextcloud_on_qnap_04](/blog/web/20231107_Blog_use_nextcloud_on_qnap_04.png)](/blog/web/20231107_Blog_use_nextcloud_on_qnap_04.png)
+[![QNAP App Center: the Container Station application, Utilities category, is installed with the Open button](/blog/web/20231107_Blog_use_nextcloud_on_qnap_04.png "Container Station application")](/blog/web/20231107_Blog_use_nextcloud_on_qnap_04.png)
 
 ## SSH connection to QNAP NAS 
 
@@ -690,11 +690,11 @@ The steps for manually running the Nextcloud application are as follows:
 
 You can check that the container is running correctly by checking the information in the QNAP Container Station application, or by using the usual docker commands (stats, logs, ps, ...).
 
-[![20231107_Blog_use_nextcloud_on_qnap_05](/blog/web/20231107_Blog_use_nextcloud_on_qnap_05.png)](/blog/web/20231107_Blog_use_nextcloud_on_qnap_05png) 
+[![Container Station, Overview: one container and one application running, nextcloud-qnas on top of CPU and memory usage](/blog/web/20231107_Blog_use_nextcloud_on_qnap_05.png "Container Station overview")](/blog/web/20231107_Blog_use_nextcloud_on_qnap_05.png) 
 
-[![20231107_Blog_use_nextcloud_on_qnap_06](/blog/web/20231107_Blog_use_nextcloud_on_qnap_06.png)](/blog/web/20231107_Blog_use_nextcloud_on_qnap_06.png) 
+[![Container Station, Applications: the Docker application nextcloud_app is running with one container](/blog/web/20231107_Blog_use_nextcloud_on_qnap_06.png "nextcloud_app application running")](/blog/web/20231107_Blog_use_nextcloud_on_qnap_06.png) 
 
-[![20231107_Blog_use_nextcloud_on_qnap_07](/blog/web/20231107_Blog_use_nextcloud_on_qnap_07.png)](/blog/web/20231107_Blog_use_nextcloud_on_qnap_07.png) 
+[![Container Station, Containers: the nextcloud-qnas container is running, with its image, IP address and a logs panel](/blog/web/20231107_Blog_use_nextcloud_on_qnap_07.png "nextcloud-qnas container running")](/blog/web/20231107_Blog_use_nextcloud_on_qnap_07.png) 
 
 
 # Docker commands

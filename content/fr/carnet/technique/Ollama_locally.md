@@ -74,12 +74,12 @@ Les étapes à suivre :
 2. Cliquez sur le menu "extensions" dans le panneau à gauche
 3. Filtrez les résultats avec le terme `Continue.continue`
 
-[![continue_step_1](/blog/web/20240724_ollama_locally_p1.png)](/blog/web/20240724_ollama_locally_p1.png) 
+[![Extensions de VS Code filtrées sur Continue.continue : l'extension Continue - Codestral, Claude, and more apparaît](/blog/web/20240724_ollama_locally_p1.png "Recherche de l'extension Continue")](/blog/web/20240724_ollama_locally_p1.png) 
 
 4. Installez l'extension nommée "Continue - Codestral, Claude, and more"
 5. Sélectionnez l'icone Continue dans le panneau de gauche
 
-[![continue_step_2](/blog/web/20240724_ollama_locally_p2.png)](/blog/web/20240724_ollama_locally_p2.png) 
+[![Panneau Continue de VS Code ouvert depuis la barre latérale, avec une conversation d'exemple et le champ de commande](/blog/web/20240724_ollama_locally_p2.png "Panneau de l'extension Continue")](/blog/web/20240724_ollama_locally_p2.png) 
 
 
 ## Configuration de l'extension VS Code Continue
@@ -91,14 +91,14 @@ Première manière par l'interface de VS Code :
 2. Cliquez sur le menu Continue dans le panneau de gauche
 3. Cliquez sur l'option Configure Continue en bas à droite du nouveau panneau de gauche
 
-[![continue_step_3](/blog/web/20240724_ollama_locally_p3.png)](/blog/web/20240724_ollama_locally_p3.png) 
+[![Panneau Continue de VS Code : champ de question, modèle CodeLlama sélectionné et icône d'engrenage en bas à droite](/blog/web/20240724_ollama_locally_p3.png "Configuration de Continue par l'interface")](/blog/web/20240724_ollama_locally_p3.png) 
 
 Seconde manière par la Palette de commande de VS Code :
 1. Ouvrez VS Code
 2. Ouvrez la Palette de commande avec la combinaison `Ctrl + Shift + p`
 3. Utilisez le terme `continue option` dans l'espace de recherche et sélectionnez l'option `Continue : open config.json`
 
-[![continue_step_4](/blog/web/20240724_ollama_locally_p4.png)](/blog/web/20240724_ollama_locally_p4.png) 
+[![Palette de commande de VS Code : recherche continue config et commande Continue : Open config.json](/blog/web/20240724_ollama_locally_p4.png "Accès à la configuration par la palette de commande")](/blog/web/20240724_ollama_locally_p4.png) 
 
 
 # Configuration locale
@@ -119,7 +119,7 @@ Pour installer et utiliser [Ollama](https://ollama.com/) :
 *Note : utilisez la commande `/bye` pour terminer le prompt*
 
 
-[![ollama_local_step_1](/blog/web/20240724_ollama_locally_p5.png)](/blog/web/20240724_ollama_locally_p5.png) 
+[![Terminal : installation d'Ollama avec curl, téléchargement du modèle llama3:8b puis exécution d'une conversation, avec l'avertissement de mode CPU seul](/blog/web/20240724_ollama_locally_p5.png "Installation d'Ollama et exécution de llama3:8b")](/blog/web/20240724_ollama_locally_p5.png) 
 
 
 ## Configuration de l'extension VS Code Continue
@@ -174,7 +174,7 @@ Les étapes à suivre sont les suivantes :
 
 *Note : Vous trouverez des scripts pour gérer le pod plus facilement dans ce [dépôt github](https://github.com/pragmatias/ollama_local).*
 
-[![ollama_local_step_2](/blog/web/20240724_ollama_locally_p6.png)](/blog/web/20240724_ollama_locally_p6.png) 
+[![Terminal : podman exec lance llama3 dans le pod Ollama, puis une conversation où le modèle écrit une fonction Scala](/blog/web/20240724_ollama_locally_p6.png "Exécution du modèle dans le pod Ollama")](/blog/web/20240724_ollama_locally_p6.png) 
 
 
 ## Configuration de l'extension VS Code Continue

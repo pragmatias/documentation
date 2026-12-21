@@ -36,15 +36,15 @@ All the source code of this website can be found on my [dépôt github](https://
 
 1\. On your repository listing page, click on **New** 
 
-[![step 1](/blog/web/20190429_create_repository_step1.png)](/blog/web/20190429_create_repository_step1.png)
+[![GitHub page listing the repositories, with the New button to create a repository](/blog/web/20190429_create_repository_step1.png "GitHub - create a new repository")](/blog/web/20190429_create_repository_step1.png)
 
 2\. Fill the name of your repository that will contain the source code to generate the website and click on **Create repository**
 
-[![step 2](/blog/web/20190429_create_repository_step2.png)](/blog/web/20190429_create_repository_step2.png)
+[![GitHub repository creation form: repository name, description and Create repository button](/blog/web/20190429_create_repository_step2.png "GitHub - name the repository")](/blog/web/20190429_create_repository_step2.png)
 
 3\. Github will show you the steps to initialize your repository
 
-[![step 3](/blog/web/20190429_create_repository_step3.png)](/blog/web/20190429_create_repository_step3.png)
+[![Empty GitHub repository page: repository address and git commands to initialize it or push an existing repository](/blog/web/20190429_create_repository_step3.png "GitHub - repository setup instructions")](/blog/web/20190429_create_repository_step3.png)
 
 ## Create the repository pragmatias.github.io
 
@@ -58,11 +58,11 @@ If you want to change the default configuration :
 
 1\. Go on the **Settings** page of the repository **pragmatias.github.io**
 
-[![step 4](/blog/web/20190429_create_repository_step4.png)](/blog/web/20190429_create_repository_step4.png)
+[![GitHub repository tabs, with the Settings tab on the right](/blog/web/20190429_create_repository_step4.png "GitHub - repository Settings tab")](/blog/web/20190429_create_repository_step4.png)
 
 2\. Go in the **GitHub Pages** section to configure the needed information *(custom domain, enforces HTTPS, ...)*
 
-[![step 5](/blog/web/20220530_create_repository_step5.png.png)](/blog/web/20220530_create_repository_step5.png.png)
+[![GitHub Pages settings: site published at www.pragmatias.fr from the master branch, custom domain and Enforce HTTPS checked](/blog/web/20220530_create_repository_step5.png "GitHub Pages - custom domain")](/blog/web/20220530_create_repository_step5.png)
 
 
 
@@ -73,28 +73,28 @@ First, you have to create a Github token allowing to give the right at [Github A
 
 1\. Login on your [Github](https://github.com) account, go in **settings** and click on **Developer settings**
 
-[![step 1](/blog/web/20190429_github_token_step1.png)](/blog/web/20190429_github_token_step1.png)
+[![GitHub account settings menu, with the Developer settings entry](/blog/web/20190429_github_token_step1.png "GitHub - Developer settings")](/blog/web/20190429_github_token_step1.png)
 
 2\. Click on **Personal access tokens**, then click on **Generate new token**
 
-[![step 2](/blog/web/20190429_github_token_step2.png)](/blog/web/20190429_github_token_step2.png)
+[![GitHub Personal access tokens page, with the Generate new token button](/blog/web/20190429_github_token_step2.png "GitHub - Personal access tokens")](/blog/web/20190429_github_token_step2.png)
 
 3\. Fill the **Token description** field, then select the necessary rights *(repo et gist)* and click on **Generate token**
 
-[![step 3](/blog/web/20190429_github_token_step3.png)](/blog/web/20190429_github_token_step3.png)
+[![New personal access token form: token description and repo and gist scopes checked](/blog/web/20190429_github_token_step3.png "GitHub - token description and scopes")](/blog/web/20190429_github_token_step3.png)
 
 
 4\. Copy the code displayed after the token generation *(it will only be displayed once)*
 
-[![step 4](/blog/web/20190429_github_token_step4.png)](/blog/web/20190429_github_token_step4.png)
+[![GitHub page showing the generated personal access token, to copy immediately](/blog/web/20190429_github_token_step4.png "GitHub - generated token")](/blog/web/20190429_github_token_step4.png)
 
 5\. Go in the **Settings** of the repository, select the **Actions** option in the **General > Security > Secrets** menu 
 
-[![step 5](/blog/web/20220530_github_documentation_personal_token.png)](/blog/web/20220530_github_documentation_personal_token.png)
+[![GitHub, Settings, Secrets, Actions: empty environment secrets list and a PERSONAL_TOKEN secret in the repository secrets](/blog/web/20220530_github_documentation_personal_token.png "GitHub - repository Actions secrets")](/blog/web/20220530_github_documentation_personal_token.png)
 
 6\. Click on the **New repository secret** button and fill the **Name** field with the value `PERSONAL_TOKEN` and the **Value** field with the token value retrieved at step 4
 
-[![step 6](/blog/web/20220530_github_documentation_personal_token_add.png)](/blog/web/20220530_github_documentation_personal_token_add.png)
+[![Actions secrets form, New secret: Name field, Value field and Add secret button](/blog/web/20220530_github_documentation_personal_token_add.png "GitHub - adding the PERSONAL_TOKEN secret")](/blog/web/20220530_github_documentation_personal_token_add.png)
 
 ## Create the configuration file for Github Actions
 
@@ -169,7 +169,7 @@ The content of this file is :
 
 1\. In the **pragmatias.github.io** repository parameters, fill then **Custom domain** section
 
-[![github settings](/blog/web/20220530_create_repository_step5.png.png)](/blog/web/20220530_create_repository_step5.png.png)
+[![GitHub Pages settings: site published at www.pragmatias.fr from the master branch, custom domain and Enforce HTTPS checked](/blog/web/20220530_create_repository_step5.png "GitHub Pages - custom domain")](/blog/web/20220530_create_repository_step5.png)
 
 > [!Tip] 
 > to force the **https**, selection the **Enforce HTTPS** option.
@@ -178,12 +178,12 @@ The content of this file is :
 
 2\.1\. Go to Gandi's website, click on **Domain name**, then on the desired domain name
 
-[![Gandi 1](/blog/web/20190429_pages_github_domaine_gandi_p1.png)](/blog/web/20190429_pages_github_domaine_gandi_p1.png)
+[![Gandi account domain name list, to pick the domain to configure](/blog/web/20190429_pages_github_domaine_gandi_p1.png "Gandi - choose the domain name")](/blog/web/20190429_pages_github_domaine_gandi_p1.png)
 
 
 2\.2\. Go to **Enregistrement DNS** to modify the records
 
-[![Gandi 1](/blog/web/20190429_pages_github_domaine_gandi_p2.png)](/blog/web/20190429_pages_github_domaine_gandi_p2.png)
+[![Gandi domain tabs: DNS Records selected, with the Add, Table view and Text view buttons](/blog/web/20190429_pages_github_domaine_gandi_p2.png "Gandi - DNS records")](/blog/web/20190429_pages_github_domaine_gandi_p2.png)
 
 2\.3\. Add the following DNS records *(to redirect between the Github Pages service and your domain name)*
 

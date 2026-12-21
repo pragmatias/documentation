@@ -1,6 +1,6 @@
 {{- /* Bloc de code : barre d'outils (langage, retour à la ligne, tout afficher, copier) gérée par assets/js/main.js */ -}}
 {{- $result := transform.HighlightCodeBlock . -}}
-<div class="prag-code">
+<div class="prag-code" data-lang="{{ .Type | default "text" | lower }}">
   <div class="prag-code-bar">
     <span class="prag-code-lang">{{ .Type | default "text" | lower }}</span>
     <span class="prag-code-actions">

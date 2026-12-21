@@ -4,7 +4,7 @@ Tags : ["Databricks"]
 series : ["Databricks 2026"]
 series_order : 6
 title : "Databricks 2026 : l'essentiel - Module n°05 - Analytique, BI et Apps"
-date : 2027-01-11
+date : 2027-01-18
 draft : false
 toc: true
 ---
@@ -1122,7 +1122,7 @@ Dans l'interface, créez un tableau de bord `dbxlab-m05-dash` dans `/Workspace/S
 - un graphique de `ca_net` par `mois`.
 
 Visualisation du tableau de bord créé :
-[![schema_01](/blog/web/20270111_Blog_Databricks2026_M05_01.png)](/blog/web/20270111_Blog_Databricks2026_M05_01.png) 
+[![Tableau de bord dbxlab-m05-dash, page Home : aire de ca_net par mois de janvier 2025 à octobre 2026, entre 110 M et 125 M](/blog/web/20270111_Blog_Databricks2026_M05_01.png "Tableau de bord - graphique de ca_net par mois")](/blog/web/20270111_Blog_Databricks2026_M05_01.png) 
 
 Puis, la lecture du tableau de bord par l'API Lakeview ([documentation officielle](https://docs.databricks.com/aws/en/dashboards/tutorials/dashboard-crud-api)) :
 ```bash
@@ -1219,7 +1219,7 @@ Dans l'interface, en mode édition de `dbxlab-m05-dash` :
 - ajoutez un filtre sur la colonne `region` du dataset `magasins`
 
 Visualisation du tableau de bord avec le filtre sur la région IDF :
-[![schema_02](/blog/web/20270111_Blog_Databricks2026_M05_02.png)](/blog/web/20270111_Blog_Databricks2026_M05_02.png) 
+[![Page Relation du tableau de bord, filtre global region = IDF : histogramme du nombre de ventes par mois, autour de 80 k](/blog/web/20270111_Blog_Databricks2026_M05_02.png "Tableau de bord filtré sur la région IDF")](/blog/web/20270111_Blog_Databricks2026_M05_02.png) 
 
 Lecture du résultat :
 - **Le filtre traverse la relation** : le filtre, posé sur le dataset `magasins`, restreint le graphique construit sur le dataset `ventes`. La documentation le formule ainsi : "Filters on dimension tables propagate to related fact tables".
@@ -1865,7 +1865,7 @@ Lecture du résultat :
 Dans Genie One, posez la question "Pour dbxlab, quel est le chiffre d'affaires net de 2024 et de 2025 ?". Sous la réponse, cliquez sur `Genie Ontology`, ou sur une icône de citation, puis sur un snippet. Le détail du snippet affiche sa description, l'actif source, l'auteur, les domaines et le lineage ([documentation officielle](https://docs.databricks.com/aws/en/genie/genie-ontology/)).
 
 Visualisation de la réponse Genie One :
-[![schema_03](/blog/web/20270111_Blog_Databricks2026_M05_03.png)](/blog/web/20270111_Blog_Databricks2026_M05_03.png) 
+[![Réponse de Genie One sur le chiffre d'affaires net : 1 463,4 M€ en 2025 et 1 218,9 M€ en 2026, graphique, code SQL et snippet Genie Ontology](/blog/web/20270111_Blog_Databricks2026_M05_03.png "Réponse de Genie One avec Genie Ontology")](/blog/web/20270111_Blog_Databricks2026_M05_03.png) 
 
 > [!Note]
 > Sur un workspace de test presque vide, Genie Ontology peut n'avoir rien appris. C'est aussi un résultat.

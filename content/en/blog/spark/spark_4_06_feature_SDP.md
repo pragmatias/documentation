@@ -514,7 +514,7 @@ graph TD;
 ```
 
 Schema : 
-[![schema_01](/blog/web/20260427_spark_4_06_featture_SDP_01.png)](/blog/web/20260427_spark_4_06_featture_SDP_01.png) 
+[![Three CSV files (clients, products, orders) go through the raw and refined tables, then feed dist_by_client and dist_by_product in gold](/blog/web/20260427_spark_4_06_featture_SDP_01.png "SDP pipeline: bronze, silver and gold")](/blog/web/20260427_spark_4_06_featture_SDP_01.png) 
 
 
 The steps are as follows:

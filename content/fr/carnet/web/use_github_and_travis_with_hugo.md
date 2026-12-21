@@ -36,15 +36,15 @@ L'ensemble du code source de ce site se trouve sur mon [dépôt github](https://
 
 1\. Sur la page listant vos dépôts, cliquez sur **New** 
 
-[![1ère étape](/blog/web/20190429_create_repository_step1.png)](/blog/web/20190429_create_repository_step1.png)
+[![Page GitHub listant les dépôts, avec le bouton New pour créer un dépôt](/blog/web/20190429_create_repository_step1.png "GitHub - créer un nouveau dépôt")](/blog/web/20190429_create_repository_step1.png)
 
 2\. Renseignez le nom de votre dépôt qui contiendra les sources permettant de générer le site web et cliquez sur **Create repository**
 
-[![2ème étape](/blog/web/20190429_create_repository_step2.png)](/blog/web/20190429_create_repository_step2.png)
+[![Formulaire GitHub de création de dépôt : nom du dépôt, description et bouton Create repository](/blog/web/20190429_create_repository_step2.png "GitHub - nommer le dépôt")](/blog/web/20190429_create_repository_step2.png)
 
 3\. Github vous affichera les étapes pour initialiser votre dépôt
 
-[![3ème étape](/blog/web/20190429_create_repository_step3.png)](/blog/web/20190429_create_repository_step3.png)
+[![Page d'un dépôt GitHub vide : adresse du dépôt et commandes git pour l'initialiser ou y pousser un dépôt existant](/blog/web/20190429_create_repository_step3.png "GitHub - instructions d'initialisation du dépôt")](/blog/web/20190429_create_repository_step3.png)
 
 ## Création du dépôt pragmatias.github.io
 
@@ -58,11 +58,11 @@ Si vous voulez modifier la configuration par défaut :
 
 1\. Allez dans la page **Settings** du dépôt **pragmatias.github.io**
 
-[![4ème étape](/blog/web/20190429_create_repository_step4.png)](/blog/web/20190429_create_repository_step4.png)
+[![Onglets d'un dépôt GitHub, avec l'onglet Settings à droite](/blog/web/20190429_create_repository_step4.png "GitHub - onglet Settings du dépôt")](/blog/web/20190429_create_repository_step4.png)
 
 2\. Allez dans la section **GitHub Pages** pour configurer les informations nécessaires *(custom domain, enforces HTTPS, ...)*
 
-[![5ème étape](/blog/web/20190429_create_repository_step5.png)](/blog/web/20190429_create_repository_step5.png)
+[![Paramètres GitHub Pages : site publié sur pragmatias.fr depuis la branche master, domaine personnalisé et option Enforce HTTPS cochée](/blog/web/20190429_create_repository_step5.png "GitHub Pages - domaine personnalisé")](/blog/web/20190429_create_repository_step5.png)
 
 
 
@@ -71,15 +71,15 @@ Si vous voulez modifier la configuration par défaut :
 
 1\. Connectez-vous sur [Travis CI](https://travis-ci.com) avec votre compte [Github](https://github.com)
 
-[![1ère étape](/blog/web/20190429_travis_step1.png)](/blog/web/20190429_travis_step1.png)
+[![Page de connexion de Travis CI avec le compte GitHub](/blog/web/20190429_travis_step1.png "Travis CI - connexion avec GitHub")](/blog/web/20190429_travis_step1.png)
 
 2\. Allez dans **Settings**, puis dans **Repositories** et cliquez sur **Manage repositories on Github**
 
-[![2ème étape](/blog/web/20190429_travis_step2.png)](/blog/web/20190429_travis_step2.png)
+[![Travis CI : menu du compte avec l'entrée Settings et bouton Manage repositories on GitHub](/blog/web/20190429_travis_step2.png "Travis CI - gérer les dépôts")](/blog/web/20190429_travis_step2.png)
 
 3\. Sur Github, dans la section **Repository access**, ajoutez le dépôt **documentation** et cliquez sur **Approve and install**
 
-[![3ème étape](/blog/web/20190429_travis_step3.png)](/blog/web/20190429_travis_step3.png)
+[![Page GitHub Repository access : dépôt pragmatias/documentation sélectionné et bouton Approve and install](/blog/web/20190429_travis_step3.png "Travis CI - accès au dépôt")](/blog/web/20190429_travis_step3.png)
 
 
 # Configuration des actions de Travis CI sur les dépôts Github
@@ -89,24 +89,24 @@ Il faut commencer par créer un jeton Github permettant de donner le droit à [T
 
 1\. Connectez-vous sur votre compte [Github](https://github.com), allez dans **settings** et cliquez sur **Developer settings**
 
-[![1ère étape](/blog/web/20190429_github_token_step1.png)](/blog/web/20190429_github_token_step1.png)
+[![Menu des paramètres du compte GitHub, avec l'entrée Developer settings](/blog/web/20190429_github_token_step1.png "GitHub - Developer settings")](/blog/web/20190429_github_token_step1.png)
 
 2\. Cliquez sur **Personal access tokens**, puis cliquez sur **Generate new token**
 
-[![2ème étape](/blog/web/20190429_github_token_step2.png)](/blog/web/20190429_github_token_step2.png)
+[![Page Personal access tokens de GitHub, avec le bouton Generate new token](/blog/web/20190429_github_token_step2.png "GitHub - Personal access tokens")](/blog/web/20190429_github_token_step2.png)
 
 3\. Remplissez le champ **Token description**, puis sélectionnez les droits nécessaires *(repo et gist)* et cliquez sur **Generate token**
 
-[![3ème étape](/blog/web/20190429_github_token_step3.png)](/blog/web/20190429_github_token_step3.png)
+[![Formulaire New personal access token : description du jeton et droits repo et gist cochés](/blog/web/20190429_github_token_step3.png "GitHub - description et droits du jeton")](/blog/web/20190429_github_token_step3.png)
 
 
 4\. Copiez le code indiqué après la génération du jeton *(il ne s'affichera qu'une seule fois)*
 
-[![4ème étape](/blog/web/20190429_github_token_step4.png)](/blog/web/20190429_github_token_step4.png)
+[![Page GitHub affichant le jeton d'accès personnel généré, à copier immédiatement](/blog/web/20190429_github_token_step4.png "GitHub - jeton généré")](/blog/web/20190429_github_token_step4.png)
 
 5\. Allez sur [Travis CI](https://travis-ci.com) et ajoutez le jeton avec le nom **GITHUB_TOKEN** et la valeur notée lors de l'étape précédente.
 
-[![5ème étape](/blog/web/20190429_github_token_step5.png)](/blog/web/20190429_github_token_step5.png)
+[![Travis CI, Settings du dépôt documentation : options de build et variable d'environnement GITHUB_TOKEN masquée](/blog/web/20190429_github_token_step5.png "Travis CI - variable GITHUB_TOKEN")](/blog/web/20190429_github_token_step5.png)
 
 
 ## Création du fichier de configuration pour Travis CI
@@ -163,7 +163,7 @@ Le contenu du fichier est le suivant :
 
 1\. Dans les paramètres du dépôt **pragmatias.github.io**, renseignez la section **Custom domain**
 
-[![parametre github](/blog/web/20190429_create_repository_step5.png)](/blog/web/20190429_create_repository_step5.png)
+[![Paramètres GitHub Pages : site publié sur pragmatias.fr depuis la branche master, domaine personnalisé et option Enforce HTTPS cochée](/blog/web/20190429_create_repository_step5.png "GitHub Pages - domaine personnalisé")](/blog/web/20190429_create_repository_step5.png)
 
 > [!Tip] 
 > pour forcer l'utilisation du **https**, sélectionnez l'option **Enforce HTTPS**
@@ -181,12 +181,12 @@ script:
 
 3\.1\. Allez sur le site de Gandi, cliquez sur **Nom de domaine**, puis sur le nom de domaine souhaité
 
-[![Gandi 1](/blog/web/20190429_pages_github_domaine_gandi_p1.png)](/blog/web/20190429_pages_github_domaine_gandi_p1.png)
+[![Liste des noms de domaine du compte Gandi, pour choisir le domaine à configurer](/blog/web/20190429_pages_github_domaine_gandi_p1.png "Gandi - choisir le nom de domaine")](/blog/web/20190429_pages_github_domaine_gandi_p1.png)
 
 
 3\.2\. Allez dans **Enregistrement DNS** pour modifier les enregistrements
 
-[![Gandi 1](/blog/web/20190429_pages_github_domaine_gandi_p2.png)](/blog/web/20190429_pages_github_domaine_gandi_p2.png)
+[![Gandi, onglets du domaine : Enregistrements DNS sélectionné, boutons Ajouter, Vue table et Vue texte](/blog/web/20190429_pages_github_domaine_gandi_p2.png "Gandi - enregistrements DNS")](/blog/web/20190429_pages_github_domaine_gandi_p2.png)
 
 3\.3\. Ajouter les enregistrements DNS suivants *(pour faire la redirection entre le service Pages de Github et votre nom de domaine)*
 

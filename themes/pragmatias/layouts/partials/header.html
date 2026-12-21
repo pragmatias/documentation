@@ -1,4 +1,4 @@
-    <div class="navbar navbar-expand-md prag-bg-primary prag-header" role="navigation">
+    <header class="navbar navbar-expand-md prag-bg-primary prag-header">
         <div class="container-fluid  justify-content-center">
             <div class="navbar-brand">
                 <a href="{{ "/" | absLangURL }}">
@@ -10,7 +10,7 @@
                 <span class="navbar-toggler-icon"></span>
             </button>
 
-            <div class="collapse navbar-collapse" id="navbarSupportedContent1">
+            <nav class="collapse navbar-collapse" id="navbarSupportedContent1" aria-label="{{ i18n "main_menu" }}">
                 <ul class="navbar-nav text-center">
                     {{- /* Entrée active du menu : les entrées de config.toml n'ont pas de pageRef, IsMenuCurrent ne suffit donc pas.
                            $cur = URL de référence de la page courante, comparée à l'URL de chaque entrée (égalité, ou préfixe sauf pour l'accueil).
@@ -26,7 +26,7 @@
                     </li>
                     {{ end }}
                 </ul>
-            </div>
+            </nav>
 
         
             <div class="collapse navbar-collapse justify-content-md-end" id="navbarSupportedContent2">
@@ -93,4 +93,4 @@
                 </ul>
             </div>
         </div>
-    </div>
+    </header>

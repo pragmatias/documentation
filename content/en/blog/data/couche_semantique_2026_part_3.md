@@ -4,7 +4,7 @@ Tags : ["Semantic Layer","Governance","OpenMetadata","Ontology","Cube"]
 series : ["Couche Semantique 2026"]
 series_order : 3
 title : "Semantic Layer 2026 (3/5): Governing the definition"
-date : 2027-01-01
+date : 2026-12-21
 draft : true
 toc: true
 ---
@@ -1128,16 +1128,16 @@ tests/test_demo_3_3_metric_entity.py::test_metric_entity PASSED          [100%]
 In OpenMetadata (http://localhost:8585), the ingested tables are filed under the `cslab_warehouse` service.
 
 Logging in to OpenMetadata:
-[![Logging in to OpenMetadata](/blog/web/20270101_Blog_CoucheSemantique_A3_01.png)](/blog/web/20270101_Blog_CoucheSemantique_A3_01.png)
+[![OpenMetadata welcome sign-in page: Email (admin@cslab.org) and Password fields, Sign in button](/blog/web/20270101_Blog_CoucheSemantique_A3_01.png "Logging in to OpenMetadata")](/blog/web/20270101_Blog_CoucheSemantique_A3_01.png)
 
 Data quality:
-[![Data quality in OpenMetadata](/blog/web/20270101_Blog_CoucheSemantique_A3_02.png)](/blog/web/20270101_Blog_CoucheSemantique_A3_02.png)
+[![OpenMetadata, Data Quality, Summary tab: 9 tables of which 5 covered, 5 healthy assets and 13 test cases, all passing](/blog/web/20270101_Blog_CoucheSemantique_A3_02.png "Data quality in OpenMetadata")](/blog/web/20270101_Blog_CoucheSemantique_A3_02.png)
 
 Data lineage:
-[![Data lineage in OpenMetadata](/blog/web/20270101_Blog_CoucheSemantique_A3_03.png)](/blog/web/20270101_Blog_CoucheSemantique_A3_03.png)
+[![OpenMetadata lineage of the gold schema: fct_orders feeds daily_sales, fct_order_items and fct_payments; dim_customers feeds v_customers_masked](/blog/web/20270101_Blog_CoucheSemantique_A3_03.png "Data lineage in OpenMetadata")](/blog/web/20270101_Blog_CoucheSemantique_A3_03.png)
 
 Explore:
-[![Exploring data in OpenMetadata](/blog/web/20270101_Blog_CoucheSemantique_A3_04.png)](/blog/web/20270101_Blog_CoucheSemantique_A3_04.png)
+[![OpenMetadata Explorer, gold schema: 9 tables, including fct_orders, fct_order_items and fct_payments; fct_orders detail panel and its quality tests](/blog/web/20270101_Blog_CoucheSemantique_A3_04.png "Exploring data in OpenMetadata")](/blog/web/20270101_Blog_CoucheSemantique_A3_04.png)
 
 
 

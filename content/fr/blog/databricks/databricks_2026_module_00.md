@@ -4,7 +4,7 @@ Tags : ["Databricks"]
 series : ["Databricks 2026"]
 series_order : 1
 title : "Databricks 2026 : l'essentiel - Module n°00 - Lab et nommage"
-date : 2027-01-02
+date : 2027-01-09
 draft : false
 toc: true
 ---
@@ -811,7 +811,7 @@ Résultat de la requête n°4 (le lendemain de l'exécution du Lab du module n°
 | dbxlab  | 2026-11-22 | m01    | ALL_PURPOSE            | PREMIUM_ALL_PURPOSE_COMPUTE                    | 0.319    | DBU   |
 
 Visualisation du budget en fin de parcours :
-[![schema_01](/blog/web/20270102_Blog_Databricks2026_M00_01.png)](/blog/web/20270102_Blog_Databricks2026_M00_01.png) 
+[![Budget dbxlab-budget : dépense du mois de 62,49 $, soit 125 % du budget, et courbe cumulée qui dépasse le seuil d'alerte de 50 $](/blog/web/20270102_Blog_Databricks2026_M00_01.png "Suivi du budget dbxlab-budget")](/blog/web/20270102_Blog_Databricks2026_M00_01.png) 
 
 
 # Repères

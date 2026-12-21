@@ -4,7 +4,7 @@ Tags : ["Semantic Layer","Cube","dbt","Ossie"]
 series : ["Couche Semantique 2026"]
 series_order : 2
 title : "Semantic Layer 2026 (2/5): Writing the rule once"
-date : 2027-01-01
+date : 2026-12-18
 draft : true
 toc: true
 ---

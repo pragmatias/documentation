@@ -1,7 +1,7 @@
 {{ define "main" }}
 {{ $sec := cond (eq .Section "carnet") "section_carnet" "section_blog" }}
 <div class="container-fluid">
-	<article class="blog-post {{ if .Params.toc }} blog-post-with-toc {{end}}" data-pagefind-body>
+	<article class="blog-post prag-article {{ if .Params.toc }} blog-post-with-toc {{end}}" data-pagefind-body>
 		<span hidden data-pagefind-filter="section[data-value]" data-value="{{ i18n $sec }}"></span>
 		{{ range .GetTerms "categories" }}<span hidden data-pagefind-filter="domain[data-value]" data-value="{{ .LinkTitle }}"></span>{{ end }}
 	    <header>
@@ -49,7 +49,7 @@
 			{{ partial "svg/up-arrow.svg" (dict "size" "24px") }}
 		</a>
 
-	    <div class="blog-post-main" data-label-close="{{ i18n "image_close" }}">
+	    <div class="blog-post-main" data-label-close="{{ i18n "image_close" }}" data-label-zoom="{{ i18n "image_zoom" }}" data-label-table="{{ i18n "region_table" }}" data-label-code="{{ i18n "region_code" }}" data-label-menu-hide="{{ i18n "panel_menu_hide" }}" data-label-menu-show="{{ i18n "panel_menu_show" }}">
 	    	{{ .Content }}
 	  	</div>
 

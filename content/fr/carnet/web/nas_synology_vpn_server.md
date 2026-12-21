@@ -34,10 +34,10 @@ Pour créer l'utilisateur **vpn** :
 6. Cliquez sur le bouton `Save` pour valider les modifications
 
 Formulaire :
-[![User - Step n°1](/blog/web/20240221_nas_synology_vpn_server_01.png)](/blog/web/20240221_nas_synology_vpn_server_01.png)
+[![Fenêtre de création de l'utilisateur vpn dans le Synology : nom, description Acces vpn uniquement et option interdisant de changer le mot de passe](/blog/web/20240221_nas_synology_vpn_server_01.png "Utilisateur vpn - formulaire")](/blog/web/20240221_nas_synology_vpn_server_01.png)
 
 Résultat :
-[![User - Step n°2](/blog/web/20240221_nas_synology_vpn_server_02.png)](/blog/web/20240221_nas_synology_vpn_server_02.png)
+[![Panneau de configuration, User & Group : l'utilisateur vpn apparaît dans la liste avec sa description](/blog/web/20240221_nas_synology_vpn_server_02.png "Utilisateur vpn - résultat")](/blog/web/20240221_nas_synology_vpn_server_02.png)
 
 
 # Installation de l'application **VPN Server**
@@ -56,7 +56,7 @@ Pour vérifier que l'application VPN Server est bien installé, il faut suivre l
 3. Cliquez sur le filtre `Installed` dans le menu à gauche de l'écran
 4. Vous devriez voir l'application `VPN Server` avec l'option `Open`
 
-[![Appli - Step n°1](/blog/web/20240221_nas_synology_vpn_server_03.png)](/blog/web/20240221_nas_synology_vpn_server_03.png)
+[![Centre de paquets du Synology filtré sur VPN : l'application VPN Server est installée, avec le bouton Open](/blog/web/20240221_nas_synology_vpn_server_03.png "Application VPN Server installée")](/blog/web/20240221_nas_synology_vpn_server_03.png)
 
 
 # Mise en place d'un certificat **Let's Encrypt**
@@ -67,18 +67,18 @@ Afin de sécuriser l'accès au VPN, nous allons mettre en place un certificat **
 3. Cliquez sur le menu `Security` et cliquez sur l'onglet `Certificate`
 4. Cliquez sur le bouton `Add` pour ajouter un certificat
 
-[![Certif - Step n°1](/blog/web/20240221_nas_synology_vpn_server_04.png)](/blog/web/20240221_nas_synology_vpn_server_04.png)
+[![Panneau de configuration, Security, onglet Certificate : le bouton Add ouvre l'assistant Add a new certificate](/blog/web/20240221_nas_synology_vpn_server_04.png "Certificat - ajout depuis l'onglet Certificate")](/blog/web/20240221_nas_synology_vpn_server_04.png)
 
 5. Renseignez la description, sélectionnez l'option `Get a certificate from Let's Encrypt` et cliquez sur le bouton `Next`
 
-[![Certif - Step n°2](/blog/web/20240221_nas_synology_vpn_server_05.png)](/blog/web/20240221_nas_synology_vpn_server_05.png)
+[![Assistant de création de certificat : description Cert VPN et option Get a certificate from Let's Encrypt sélectionnée](/blog/web/20240221_nas_synology_vpn_server_05.png "Certificat - choix de Let's Encrypt")](/blog/web/20240221_nas_synology_vpn_server_05.png)
 
 6. Renseignez les différents éléments et cliquez sur le bouton `Done` pour valider la création du certificat
 
-[![Certif - Step n°3](/blog/web/20240221_nas_synology_vpn_server_06.png)](/blog/web/20240221_nas_synology_vpn_server_06.png)
+[![Formulaire Get a Certificate from Let's Encrypt : domaine testing.com, e-mail admin et nom alternatif vpn.testing.com](/blog/web/20240221_nas_synology_vpn_server_06.png "Certificat - paramètres Let's Encrypt")](/blog/web/20240221_nas_synology_vpn_server_06.png)
 
 Résultat : 
-[![Certif - Step n°4](/blog/web/20240221_nas_synology_vpn_server_07.png)](/blog/web/20240221_nas_synology_vpn_server_07.png)
+[![Liste des certificats : certificat Let's Encrypt par défaut valide jusqu'au 2024-07-13, avec vpn.testing.com comme nom alternatif](/blog/web/20240221_nas_synology_vpn_server_07.png "Certificat - résultat")](/blog/web/20240221_nas_synology_vpn_server_07.png)
 
 
 # Configuration de l'application **VPN Server**
@@ -90,7 +90,7 @@ Pour accéder au menu de configuration de l'application VPN Server :
 1. Cliquez sur le menu `Main menu` (en haut à gauche sur l'écran principal)
 2. Cliquez sur l'application `VPN Server`
 
-[![Config - Step n°1](/blog/web/20240221_nas_synology_vpn_server_08.png)](/blog/web/20240221_nas_synology_vpn_server_08.png)
+[![Menu de VPN Server : Overview, Connection List, Log, General Settings, Privilege, puis PPTP, OpenVPN et L2TP/IPSec](/blog/web/20240221_nas_synology_vpn_server_08.png "Menu de l'application VPN Server")](/blog/web/20240221_nas_synology_vpn_server_08.png)
 
 
 Les différentes options disponibles :
@@ -107,7 +107,7 @@ Pour l'utilisateur local nommé **vpn**:
 1. Sélectionnez le droit d'utilisateur du protocole OpenVPN uniquement
 2. Cliquez sur le bouton `Apply` pour valider la modification
 
-[![Config - Step n°2](/blog/web/20240221_nas_synology_vpn_server_09.png)](/blog/web/20240221_nas_synology_vpn_server_09.png)
+[![VPN Server, Privilege : l'utilisateur vpn a le droit OpenVPN uniquement, PPTP et L2TP/IPSec étant décochés](/blog/web/20240221_nas_synology_vpn_server_09.png "Droits VPN de l'utilisateur vpn")](/blog/web/20240221_nas_synology_vpn_server_09.png)
 
 
 ## Configuration de la partie **General Settings**
@@ -118,7 +118,7 @@ Pour la configuration générale :
 3. Vous pouvez activer l'option `Grant VPN permission to newly added local users` si besoin
 4. Cliquez sur le bouton `Apply` pour valider les modifications
 
-[![Config - Step n°3](/blog/web/20240221_nas_synology_vpn_server_10.png)](/blog/web/20240221_nas_synology_vpn_server_10.png)
+[![VPN Server, General Settings : interface réseau LAN, type de compte Local users et option d'accorder le droit VPN aux nouveaux utilisateurs](/blog/web/20240221_nas_synology_vpn_server_10.png "Paramètres généraux du VPN Server")](/blog/web/20240221_nas_synology_vpn_server_10.png)
 
 Pour la mise en place d'une sécurité supplémentaire pour l'accès au VPN :
 1. Cliquez sur l'option `Set up Auto Block` afin de pouvoir sécuriser l'accès au VPN
@@ -126,7 +126,7 @@ Pour la mise en place d'une sécurité supplémentaire pour l'accès au VPN :
 3. Cochez la case `Enable DoS protection` sur l'interface réseau `LAN` 
 4. Cliquez sur le bouton `Apply` pour valider les modifications
 
-[![Config - Step n°3](/blog/web/20240221_nas_synology_vpn_server_11.png)](/blog/web/20240221_nas_synology_vpn_server_11.png)
+[![Panneau de configuration, Security, onglet Protection : blocage automatique activé (5 tentatives en 5 minutes) et protection DoS sur l'interface LAN](/blog/web/20240221_nas_synology_vpn_server_11.png "Protection contre les attaques")](/blog/web/20240221_nas_synology_vpn_server_11.png)
 
 
 ## Configuration du protocole OpenVPN
@@ -136,7 +136,7 @@ Pour configurer l'accès avec le protocole OpenVPN :
 3. Renseignez les différentes informations
 4. Cliquez sur le bouton `Apply` pour valider les modifications et activer l'accès au VPN
 
-[![Config - Step n°4](/blog/web/20240221_nas_synology_vpn_server_12.png)](/blog/web/20240221_nas_synology_vpn_server_12.png)
+[![VPN Server, OpenVPN : serveur activé, port 6457 en UDP, chiffrement AES-256-CBC, authentification RSA-SHA512 et bouton Export Configuration](/blog/web/20240221_nas_synology_vpn_server_12.png "Configuration du serveur OpenVPN")](/blog/web/20240221_nas_synology_vpn_server_12.png)
 
 
 # Installation et configuration de l'accès VPN sur le téléphone (Android)
@@ -161,20 +161,20 @@ Pour configurer l'accès avec le protocole OpenVPN :
 
 1. Installez l'application `OpenVPN Connect` en utilisant **Google Play Store**
 
-[![Tel - Step n°1](/blog/web/20240221_nas_synology_vpn_server_13.png)](/blog/web/20240221_nas_synology_vpn_server_13.png)
+[![Page Google Play de l'application OpenVPN Connect, avec le bouton Installer](/blog/web/20240221_nas_synology_vpn_server_13.png "Installation d'OpenVPN Connect sur le téléphone")](/blog/web/20240221_nas_synology_vpn_server_13.png)
 
 2. Ouvrez l'application et sélectionnez l'onglet `Upload File` pour importer le profile créé _(voir pré-requis)_
 
-[![Tel - Step n°2](/blog/web/20240221_nas_synology_vpn_server_14.png)](/blog/web/20240221_nas_synology_vpn_server_14.png)
+[![OpenVPN Connect, écran Import Profile : onglet Upload File sélectionné et bouton Browse pour choisir le fichier .ovpn](/blog/web/20240221_nas_synology_vpn_server_14.png "Import du profil OpenVPN")](/blog/web/20240221_nas_synology_vpn_server_14.png)
 
 3. Sélectionner le fichier `VPNConfig.ovpn` (ajouter en prérequis)
 4. Cliquez sur le bouton `OK` pour valider l'import
 5. Renseignez les informations nécessaires en utilisant l'utilisateur **vpn** et cliquez sur le bouton `Connect`
 
-[![Tel - Step n°3](/blog/web/20240221_nas_synology_vpn_server_15.png)](/blog/web/20240221_nas_synology_vpn_server_15.png)
+[![OpenVPN Connect, profil importé : nom vpn.testing.com, utilisateur vpn, mot de passe saisi et bouton Connect](/blog/web/20240221_nas_synology_vpn_server_15.png "Connexion avec le profil importé")](/blog/web/20240221_nas_synology_vpn_server_15.png)
 
 Résultat : 
-[![Tel - Step n°4](/blog/web/20240221_nas_synology_vpn_server_16.png)](/blog/web/20240221_nas_synology_vpn_server_16.png)
+[![OpenVPN Connect, écran Profiles : statut Connected, statistiques de connexion, serveur vpn.testing.com et protocole UDP sur le port 6457](/blog/web/20240221_nas_synology_vpn_server_16.png "Connexion VPN établie")](/blog/web/20240221_nas_synology_vpn_server_16.png)
 
 
 

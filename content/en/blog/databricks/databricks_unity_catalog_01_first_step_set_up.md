@@ -90,7 +90,7 @@ We will focus only on the elements that are used in our set up of the Unity Cata
 
 
 Diagram of the objects hierarchy : 
-[![schema_01](/blog/web/20230504_databricks_unity_catalog_schema_01.png)](/blog/web/20230504_databricks_unity_catalog_schema_01.png) 
+[![Databricks tree: the Metastore holds Storage Credentials and Catalogs; a Catalog holds Schemas, which hold tables, views and functions](/blog/web/20230504_databricks_unity_catalog_schema_01.png "Unity Catalog object hierarchy")](/blog/web/20230504_databricks_unity_catalog_schema_01.png) 
 
 
 The objects hierarchy consists of the following three levels :
@@ -147,7 +147,7 @@ We will mainly use the following tools:
 
 Diagram of all the elements that we will put in place to use the Unity Catalog solution with a Databricks Workspace.
 
-[![schema_02](/blog/web/20230504_databricks_unity_catalog_schema_02.png)](/blog/web/20230504_databricks_unity_catalog_schema_02.png) 
+[![On AWS, an IAM role, an IAM policy and an S3 bucket; on Databricks, the Storage Credential uses the IAM role and the Metastore, attached to the Workspace, stores its data in the S3 bucket](/blog/web/20230504_databricks_unity_catalog_schema_02.png "AWS and Databricks resources to set up")](/blog/web/20230504_databricks_unity_catalog_schema_02.png) 
 
 
 ## Prerequisites

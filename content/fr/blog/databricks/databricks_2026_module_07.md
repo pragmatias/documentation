@@ -4,7 +4,7 @@ Tags : ["Databricks"]
 series : ["Databricks 2026"]
 series_order : 8
 title : "Databricks 2026 : l'essentiel - Module n°07 - DevOps et Migration"
-date : 2027-01-18
+date : 2027-01-24
 draft : false
 toc: true
 ---
@@ -1027,17 +1027,17 @@ Résultat de l'exécution n°11 :
 ```
 
 La cellule en échec dans le notebook :
-[![schema_01](/blog/web/20270118_Blog_Databricks2026_M07_01.png)](/blog/web/20270118_Blog_Databricks2026_M07_01.png) 
+[![Cellule Python en échec : spark.sql avec input_file_name, erreur UC_COMMAND_NOT_SUPPORTED, boutons Diagnose error et Debug](/blog/web/20270118_Blog_Databricks2026_M07_01.png "Cellule en échec dans le notebook")](/blog/web/20270118_Blog_Databricks2026_M07_01.png) 
 
 Ouvrir ensuite Genie Code dans le notebook, et lui demander : "Fix this cell."
 
 La correction proposée par Genie Code :
-[![schema_02](/blog/web/20270118_Blog_Databricks2026_M07_02.png)](/blog/web/20270118_Blog_Databricks2026_M07_02.png) 
+[![Genie Code, Fix this cell : il indique avoir besoin du chat pour exécuter la cellule ; boutons Retry in cell et Continue in chat](/blog/web/20270118_Blog_Databricks2026_M07_02.png "Correction proposée par Genie Code")](/blog/web/20270118_Blog_Databricks2026_M07_02.png) 
 
 Accepter la correction, puis exécuter la cellule.
 
 Le notebook corrigé par Genie Code :
-[![schema_03](/blog/web/20270118_Blog_Databricks2026_M07_03.png)](/blog/web/20270118_Blog_Databricks2026_M07_03.png) 
+[![Cellule corrigée : input_file_name remplacé par _metadata.file_path ; exécution réussie en 2 s et trois lignes affichées](/blog/web/20270118_Blog_Databricks2026_M07_03.png "Notebook corrigé par Genie Code")](/blog/web/20270118_Blog_Databricks2026_M07_03.png) 
 
 Le code corrigé par Genie Code :
 ```python
@@ -1372,7 +1372,7 @@ Le rapport Excel `out/report` contient les onglets suivants :
 Il décrit la base de code analysée : les programmes, leurs catégories, les fonctions utilisées, les objets référencés et les types de données.
 
 L'onglet "Summary" du rapport :
-[![schema_04](/blog/web/20270118_Blog_Databricks2026_M07_04.png)](/blog/web/20270118_Blog_Databricks2026_M07_04.png) 
+[![Onglet Summary du rapport d'analyse : 2 scripts SQL, 2 procédures, 20 lignes de code, catégories de complexité et index des feuilles](/blog/web/20270118_Blog_Databricks2026_M07_04.png "Onglet Summary du rapport d'analyse")](/blog/web/20270118_Blog_Databricks2026_M07_04.png) 
 
 ### Genie Migrate sur le même lot
 
@@ -1431,15 +1431,15 @@ Les étapes :
 5. Cliquer sur le bouton `Create project`.
 
 Le formulaire de création du projet :
-[![schema_05](/blog/web/20270118_Blog_Databricks2026_M07_05.png)](/blog/web/20270118_Blog_Databricks2026_M07_05.png) 
+[![Formulaire New migration project : nom dbxlab-m07-geniemigrate, source T-SQL, cible DBSQL, dossiers source et target dans /Shared](/blog/web/20270118_Blog_Databricks2026_M07_05.png "Formulaire de création du projet de migration")](/blog/web/20270118_Blog_Databricks2026_M07_05.png) 
 
 Le projet créé :
-[![schema_06](/blog/web/20270118_Blog_Databricks2026_M07_06.png)](/blog/web/20270118_Blog_Databricks2026_M07_06.png) 
+[![Projet dbxlab-m07-geniemigrate, onglet Files : stale_orders.sql et top_customers.sql, statut Not started, bouton Analyze all](/blog/web/20270118_Blog_Databricks2026_M07_06.png "Projet de migration créé")](/blog/web/20270118_Blog_Databricks2026_M07_06.png) 
 
 Lancer ensuite l'analyse, en cliquant sur le bouton `Analyze all`.
 
 Le résultat de l'analyse :
-[![schema_07](/blog/web/20270118_Blog_Databricks2026_M07_07.png)](/blog/web/20270118_Blog_Databricks2026_M07_07.png) 
+[![Résultat de l'analyse : 0 fichier sur 2 traité, une dépendance manquante pour stale_orders.sql, bouton Convert all](/blog/web/20270118_Blog_Databricks2026_M07_07.png "Résultat de l'analyse du projet")](/blog/web/20270118_Blog_Databricks2026_M07_07.png) 
 
 > [!Note]
 > L'erreur `1 missing dependency` vient de la table temporaire `#t` du fichier `stale_orders.sql`. Genie Migrate attend sa définition (DDL), alors que Lakebridge l'a convertie sans la demander.
@@ -1447,13 +1447,13 @@ Le résultat de l'analyse :
 Lancer enfin la conversion, en cliquant sur le bouton `Convert all`.
 
 Le résultat de la conversion :
-[![schema_08](/blog/web/20270118_Blog_Databricks2026_M07_08.png)](/blog/web/20270118_Blog_Databricks2026_M07_08.png) 
+[![Résultat de la conversion : 2 fichiers sur 2 traités, statut Converted et cibles stale_orders.dbquery.ipynb et top_customers.dbquery.ipynb](/blog/web/20270118_Blog_Databricks2026_M07_08.png "Résultat de la conversion du projet")](/blog/web/20270118_Blog_Databricks2026_M07_08.png) 
 
 Le fichier `top_customers.sql` converti, dans le fichier `top_customers.dbquery.ipynb` :
-[![schema_09](/blog/web/20270118_Blog_Databricks2026_M07_09.png)](/blog/web/20270118_Blog_Databricks2026_M07_09.png) 
+[![Comparaison de top_customers : la procédure T-SQL (rouge) devient une procédure Databricks SQL (vert), avec ISNULL en COALESCE et TOP 10 en LIMIT 10](/blog/web/20270118_Blog_Databricks2026_M07_09.png "Conversion de top_customers.sql")](/blog/web/20270118_Blog_Databricks2026_M07_09.png) 
 
 Le fichier `stale_orders.sql` converti, dans le fichier `stale_orders.dbquery.ipynb` :
-[![schema_10](/blog/web/20270118_Blog_Databricks2026_M07_10.png)](/blog/web/20270118_Blog_Databricks2026_M07_10.png) 
+[![Comparaison de stale_orders : la procédure T-SQL (rouge) devient une procédure Databricks SQL (vert), avec table temporaire t_tmp à la place de #t](/blog/web/20270118_Blog_Databricks2026_M07_10.png "Conversion de stale_orders.sql")](/blog/web/20270118_Blog_Databricks2026_M07_10.png) 
 
 ### Comparaison entre Lakebridge et Genie Migrate
 

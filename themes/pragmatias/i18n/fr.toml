@@ -192,5 +192,53 @@ other = "En cours"
 [projects_archived]
 other = "Archivés"
 
+[project_archived_year]
+other = "Archivé en {{ .Year }}"
+
 [project_source]
 other = "Code source sur {{ .Forge }}"
+
+[diagram_open]
+other = "Agrandir le schéma"
+
+[diagram_zoom_in]
+other = "Zoom avant"
+
+[diagram_zoom_out]
+other = "Zoom arrière"
+
+[diagram_fit]
+other = "Ajuster à l'écran"
+
+[diagram_actual]
+other = "Taille réelle"
+
+[panel_menu_hide]
+other = "Masquer le menu"
+
+[panel_menu_show]
+other = "Afficher le menu"
+
+[skip_content]
+other = "Aller au contenu"
+
+[main_menu]
+other = "Menu principal"
+
+[image_zoom]
+other = "Agrandir l'image"
+
+[region_table]
+other = "Tableau, défilement horizontal"
+
+[region_code]
+other = "Bloc de code, défilement"
+
+[diagram_name]
+other = "Schéma"
+
+[diagram_source]
+other = "Source du schéma"
+
+[diagram_scroll]
+other = "Schéma, défilement horizontal"

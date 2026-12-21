@@ -4,7 +4,7 @@ Tags : ["Databricks"]
 series : ["Databricks 2026"]
 series_order : 7
 title : "Databricks 2026 : l'essentiel - Module n°06 - IA et MLOps"
-date : 2027-01-17
+date : 2027-01-23
 draft : false
 toc: true
 ---

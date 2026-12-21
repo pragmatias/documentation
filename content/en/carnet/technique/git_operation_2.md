@@ -49,20 +49,20 @@ _Note: In the example, we will work on a history of 4 commits in order to merge 
 
 1. Before starting the merge operation, we have to get the ID of the commit we want to work from by using the command `git log` _(It will not be affected by the merge operation)_
 
-[![fusion_step_1](/blog/web/20230327_git_operation_2_p1.png)](/blog/web/20230327_git_operation_2_p1.png) 
+[![Terminal: git log lists four commits (Add integration test, two Add partenaires, Add Readme) with their identifiers](/blog/web/20230327_git_operation_2_p1.png "Step 1 - identify the starting commit")](/blog/web/20230327_git_operation_2_p1.png) 
 
 Note : We get the ID `8afa079e45c3b5c7493f160db5ebefde06aef2bb` which corresponds to the last commit we do not want to modify.
 
 
 2. To start the merge operation, execute the command `git rebase -i 8afa079e45c3b5c7493f160db5ebefde06aef2bb` 
 
-[![fusion_step_2](/blog/web/20230327_git_operation_2_p2.png)](/blog/web/20230327_git_operation_2_p2.png) 
+[![Interactive rebase editor: three commits listed with pick, between 8afa079 and b9066b3](/blog/web/20230327_git_operation_2_p2.png "Step 2 - interactive rebase list")](/blog/web/20230327_git_operation_2_p2.png) 
 
 Note : It is also possible to use the command with the term **HEAD** to take into account only the **X** last commits of a branch : `git rebase -i HEAD~X`
 
 3. The term **pick** must be modified to **squash** (or **s**) to mark the commits to be merged. _(To validate, save the changes and exit)_
 
-[![fusion_step_3](/blog/web/20230327_git_operation_2_p3.png)](/blog/web/20230327_git_operation_2_p3.png) 
+[![Interactive rebase editor: the second commit is changed from pick to s (squash)](/blog/web/20230327_git_operation_2_p3.png "Step 3 - mark the commits to merge")](/blog/web/20230327_git_operation_2_p3.png) 
 
 Note : 
 * The commit marked as **squash** will be merged with the first commit above it that is marked as **pick**
@@ -71,19 +71,19 @@ Note :
 
 4. After the validation of the previous step, Git display the description of the commits to be merged.
 
-[![fusion_step_4](/blog/web/20230327_git_operation_2_p4.png)](/blog/web/20230327_git_operation_2_p4.png) 
+[![Git editor: message for a combination of 2 commits, with the two Add partenaires descriptions](/blog/web/20230327_git_operation_2_p4.png "Step 4 - messages of the commits to merge")](/blog/web/20230327_git_operation_2_p4.png) 
 
 
 5. In order to define the desired description for merging commits, you need to modify the descriptions. _(To validate, save the changes and exit)_
 
-[![fusion_step_5](/blog/web/20230327_git_operation_2_p5.png)](/blog/web/20230327_git_operation_2_p5.png) 
+[![Git editor: a single Add partenaires description kept, the second one removed](/blog/web/20230327_git_operation_2_p5.png "Step 5 - new commit description")](/blog/web/20230327_git_operation_2_p5.png) 
 
 
 Note : In the example, we delete the description of the second commit in order to have a commit with only one description at the end of the merge.
 
 6. To check the merge operation result, you must execute the command `git log`
 
-[![fusion_step_6](/blog/web/20230327_git_operation_2_p6.png)](/blog/web/20230327_git_operation_2_p6.png) 
+[![Terminal: git log lists three commits, the two Add partenaires commits being merged into one](/blog/web/20230327_git_operation_2_p6.png "Step 6 - checking the merge")](/blog/web/20230327_git_operation_2_p6.png) 
 
 
 

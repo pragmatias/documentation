@@ -39,7 +39,7 @@ The states :
 - Staged : The file is tracked by Git but has not yen been committed
 
 Diagram :
-[![diagram](/blog/web/20190528_git_lifecycle.png)](/blog/web/20190528_git_lifecycle.png) 
+[![Git file lifecycle: Untracked, Unmodified, Modified and Staged, linked by the add, edit, stage, remove and commit actions](/blog/web/20190528_git_lifecycle.png "File lifecycle in Git")](/blog/web/20190528_git_lifecycle.png) 
 
 ## Git config
 

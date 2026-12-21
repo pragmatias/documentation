@@ -26,7 +26,7 @@ You can get a more complete overview by reading the [official documentation](htt
 
 
 Reminder concerning the hierarchy of objects :
-[![schema_01](/blog/web/20230510_databricks_unity_catalog_schema_01.png)](/blog/web/20230510_databricks_unity_catalog_schema_01.png) 
+[![The Metastore holds Storage Credentials, External Locations and Catalogs; a Catalog holds Schemas, then tables, views and functions](/blog/web/20230510_databricks_unity_catalog_schema_01.png "Unity Catalog object hierarchy")](/blog/web/20230510_databricks_unity_catalog_schema_01.png) 
 
 The objects are :
 - Storage Credential : This object is directly associated with the Metastore and is used to store access to a cloud provider (for example AWS S3) allowing the Unity Catalog solution to manage data rights
@@ -58,7 +58,7 @@ Regarding Databricks resources :
 
 Regarding groups and users,
 We will use the following elements:
-[![schema_02](/blog/web/20230510_databricks_unity_catalog_schema_02.png)](/blog/web/20230510_databricks_unity_catalog_schema_02.png) 
+[![In the Account, usr_demo is a member of grp_demo, which is added to the Workspace; admin@tech.demo is a member of the Workspace admins group](/blog/web/20230510_databricks_unity_catalog_schema_02.png "Groups and users across Account and Workspace")](/blog/web/20230510_databricks_unity_catalog_schema_02.png) 
 
 
 Prerequisites :
@@ -76,7 +76,7 @@ Summary of the actions that will be done :
 
 Regarding Unity Catalog objects,
 We will use the following elements:
-[![schema_03](/blog/web/20230510_databricks_unity_catalog_schema_03.png)](/blog/web/20230510_databricks_unity_catalog_schema_03.png) 
+[![Metastore metastore-sandbox with catalogs ctg_ipp and ctg_ext, schemas, tables, Storage Credentials and External Location linked to S3 buckets](/blog/web/20230510_databricks_unity_catalog_schema_03.png "Demo Unity Catalog objects and S3 storage")](/blog/web/20230510_databricks_unity_catalog_schema_03.png) 
 
 Prerequisites :
 - Existence of a Metastore named `metastore-sandbox` with the Storage Credential named `sc-metastore-sandbox` to store default data in the AWS S3 resource named `s3-dbx-metastore-uc`

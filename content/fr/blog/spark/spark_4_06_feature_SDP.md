@@ -512,7 +512,7 @@ graph TD;
 ```
 
 Schema : 
-[![schema_01](/blog/web/20260427_spark_4_06_featture_SDP_01.png)](/blog/web/20260427_spark_4_06_featture_SDP_01.png) 
+[![Trois fichiers CSV (clients, products, orders) passent par les tables raw et refined, puis alimentent dist_by_client et dist_by_product dans gold](/blog/web/20260427_spark_4_06_featture_SDP_01.png "Pipeline SDP : bronze, silver et gold")](/blog/web/20260427_spark_4_06_featture_SDP_01.png) 
 
 Les étapes sont les suivantes :
 - Création du script python `load_bronze_orders.py` permettant de définir les tables pour stocker les données des fichiers CSV

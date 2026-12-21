@@ -26,12 +26,12 @@ Nous avons un réseau local contenant les équipements suivants :
 
 Nous avons un nom de domaine `testing.com` actif chez [Gandi.net](https://www.gandi.net/en).
 
-[![Obj - Step n°0](/blog/web/20240419_nas_synology_dns_gandi_12.png)](/blog/web/20240419_nas_synology_dns_gandi_12.png)
+[![Liste des noms de domaine de Gandi.net : un domaine actif, testing.com, sur les serveurs de noms LiveDNS](/blog/web/20240419_nas_synology_dns_gandi_12.png "Domaine testing.com chez Gandi.net")](/blog/web/20240419_nas_synology_dns_gandi_12.png)
 
 
 Schéma :
 
-[![Obj - Step n°1](/blog/web/20240419_nas_synology_dns_gandi_07.png)](/blog/web/20240419_nas_synology_dns_gandi_07.png)
+[![Schéma : un utilisateur passe par Internet et la box (IP publique 90.125.62.14) pour joindre le NAS Synology et trois serveurs du réseau local](/blog/web/20240419_nas_synology_dns_gandi_07.png "Architecture initiale avec l'IP publique")](/blog/web/20240419_nas_synology_dns_gandi_07.png)
 
 
 ## Contrainte
@@ -47,7 +47,7 @@ Le routeur Livebox ne permet de gérer que l'IPv4, l'adresse IP publique n'est p
 
 
 Schéma : 
-[![Obj - Step n°2](/blog/web/20240419_nas_synology_dns_gandi_08.png)](/blog/web/20240419_nas_synology_dns_gandi_08.png)
+[![Schéma cible : la box redirige les sous-domaines share, vpn, game et todo.testing.com vers le NAS et les trois serveurs du réseau local](/blog/web/20240419_nas_synology_dns_gandi_08.png "Architecture cible avec les sous-domaines")](/blog/web/20240419_nas_synology_dns_gandi_08.png)
 
 
 ## Liste des étapes
@@ -67,12 +67,12 @@ Démarche pour créer le jeton d'accès :
 1. Connexion sur le compte d'administration sur le site [Gandi.net](https://www.gandi.net/en)
 2. Cliquez sur le menu `Organizations`
 
-[![Token - Step n°1](/blog/web/20240419_nas_synology_dns_gandi_01.png)](/blog/web/20240419_nas_synology_dns_gandi_01.png)
+[![Console Gandi.net : le menu Organizations est sélectionné pour accéder aux organisations du compte](/blog/web/20240419_nas_synology_dns_gandi_01.png "Gandi - ouvrir le menu Organizations")](/blog/web/20240419_nas_synology_dns_gandi_01.png)
 
 3. Cliquez sur l'organisation souhaitée
 4. Cliquez sur l'onglet `Sharing`
 
-[![Token - Step n°2](/blog/web/20240419_nas_synology_dns_gandi_02.png)](/blog/web/20240419_nas_synology_dns_gandi_02.png)
+[![Console Gandi.net : l'onglet Sharing de l'organisation, utilisé pour créer un jeton d'accès personnel](/blog/web/20240419_nas_synology_dns_gandi_02.png "Gandi - onglet Sharing de l'organisation")](/blog/web/20240419_nas_synology_dns_gandi_02.png)
 
 5. Dans la partie `Personal Access Token (PAT)`, cliquez sur le bouton `Create a token`
 6. Renseignez les différents éléments nécessaires :
@@ -83,11 +83,11 @@ Démarche pour créer le jeton d'accès :
     5. Cochez la case `Manage domain technical configurations`
     6. Cliquez sur le bouton `Create`
 
-[![Token - Step n°3](/blog/web/20240419_nas_synology_dns_gandi_03.png)](/blog/web/20240419_nas_synology_dns_gandi_03.png)
+[![Formulaire Create a Personal Access Token : nom, durée de 7 jours, produit testing.com et deux droits activés sur les domaines](/blog/web/20240419_nas_synology_dns_gandi_03.png "Gandi - création du jeton d'accès")](/blog/web/20240419_nas_synology_dns_gandi_03.png)
 
 7. Copiez le Jeton d'accès créé dans un endroit sécurisé, car il ne sera plus accessible
 
-[![Token - Step n°4](/blog/web/20240419_nas_synology_dns_gandi_04.png)](/blog/web/20240419_nas_synology_dns_gandi_04.png)
+[![Message Personal access token generated : jeton à copier, avertissement qu'il ne sera plus affiché et bouton Done](/blog/web/20240419_nas_synology_dns_gandi_04.png "Gandi - jeton d'accès généré")](/blog/web/20240419_nas_synology_dns_gandi_04.png)
 
 # Configuration du routeur 
 
@@ -98,7 +98,7 @@ Démarche pour configurer la box internet :
 2. Allez dans le menu `Advanced Parameters`
 3. Cliquez sur l'option `Network`
 
-[![Box - Step n°1](/blog/web/20240419_nas_synology_dns_gandi_05.png)](/blog/web/20240419_nas_synology_dns_gandi_05.png)
+[![Interface de la box : menu Advanced Parameters, puis option Network pour accéder aux règles de redirection de ports](/blog/web/20240419_nas_synology_dns_gandi_05.png "Box - accès à la configuration réseau")](/blog/web/20240419_nas_synology_dns_gandi_05.png)
 
 4. Cliquez sur l'onglet `NAT / PAT`
 5. Ajoutez une règle pour rediriger le traffic HTTP entrant vers le NAS Synology et cliquez sur `Create`
@@ -116,7 +116,7 @@ Démarche pour configurer la box internet :
     5. Equipment : 192.10.10.2
     6. External IP : All
 
-[![Box - Step n°2](/blog/web/20240419_nas_synology_dns_gandi_06.png)](/blog/web/20240419_nas_synology_dns_gandi_06.png)
+[![Box, onglet NAT / PAT : règles Reverse Proxy HTTPS (443) et HTTP (80) redirigées vers l'équipement 192.10.10.2](/blog/web/20240419_nas_synology_dns_gandi_06.png "Box - règles de redirection de ports")](/blog/web/20240419_nas_synology_dns_gandi_06.png)
 
 
 
@@ -235,11 +235,11 @@ Pour exécuter automatiquement un script sur le NAS Synology, les étapes sont l
     4. Cliquez sur le bouton `OK`
 5. Vérifiez que la case est bien cochée pour le script ajouté dans l'écran récapitulatif
 
-[![CRON - Step n°1](/blog/web/20240419_nas_synology_dns_gandi_13.png)](/blog/web/20240419_nas_synology_dns_gandi_13.png)
+[![Planificateur de tâches du Synology : la tâche Update Gandi DNS, un script utilisateur, est cochée avec sa prochaine exécution](/blog/web/20240419_nas_synology_dns_gandi_13.png "Tâche planifiée de mise à jour du DNS")](/blog/web/20240419_nas_synology_dns_gandi_13.png)
 
 ## Résultat de l’exécution du script **Gandi_Update_DNS.sh**
 
-[![Execution - Step n°1](/blog/web/20240419_nas_synology_dns_gandi_14.png)](/blog/web/20240419_nas_synology_dns_gandi_14.png)
+[![Console Gandi.net, onglet DNS Records de testing.com : enregistrements A share, vpn, game et todo pointant vers 90.125.62.14](/blog/web/20240419_nas_synology_dns_gandi_14.png "Enregistrements DNS mis à jour")](/blog/web/20240419_nas_synology_dns_gandi_14.png)
 
 
 # Mise en place du Proxy inversé sur le NAS Synology
@@ -251,7 +251,7 @@ Se connecter au NAS Synology et suivre les étapes suivantes :
 4. Cliquez sur l'onglet `Advanced`
 5. Cliquez sur le bouton `Reverse Proxy`
 
-[![Proxy - Step n°1](/blog/web/20240419_nas_synology_dns_gandi_09.png)](/blog/web/20240419_nas_synology_dns_gandi_09.png)
+[![DSM du Synology : menu Application Portal, onglet Advanced et bouton Reverse Proxy pour créer les règles de proxy inversé](/blog/web/20240419_nas_synology_dns_gandi_09.png "Synology - accès au Reverse Proxy")](/blog/web/20240419_nas_synology_dns_gandi_09.png)
 
 6. Cliquez sur le bouton `Create`
 7. Renseignez les éléments suivant pour la redirection de l'adresse `vpn.testing.com` vers le serveur n°1 (192.10.10.10) et cliquez sur le bouton `Save`
@@ -265,7 +265,7 @@ Se connecter au NAS Synology et suivre les étapes suivantes :
         2. Hostname : `192.10.10.10`
         3. Port : `443`
 
-[![Proxy - Step n°2](/blog/web/20240419_nas_synology_dns_gandi_10.png)](/blog/web/20240419_nas_synology_dns_gandi_10.png)
+[![Règle Reverse Proxy VPN (HTTPS) : source https://vpn.testing.com:443, destination https://192.10.10.10:443](/blog/web/20240419_nas_synology_dns_gandi_10.png "Règle de proxy inversé pour le VPN")](/blog/web/20240419_nas_synology_dns_gandi_10.png)
 
 8. Recommencez l'opération pour la redirection de l'adresse `game.testing.com`vers le serveur local n°2 (192.10.10.20)
     1. Reverse Proxy Name : `GAME (HTTP)`
@@ -290,6 +290,6 @@ Se connecter au NAS Synology et suivre les étapes suivantes :
 
 Résultat de la configuration du Proxy inversé :
 
-[![Proxy - Step n°3](/blog/web/20240419_nas_synology_dns_gandi_11.png)](/blog/web/20240419_nas_synology_dns_gandi_11.png)
+[![Liste des règles Reverse Proxy : VPN en HTTPS 443, GAME et TODO en HTTP 80, chacun vers son serveur local](/blog/web/20240419_nas_synology_dns_gandi_11.png "Règles de proxy inversé configurées")](/blog/web/20240419_nas_synology_dns_gandi_11.png)
 
 

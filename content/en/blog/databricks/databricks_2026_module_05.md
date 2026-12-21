@@ -4,7 +4,7 @@ Tags : ["Databricks"]
 series : ["Databricks 2026"]
 series_order : 6
 title : "Databricks 2026 : The essentials - Module 05 - Analytics, BI and Apps"
-date : 2027-01-11
+date : 2027-01-18
 draft : false
 toc: true
 ---
@@ -1121,7 +1121,7 @@ In the UI, create a dashboard `dbxlab-m05-dash` in `/Workspace/Shared/dbxlab/m05
 - a chart of `ca_net` by `mois`.
 
 View of the dashboard created:
-[![schema_01](/blog/web/20270111_Blog_Databricks2026_M05_01.png)](/blog/web/20270111_Blog_Databricks2026_M05_01.png) 
+[![Dashboard dbxlab-m05-dash, Home page: area chart of ca_net by month from January 2025 to October 2026, between 110 M and 125 M](/blog/web/20270111_Blog_Databricks2026_M05_01.png "Dashboard - ca_net by month chart")](/blog/web/20270111_Blog_Databricks2026_M05_01.png) 
 
 Then, reading the dashboard through the Lakeview API ([official documentation](https://docs.databricks.com/aws/en/dashboards/tutorials/dashboard-crud-api)):
 ```bash
@@ -1218,7 +1218,7 @@ In the UI, in edit mode for `dbxlab-m05-dash`:
 - add a filter on the `region` column of the `magasins` dataset
 
 View of the dashboard with the filter on the IDF region:
-[![schema_02](/blog/web/20270111_Blog_Databricks2026_M05_02.png)](/blog/web/20270111_Blog_Databricks2026_M05_02.png) 
+[![Dashboard Relation page, global filter region = IDF: histogram of the number of sales per month, around 80 k](/blog/web/20270111_Blog_Databricks2026_M05_02.png "Dashboard filtered on the IDF region")](/blog/web/20270111_Blog_Databricks2026_M05_02.png) 
 
 Reading the result:
 - **The filter crosses the relationship**: the filter, applied to the `magasins` dataset, restricts the chart built on the `ventes` dataset. The documentation puts it this way: "Filters on dimension tables propagate to related fact tables".
@@ -1864,7 +1864,7 @@ Reading the result:
 In Genie One, ask the question "Pour dbxlab, quel est le chiffre d'affaires net de 2024 et de 2025 ?". Under the answer, click `Genie Ontology`, or a citation icon, then a snippet. The snippet detail shows its description, the source asset, the author, the domains and the lineage ([official documentation](https://docs.databricks.com/aws/en/genie/genie-ontology/)).
 
 Visualization of the Genie One answer:
-[![schema_03](/blog/web/20270111_Blog_Databricks2026_M05_03.png)](/blog/web/20270111_Blog_Databricks2026_M05_03.png) 
+[![Genie One answer on net revenue: 1,463.4 M€ in 2025 and 1,218.9 M€ in 2026, chart, SQL code and Genie Ontology snippet](/blog/web/20270111_Blog_Databricks2026_M05_03.png "Genie One answer with Genie Ontology")](/blog/web/20270111_Blog_Databricks2026_M05_03.png) 
 
 > [!Note]
 > On an almost empty test workspace, Genie Ontology may have learned nothing. That is also a result.

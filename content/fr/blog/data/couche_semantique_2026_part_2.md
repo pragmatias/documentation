@@ -4,7 +4,7 @@ Tags : ["Couche sémantique","Cube","dbt","Ossie"]
 series : ["Couche Semantique 2026"]
 series_order : 2
 title : "Couche sémantique 2026 (2/5) : Écrire la règle une fois"
-date : 2027-01-01
+date : 2026-12-18
 draft : true
 toc: true
 ---

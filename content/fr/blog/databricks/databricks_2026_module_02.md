@@ -4,7 +4,7 @@ Tags : ["Databricks"]
 series : ["Databricks 2026"]
 series_order : 3
 title : "Databricks 2026 : l'essentiel - Module n°02 - Le stockage"
-date : 2027-01-04
+date : 2027-01-11
 draft : false
 toc: true
 ---

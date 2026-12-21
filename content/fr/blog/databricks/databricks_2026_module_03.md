@@ -4,7 +4,7 @@ Tags : ["Databricks"]
 series : ["Databricks 2026"]
 series_order : 4
 title : "Databricks 2026 : l'essentiel - Module n°03 - Lakeflow"
-date : 2027-01-09
+date : 2027-01-16
 draft : false
 toc: true
 ---
@@ -1378,7 +1378,7 @@ Les étapes, depuis la page d'accueil du workspace :
 Le code généré de chaque opération s'affiche aussi dans l'interface, par `view generated code`.
 
 La préparation après l'étape 4 :
-[![schema_01](/blog/web/20270109_Blog_Databricks2026_M03_01.png)](/blog/web/20270109_Blog_Databricks2026_M03_01.png) 
+[![Visual Data Prep, projet dbxlab-m03-designer : customers_scd1 vers filter_City_notnull puis agg_by_city, qui regroupe par ville et compte les lignes](/blog/web/20270109_Blog_Databricks2026_M03_01.png "Préparation visuelle des données après l'étape 4")](/blog/web/20270109_Blog_Databricks2026_M03_01.png) 
 
 Extraits du fichier téléchargé, une opération par bloc :
 ```python

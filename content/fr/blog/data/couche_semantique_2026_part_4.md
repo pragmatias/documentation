@@ -4,7 +4,7 @@ Tags : ["Couche sémantique","Agents IA","MCP","Cube"]
 series : ["Couche Semantique 2026"]
 series_order : 4
 title : "Couche sémantique 2026 (4/5) : Brancher un agent IA"
-date : 2027-01-01
+date : 2026-12-22
 draft : true
 toc: true
 ---
@@ -557,7 +557,7 @@ claude --model "${MODEL:-claude-haiku-5-5}" --tools "" --strict-mcp-config --mcp
 ```
 
 Résultat avec Claude Code :
-[![Session Claude Code sur le serveur MCP de Cube](/blog/web/20270101_Blog_CoucheSemantique_A4_01.png)](/blog/web/20270101_Blog_CoucheSemantique_A4_01.png)
+[![Terminal Claude Code : trois questions posées au serveur MCP de Cube (chiffre d'affaires net, taux de marge par catégorie, jour de la semaine) et leurs réponses](/blog/web/20270101_Blog_CoucheSemantique_A4_01.png "Session Claude Code sur le serveur MCP de Cube")](/blog/web/20270101_Blog_CoucheSemantique_A4_01.png)
 
 ## Démo 4.3 : Dix questions gouvernées, des références de membres, la vérité
 

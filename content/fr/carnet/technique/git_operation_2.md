@@ -49,20 +49,20 @@ _Note : Dans l'exemple, nous allons travailler sur un historique de 4 commits af
 
 1. Avant de démarrer l'opération de fusion, il faut récupérer l'identifiant du commit à partir duquel nous souhaitons travailler en utilisant la commande `git log` _(il ne sera pas concerné par l'opération)_
 
-[![fusion_step_1](/blog/web/20230327_git_operation_2_p1.png)](/blog/web/20230327_git_operation_2_p1.png) 
+[![Terminal : git log liste quatre commits (Add integration test, deux Add partenaires, Add Readme) avec leur identifiant](/blog/web/20230327_git_operation_2_p1.png "Étape 1 - identifier le commit de départ")](/blog/web/20230327_git_operation_2_p1.png) 
 
 Note : On récupère l'identifiant `8afa079e45c3b5c7493f160db5ebefde06aef2bb` qui correspond au dernier commit que nous ne voulons pas modifier.
 
 
 2. Pour démarrer l'opération, il faut exécuter la commande `git rebase -i 8afa079e45c3b5c7493f160db5ebefde06aef2bb` 
 
-[![fusion_step_2](/blog/web/20230327_git_operation_2_p2.png)](/blog/web/20230327_git_operation_2_p2.png) 
+[![Éditeur du rebase interactif : trois commits listés avec pick, entre 8afa079 et b9066b3](/blog/web/20230327_git_operation_2_p2.png "Étape 2 - liste du rebase interactif")](/blog/web/20230327_git_operation_2_p2.png) 
 
 Note : Il est aussi possible d'utiliser la commande avec le terme **HEAD** pour ne prendre en compte que les **X** derniers commits : `git rebase -i HEAD~X`
 
 3. Il faut modifier le terme **pick** par **squash** (ou **s**) pour marquer les commits devant être fusionnés. _(Pour valider, il faut sauvegarder les changements effectués et quitter)_
 
-[![fusion_step_3](/blog/web/20230327_git_operation_2_p3.png)](/blog/web/20230327_git_operation_2_p3.png) 
+[![Éditeur du rebase interactif : le deuxième commit passe de pick à s (squash)](/blog/web/20230327_git_operation_2_p3.png "Étape 3 - marquer les commits à fusionner")](/blog/web/20230327_git_operation_2_p3.png) 
 
 Note : 
 * Le commit marqué comme **squash** sera fusionné avec le 1er commit au dessus qui est marqué comme **pick**
@@ -71,19 +71,19 @@ Note :
 
 4. Suite à la validation de l'étape précédente, Git affiche la description des commits devant être fusionnés.
 
-[![fusion_step_4](/blog/web/20230327_git_operation_2_p4.png)](/blog/web/20230327_git_operation_2_p4.png) 
+[![Éditeur Git : message de la combinaison de 2 commits, avec les deux descriptions Add partenaires](/blog/web/20230327_git_operation_2_p4.png "Étape 4 - messages des commits à fusionner")](/blog/web/20230327_git_operation_2_p4.png) 
 
 
 5. Afin de définir la description souhaitée concernant la fusion des commits, il faut modifier les descriptions. _(Pour valider, il faut sauvegarder les changements effectués et quitter)_
 
-[![fusion_step_5](/blog/web/20230327_git_operation_2_p5.png)](/blog/web/20230327_git_operation_2_p5.png) 
+[![Éditeur Git : une seule description Add partenaires conservée, la seconde supprimée](/blog/web/20230327_git_operation_2_p5.png "Étape 5 - nouvelle description du commit")](/blog/web/20230327_git_operation_2_p5.png) 
 
 
 Note : Dans l'exemple, on supprime la description du deuxième commit afin d'avoir un commit avec une seule description à la fin de la fusion.
 
 6. Afin de vérifier que la fusion a bien eu le résultat attendu, il faut exécuter la commande `git log`
 
-[![fusion_step_6](/blog/web/20230327_git_operation_2_p6.png)](/blog/web/20230327_git_operation_2_p6.png) 
+[![Terminal : git log liste trois commits, les deux commits Add partenaires étant fusionnés en un seul](/blog/web/20230327_git_operation_2_p6.png "Étape 6 - vérification de la fusion")](/blog/web/20230327_git_operation_2_p6.png) 
 
 
 

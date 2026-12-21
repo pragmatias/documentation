@@ -26,7 +26,7 @@ Unity Catalog est la solution de Databricks permettant d'avoir une gouvernance u
 Vous pourrez avec une vue d'ensemble plus complète en parcourant la [documentation officielle](https://docs.databricks.com/data-governance/unity-catalog/index.html)
 
 Rappel concernant la hiérarchie  des objets :
-[![schema_01](/blog/web/20230510_databricks_unity_catalog_schema_01.png)](/blog/web/20230510_databricks_unity_catalog_schema_01.png) 
+[![Le Metastore contient Storage Credentials, External Locations et Catalogs ; un Catalog contient des Schemas, puis tables, vues et fonctions](/blog/web/20230510_databricks_unity_catalog_schema_01.png "Hiérarchie des objets Unity Catalog")](/blog/web/20230510_databricks_unity_catalog_schema_01.png) 
 
 Les différents objets sont :
 - Storage Credential : Cet objet est associé directement au Metastore et permet de stocker les accès à un cloud provider (par exemple AWS S3) permettant à la solution Unity Catalog de gérer les droits sur les données.
@@ -58,7 +58,7 @@ Concernant les ressources Databricks :
 
 Concernant les groupes et utilisateurs,
 Nous allons reproduire les éléments suivants :
-[![schema_02](/blog/web/20230510_databricks_unity_catalog_schema_02.png)](/blog/web/20230510_databricks_unity_catalog_schema_02.png) 
+[![Dans l'Account, usr_demo est membre du groupe grp_demo, ajouté au Workspace ; admin@tech.demo est membre du groupe admins du Workspace](/blog/web/20230510_databricks_unity_catalog_schema_02.png "Groupes et utilisateurs entre Account et Workspace")](/blog/web/20230510_databricks_unity_catalog_schema_02.png) 
 
 
 Pré-requis :
@@ -76,7 +76,7 @@ Synthèse des actions qui seront réalisées :
 
 Concernant les objets d'Unity Catalog,
 Nous allons reproduire les éléments suivants :
-[![schema_03](/blog/web/20230510_databricks_unity_catalog_schema_03.png)](/blog/web/20230510_databricks_unity_catalog_schema_03.png) 
+[![Metastore metastore-sandbox avec catalogues ctg_ipp et ctg_ext, schémas, tables, Storage Credentials et External Location reliés aux buckets S3](/blog/web/20230510_databricks_unity_catalog_schema_03.png "Objets Unity Catalog et stockage S3 de la démo")](/blog/web/20230510_databricks_unity_catalog_schema_03.png) 
 
 Pré-requis :
 - Existence d'un Metastore nommé `metastore-sandbox` avec le Storage Credential nommé `sc-metastore-sandbox` permettant de stocker les données par défaut dans la ressource AWS S3 nommé `s3-dbx-metastore-uc`

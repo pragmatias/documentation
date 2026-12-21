@@ -4,7 +4,7 @@ Tags : ["Couche sémantique","Cube","dbt","Snowflake","Databricks","BigQuery"]
 series : ["Couche Semantique 2026"]
 series_order : 5
 title : "Couche sémantique 2026 (5/5) : Évaluation et état de l'art"
-date : 2027-01-01
+date : 2026-12-23
 draft : true
 toc: true
 ---

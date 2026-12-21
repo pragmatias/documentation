@@ -94,10 +94,10 @@ Access is as follows :
 2. Click on "Workflows" option in the sidebar
 3. Click on the "Delta Live Tables" tab
 
-[![schema_01](/blog/web/20230612_databricks_unity_catalog_deltalivetables_01.png)](/blog/web/20230612_databricks_unity_catalog_deltalivetables_01.png)
+[![Workflows page, Delta Live Tables tab: no pipeline listed, Create sample pipeline and Create pipeline buttons](/blog/web/20230612_databricks_unity_catalog_deltalivetables_01.png "Workflows Delta Live Tables tab")](/blog/web/20230612_databricks_unity_catalog_deltalivetables_01.png)
 
 From this screen, you will be able to manage DLT pipelines (creation, deletion, configuration, modification) and view the different executions (within the limit of the observability data retention period defined for each pipeline)
-[![schema_02](/blog/web/20230612_databricks_unity_catalog_deltalivetables_02.png)](/blog/web/20230612_databricks_unity_catalog_deltalivetables_02.png)
+[![Pipeline DLT_pipeline_demo failed at the Setting up tables step; event log: Failed to resolve flow due to upstream failure ref_products](/blog/web/20230612_databricks_unity_catalog_deltalivetables_02.png "DLT pipeline management screen after a failure")](/blog/web/20230612_databricks_unity_catalog_deltalivetables_02.png)
 
 Useful information for creating a DLT pipeline:
 - General :
@@ -180,7 +180,7 @@ In reality, when you define an object with the DLT framework, an object will be 
 The internal schema is located in the catalog named `__databricks__internal` and owned by `System`.
 The default schema name is : `__dlt_materialization_schema_<pipeline_id>`.
 In this schema, you'll find all the Delta tables whose storage is managed directly by the DLT framework (the owner of the Delta tables is the owner of the DLT pipeline), as well as the Delta table `__event_log`, which will contain all the event logs of DLT pipeline executions.
-[![schema_03](/blog/web/20230612_databricks_unity_catalog_deltalivetables_03.png)](/blog/web/20230612_databricks_unity_catalog_deltalivetables_03.png)
+[![Data Explorer: internal catalog __databricks_internal, schema __dlt_materialization_schema followed by the pipeline ID, and catalog ctg_dlt_demo](/blog/web/20230612_databricks_unity_catalog_deltalivetables_03.png "Pipeline internal materialization schema")](/blog/web/20230612_databricks_unity_catalog_deltalivetables_03.png)
 
 Example of the definition of a "Streaming Table" object in the "ctg.sch" schema in a DLT pipeline whose identifier is "0000". The data management will be done as follows:
 1. Creating a Delta table (with a unique identifier) ​​in an internal system-maintained schema named `__databricks__internal.__dlt_materialization_schema_0000`
@@ -264,7 +264,7 @@ export DBX_DLT_PIPELINE_ID=""
 ## Diagram of the environment
 
 Diagram of the DLT pipeline we are going to set up :
-[![schema_04](/blog/web/20230612_databricks_unity_catalog_deltalivetables_04.png)](/blog/web/20230612_databricks_unity_catalog_deltalivetables_04.png)
+[![Three CSV files feed Streaming Tables (fct_trx, ref_clients, ref_products); all of them feed the fct_trx_agg_month Materialized View](/blog/web/20230612_databricks_unity_catalog_deltalivetables_04.png "DLT pipeline diagram")](/blog/web/20230612_databricks_unity_catalog_deltalivetables_04.png)
 
 Details of the DLT pipeline:
 - Stream product referential data from CSV file (ref_products_YYYMMDD.csv) to a "Streaming Table" object named "REF_PRODUCTS_RAW".
@@ -640,27 +640,27 @@ dbx-api -X GET ${DBX_API_URL}/api/2.0/pipelines/${DBX_DLT_PIPELINE_ID}/events | 
 ## DLT Pipeline Visualization
 
 Result after the first execution of the DLT pipeline :
-[![schema_05](/blog/web/20230612_databricks_unity_catalog_deltalivetables_05.png)](/blog/web/20230612_databricks_unity_catalog_deltalivetables_05.png)
+[![Pipeline graph completed after the 1st run: fct_trx_raw holds 2 rows, with Pipeline details, Update details and Compute panels](/blog/web/20230612_databricks_unity_catalog_deltalivetables_05.png "Result of the 1st pipeline run")](/blog/web/20230612_databricks_unity_catalog_deltalivetables_05.png)
 
 Detail of the "FCT_TRX" object (with the constraint/expectation on the "quantity" information) :
-[![schema_06](/blog/web/20230612_databricks_unity_catalog_deltalivetables_06.png)](/blog/web/20230612_databricks_unity_catalog_deltalivetables_06.png)
+[![fct_trx detail after the 1st run: Streaming table, data quality at 100% (2 rows written), valide quantity expectation](/blog/web/20230612_databricks_unity_catalog_deltalivetables_06.png "fct_trx detail after the 1st run")](/blog/web/20230612_databricks_unity_catalog_deltalivetables_06.png)
 
 Detail of the "REF_CLIENTS" object (feeded by the SCD type 2 process) :
-[![schema_07](/blog/web/20230612_databricks_unity_catalog_deltalivetables_07.png)](/blog/web/20230612_databricks_unity_catalog_deltalivetables_07.png)
+[![ref_clients detail (SCD type 2): the schema includes the technical columns __START_AT and __END_AT](/blog/web/20230612_databricks_unity_catalog_deltalivetables_07.png "ref_clients detail with SCD type 2")](/blog/web/20230612_databricks_unity_catalog_deltalivetables_07.png)
 
 
 Result after the seoncd execution of the DLT pipeline ::
-[![schema_08](/blog/web/20230612_databricks_unity_catalog_deltalivetables_08.png)](/blog/web/20230612_databricks_unity_catalog_deltalivetables_08.png)
+[![Pipeline graph completed after the 2nd run: fct_trx_raw holds 7 rows; Select tables for refresh button](/blog/web/20230612_databricks_unity_catalog_deltalivetables_08.png "Result of the 2nd pipeline run")](/blog/web/20230612_databricks_unity_catalog_deltalivetables_08.png)
 
 
 Detail of the "FCT_TRX" object (with the constraint/expectation on the "quantity" information) :
-[![schema_09](/blog/web/20230612_databricks_unity_catalog_deltalivetables_08.png)](/blog/web/20230612_databricks_unity_catalog_deltalivetables_09.png)
+[![fct_trx detail after the 2nd run: 14.3% failures, 1 record rejected by the valide quantity expectation, Failures only filter](/blog/web/20230612_databricks_unity_catalog_deltalivetables_09.png "fct_trx detail after the 2nd run")](/blog/web/20230612_databricks_unity_catalog_deltalivetables_09.png)
 
 Detail of the "REF_CLIENTS" object (feeded by the SCD type 2 process) :
-[![schema_10](/blog/web/20230612_databricks_unity_catalog_deltalivetables_10.png)](/blog/web/20230612_databricks_unity_catalog_deltalivetables_10.png)
+[![ref_clients detail after the 2nd run: SCD type 2 schema with the __START_AT and __END_AT columns](/blog/web/20230612_databricks_unity_catalog_deltalivetables_10.png "ref_clients detail after the 2nd run")](/blog/web/20230612_databricks_unity_catalog_deltalivetables_10.png)
 
 Example of the tab containing the event logs of the second execution of the DLT pipeline :
-[![schema_11](/blog/web/20230612_databricks_unity_catalog_deltalivetables_11.png)](/blog/web/20230612_databricks_unity_catalog_deltalivetables_11.png)
+[![Event log tab of the 2nd run: All, Info, Warning, Error filters; create_update, update_progress and flow_definition events](/blog/web/20230612_databricks_unity_catalog_deltalivetables_11.png "Event log of the 2nd run")](/blog/web/20230612_databricks_unity_catalog_deltalivetables_11.png)
 
 
 Observation :
@@ -673,13 +673,13 @@ Observation :
 ## Visualization with Unity Catalog
 
 Visualization of the objects in the "sch_dlt_demo" schema in the "ctg_dlt_demo" catalog:
-[![schema_12](/blog/web/20230612_databricks_unity_catalog_deltalivetables_12.png)](/blog/web/20230612_databricks_unity_catalog_deltalivetables_12.png)
+[![Data Explorer: objects of schema sch_dlt_demo in catalog ctg_dlt_demo: fct_trx, fct_trx_agg_month, fct_trx_raw, ref_clients, ref_products and their raw tables](/blog/web/20230612_databricks_unity_catalog_deltalivetables_12.png "Objects created by the pipeline in sch_dlt_demo")](/blog/web/20230612_databricks_unity_catalog_deltalivetables_12.png)
 
 Viewing details for the "FCT_TRX" object which is a "Streaming Table" object :
-[![schema_13](/blog/web/20230612_databricks_unity_catalog_deltalivetables_13.png)](/blog/web/20230612_databricks_unity_catalog_deltalivetables_13.png)
+[![Details tab of ctg_dlt_demo.sch_dlt_demo.fct_trx: Table Type STREAMING_TABLE, properties quality=silver and pipelineId](/blog/web/20230612_databricks_unity_catalog_deltalivetables_13.png "fct_trx details - Streaming Table")](/blog/web/20230612_databricks_unity_catalog_deltalivetables_13.png)
 
 Viewing details for the "FCT_TRX_AGG_MONTH" object which is a "Materialized View" object :
-[![schema_14](/blog/web/20230612_databricks_unity_catalog_deltalivetables_14.png)](/blog/web/20230612_databricks_unity_catalog_deltalivetables_14.png)
+[![Details tab of fct_trx_agg_month: Table Type MATERIALIZED_VIEW, properties quality=gold, pipelineId and view configuration](/blog/web/20230612_databricks_unity_catalog_deltalivetables_14.png "fct_trx_agg_month details - Materialized View")](/blog/web/20230612_databricks_unity_catalog_deltalivetables_14.png)
 
 Observation : 
 - We can see that the "Storage Location" information does not exist because they are not actually Delta tables but they can be seen as logical objects.
@@ -687,13 +687,13 @@ Observation :
 
 Regarding Data Lineage : 
 Visualization of the lineage starting from the "REF_CLIENTS" object :
-[![schema_15](/blog/web/20230612_databricks_unity_catalog_deltalivetables_15.png)](/blog/web/20230612_databricks_unity_catalog_deltalivetables_15.png)
+[![Data Lineage of ref_clients: Streaming Tables fct_trx_raw, fct_trx, ref_clients, ref_products_raw and ref_products feed the fct_trx_agg_month view](/blog/web/20230612_databricks_unity_catalog_deltalivetables_15.png "Lineage from ref_clients")](/blog/web/20230612_databricks_unity_catalog_deltalivetables_15.png)
 Observation : 
 - We can observe that there is information for the objects defined in the DLT pipeline except for the data source of the object "REF_CLIENTS" which is named "REF_CLIENTS_RAW"
 - We can observe that there is no information about data sources (CSV files)
 
 Visualization of the lineage starting from the "REF_CLIENTS_RAW" object :
-[![schema_16](/blog/web/20230612_databricks_unity_catalog_deltalivetables_16.png)](/blog/web/20230612_databricks_unity_catalog_deltalivetables_16.png)
+[![Data Lineage of ref_clients_raw: a single Streaming Table, with no link to other objects](/blog/web/20230612_databricks_unity_catalog_deltalivetables_16.png "Lineage from ref_clients_raw")](/blog/web/20230612_databricks_unity_catalog_deltalivetables_16.png)
 Observation : 
 - We can observe that the "REF_CLIENTS_RAW" object has no lineage information while it is the source of the "REF_CLIENTS" object's in the DLT pipeline
 
@@ -707,13 +707,13 @@ GRANT USE_SCHEMA ON SCHEMA __databricks_internal.__dlt_materialization_schema_<p
 ```
 
 Visualizing the `__databricks_internal` internal catalog with Data Explorer
-[![schema_17](/blog/web/20230612_databricks_unity_catalog_deltalivetables_17.png)](/blog/web/20230612_databricks_unity_catalog_deltalivetables_17.png)
+[![Data Explorer: internal catalog __databricks_internal and schema __dlt_materialization_schema with __event_log and the pipeline tables](/blog/web/20230612_databricks_unity_catalog_deltalivetables_17.png "Internal catalog __databricks_internal")](/blog/web/20230612_databricks_unity_catalog_deltalivetables_17.png)
 
 Visualization of details for the "FCT_TRX" internal object (which contains the data of a "Streaming Table" object) :
-[![schema_18](/blog/web/20230612_databricks_unity_catalog_deltalivetables_18.png)](/blog/web/20230612_databricks_unity_catalog_deltalivetables_18.png)
+[![Details tab of internal table fct_trx: Table Type MANAGED, S3 storage, Delta properties and pipelineId, 18.2 KiB in 6 files](/blog/web/20230612_databricks_unity_catalog_deltalivetables_18.png "Internal table fct_trx - Streaming Table data")](/blog/web/20230612_databricks_unity_catalog_deltalivetables_18.png)
 
 Visualization of details for the "FCT_TRX_AGG_MONTH" internal object (which contains the data of a "Materialized View" object) :
-[![schema_19](/blog/web/20230612_databricks_unity_catalog_deltalivetables_19.png)](/blog/web/20230612_databricks_unity_catalog_deltalivetables_19.png)
+[![Details tab of internal table fct_trx_agg_month: Table Type MANAGED, S3 storage, Delta properties, 1.8 KiB in 1 file](/blog/web/20230612_databricks_unity_catalog_deltalivetables_19.png "Internal table fct_trx_agg_month - Materialized View data")](/blog/web/20230612_databricks_unity_catalog_deltalivetables_19.png)
 
 Observation : 
 - We can observe that these are Delta tables
@@ -788,7 +788,7 @@ order by timestamp desc
 ```
 
 Result :
-[![schema_20](/blog/web/20230612_databricks_unity_catalog_deltalivetables_20.png)](/blog/web/20230612_databricks_unity_catalog_deltalivetables_20.png)
+[![Result of the event_log query: cluster_resources, update_progress, flow_progress and planning_information events, with id, timestamp, message and level](/blog/web/20230612_databricks_unity_catalog_deltalivetables_20.png "Result - event_log events")](/blog/web/20230612_databricks_unity_catalog_deltalivetables_20.png)
 
 2/ Example of a query to retrieve the number of lines written for each object during the two executions of the DLT pipeline :
 ```sql
@@ -825,7 +825,7 @@ Comments :
 - When the object is a "View", no metrics are captured
 
 Result : 
-[![schema_21](/blog/web/20230612_databricks_unity_catalog_deltalivetables_21.png)](/blog/web/20230612_databricks_unity_catalog_deltalivetables_21.png)
+[![Metrics per flow and per run: rows output, upserted and deleted for fct_trx, fct_trx_agg_month, fct_trx_raw and the ref tables](/blog/web/20230612_databricks_unity_catalog_deltalivetables_21.png "Result - flow metrics per run")](/blog/web/20230612_databricks_unity_catalog_deltalivetables_21.png)
 
 Comments :
 - We can observe that the "REF_PRODUCTS" and "REF_PRODUCTS_RAW" objects had no new data on the second run
@@ -870,7 +870,7 @@ order by flow_name
 ```
 
 Result :
-[![schema_22](/blog/web/20230612_databricks_unity_catalog_deltalivetables_22.png)](/blog/web/20230612_databricks_unity_catalog_deltalivetables_22.png)
+[![Result of the valide quantity expectation on fct_trx: 2 passed and 0 failed records, then 6 passed and 1 failed](/blog/web/20230612_databricks_unity_catalog_deltalivetables_22.png "Result - data quality per run")](/blog/web/20230612_databricks_unity_catalog_deltalivetables_22.png)
 
 
 4/ Example query to retrieve the start and end timestamp of each run of the DLT pipeline :
@@ -908,7 +908,7 @@ order by update_id
 ```
 
 Result :
-[![schema_23](/blog/web/20230612_databricks_unity_catalog_deltalivetables_23.png)](/blog/web/20230612_databricks_unity_catalog_deltalivetables_23.png)
+[![List of pipeline runs: one FAILED (4 min 17 s), then two COMPLETED (1 min 5 s and 1 min 18 s)](/blog/web/20230612_databricks_unity_catalog_deltalivetables_23.png "Result - pipeline runs")](/blog/web/20230612_databricks_unity_catalog_deltalivetables_23.png)
 
 
 
